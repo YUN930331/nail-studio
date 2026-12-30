@@ -3,847 +3,412 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atelier Nail Studio</title>
+  <title>Atelier Nail Studio Pro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Dancing+Script:wght@600;700&family=LXGW+WenKai+TC:wght@400;600&family=Noto+Sans+TC:wght@500;700&family=Noto+Serif+TC:wght@500;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;1,600&family=Space+Mono:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@500;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Kalam:wght@400;700&family=LXGW+WenKai+TC:wght@400;600;700&family=Long+Cang&family=Ma+Shan+Zheng&family=Noto+Sans+TC:wght@500;700&family=Noto+Serif+TC:wght@500;700&family=Pacifico&family=Parisienne&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Sacramento&family=ZCOOL+KuaiLe&family=Zhi+Mang+Xing&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg: #f6f3ef;
+      --bg: #f3f5f8;
       --panel: #ffffff;
-      --ink: #252220;
-      --muted: #6f6862;
-      --line: #e4ddd5;
-      --accent: #8c6d58;
+      --ink: #22262b;
+      --muted: #66707a;
+      --line: #dce3ea;
+      --accent: #5b82a6;
       --accent-ink: #ffffff;
-      --soft: #efe9e2;
+      --soft: #e8eef4;
       --danger: #b84a4a;
       --radius: 14px;
     }
-
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
     }
+    body.lock-scroll { overflow: hidden; touch-action: none; }
 
     header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 20px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 12px 18px; background: var(--panel); border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 20;
     }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    header h1 { margin: 0; font-size: 17px; }
+    header p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     button, .btn-link {
-      appearance: none;
-      border: 1px solid var(--line);
-      background: var(--panel);
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 8px 13px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.15s, border-color 0.15s;
+      appearance: none; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+      border-radius: 10px; padding: 7px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
     }
-    button:hover, .btn-link:hover {
-      background: var(--soft);
-      border-color: #d0c5b9;
-    }
-    button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-    }
-    button.primary:hover {
-      background: #775a47;
-    }
-    button.mini {
-      padding: 4px 8px;
-      font-size: 11px;
-      border-radius: 7px;
-    }
+    button:hover, .btn-link:hover { background: var(--soft); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    button.active-tool { outline: 2px solid var(--accent); background: var(--soft); }
+    button.mini { padding: 3px 7px; font-size: 11px; border-radius: 7px; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .workspace {
-      display: grid;
-      grid-template-columns: 385px 1fr;
-      gap: 18px;
-      padding: 18px 20px;
-      max-width: 1440px;
-      margin: 0 auto;
-      align-items: start;
+      display: grid; grid-template-columns: 420px 1fr; gap: 16px;
+      padding: 16px 18px; max-width: 1520px; margin: 0 auto; align-items: start;
     }
+    @media (max-width: 1040px) { .workspace { grid-template-columns: 1fr; } }
 
-    @media (max-width: 980px) {
-      .workspace { grid-template-columns: 1fr; }
+    .sidebar, .stage-panel {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px; display: flex; flex-direction: column; gap: 12px;
     }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--soft); padding: 4px; border-radius: 10px; }
+    .tabs button { border: none; background: transparent; justify-content: center; padding: 7px 4px; font-size: 12px; }
+    .tabs button.active { background: var(--panel); }
 
-    .sidebar {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fbfcfd; display: flex; flex-direction: column; gap: 10px; }
+    .card h2 { margin: 0; font-size: 14px; }
+    .hint { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .brush-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--soft);
-      padding: 4px;
-      border-radius: 11px;
-    }
-    .tabs button {
-      border: none;
-      background: transparent;
-      justify-content: center;
-      padding: 8px;
-    }
-    .tabs button.active {
-      background: var(--panel);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
-
-    .card {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
-      background: #fcfbfa;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .card h2 {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .hint {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    label {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    .label-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .num-input {
+      width: 64px !important; padding: 3px 6px !important; font-size: 11.5px !important;
+      text-align: right; border-radius: 7px !important;
     }
     input[type="text"], select, textarea {
-      width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 13px;
-      color: var(--ink);
-      background: var(--panel);
-      font-family: inherit;
+      width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px;
+      font-size: 12.5px; color: var(--ink); background: var(--panel); font-family: inherit;
     }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-    textarea {
-      resize: vertical;
-      min-height: 86px;
-      line-height: 1.5;
-    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    input[type="color"] { width: 30px; height: 22px; border: none; padding: 0; background: transparent; cursor: pointer; }
+    .color-wrap { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 9px; padding: 4px 7px; background: #fff; }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .swatch { width: 22px; height: 22px; border-radius: 999px; border: 1.5px solid rgba(0,0,0,0.18); padding: 0; }
+    .swatch.active { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    .color-picker-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 5px 8px;
+    .sig-preview {
+      height: 112px; border: 1px dashed #c8d3de; border-radius: 10px;
+      background: repeating-conic-gradient(#e9eef3 0% 25%, #ffffff 0% 50%) 50% / 16px 16px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 6px;
     }
-    input[type="color"] {
-      width: 34px;
-      height: 28px;
-      border: none;
-      padding: 0;
-      background: transparent;
-      cursor: pointer;
-    }
-    .color-hex {
-      font-size: 12px;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-      min-width: 64px;
-    }
-    .swatch-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 2px;
-    }
-    .swatch {
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(0,0,0,0.16);
-      padding: 0;
-      cursor: pointer;
-    }
-    .swatch.active {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .sig-preview-box {
-      height: 128px;
-      border: 1px dashed #cfc5ba;
-      border-radius: 10px;
-      background: repeating-conic-gradient(#efeae4 0% 25%, #ffffff 0% 50%) 50% / 16px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      padding: 6px;
-    }
-    .sig-preview-box img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .mood-link-bar {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      align-items: center;
-    }
+    .sig-preview img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
     .sticker-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px;
+      max-height: 380px; overflow-y: auto; padding-right: 2px;
     }
-    .sticker-item {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 8px;
-      background: var(--panel);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .sticker-thumb {
-      aspect-ratio: 1 / 1;
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .sticker-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      cursor: grab;
-    }
-    .sticker-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-    }
-    .sticker-actions button {
-      padding: 5px 6px;
-      font-size: 11px;
-      justify-content: center;
-    }
+    .sticker-btn { flex-direction: column; padding: 7px 4px; font-size: 10px; background: #f7fafc; border-color: #d6e2ec; }
+    .sticker-btn img { width: 42px; height: 42px; object-fit: contain; pointer-events: none; }
 
-    .stage-panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-    }
-    .toolbar-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     .canvas-wrap {
-      position: relative;
-      width: 100%;
-      min-height: 540px;
-      background: #ece7e1;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      overflow: hidden;
+      position: relative; width: 100%; min-height: 540px; background: #e6ebf0;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 16px; overflow: hidden;
     }
-
     .stage-box {
-      position: relative;
-      background: #ffffff;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-      overflow: visible;
-      user-select: none;
-      touch-action: none;
+      position: relative; width: 320px; height: 568px; background: #ffffff;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.12); touch-action: none; user-select: none;
     }
+    .stage-clip { position: relative; width: 100%; height: 100%; overflow: hidden; touch-action: none; }
+    .blur-backdrop, .base-photo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .blur-backdrop { inset: -12%; width: 124%; height: 124%; object-fit: cover; display: none; z-index: 1; }
+    .base-photo { object-fit: cover; display: none; z-index: 2; }
+    .base-photo.contain { object-fit: contain; }
 
-    .stage-clip {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #f7f4f0;
-    }
+    .draw-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; touch-action: none; }
+    .draw-canvas.active { pointer-events: auto; cursor: crosshair; }
 
-    .blur-backdrop {
-      position: absolute;
-      inset: -12%;
-      width: 124%;
-      height: 124%;
-      object-fit: cover;
-      filter: blur(22px) saturate(1.08);
-      transform: scale(1.12);
-      pointer-events: none;
-      display: none;
-    }
+    .ruler-overlay { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; display: none; }
+    .ruler-overlay.show { display: block; }
 
-    .base-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-    }
-    .base-photo.contain {
-      object-fit: contain;
-      background: transparent;
-    }
-
-    .guide-v, .guide-h {
-      position: absolute;
-      background: rgba(140, 109, 88, 0.65);
-      pointer-events: none;
-      display: none;
-      z-index: 50;
-    }
-    .guide-v { top: 0; bottom: 0; width: 1px; left: 50%; }
-    .guide-h { left: 0; right: 0; height: 1px; top: 50%; }
-
-    .layer {
-      position: absolute;
-      cursor: move;
-      z-index: 10;
-      border: 1.5px solid transparent;
-      transform-origin: center center;
-    }
-    .layer.selected {
-      border-color: var(--accent);
-      z-index: 30;
-    }
-    .layer img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-    .layer.frame-white img {
-      padding: 6%;
-      background: #ffffff;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-    }
-    .layer.frame-polaroid img {
-      padding: 6% 6% 20% 6%;
-      background: #ffffff;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.16);
-    }
-    .layer.frame-round img {
-      border-radius: 14px;
-    }
-
+    .layer { position: absolute; z-index: 20; cursor: move; border: 1.5px solid transparent; transform-origin: center; touch-action: none; }
+    .layer.selected { border-color: var(--accent); z-index: 30; }
+    .layer img { display: block; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
     .layer-del {
-      position: absolute;
-      top: -11px;
-      right: -11px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: none;
-      background: var(--danger);
-      color: #fff;
-      font-size: 12px;
-      padding: 0;
-      justify-content: center;
-      display: none;
+      position: absolute; top: -11px; right: -11px; width: 24px; height: 24px; border-radius: 50%;
+      border: none; background: var(--danger); color: #fff; font-size: 12px; display: none; align-items: center; justify-content: center;
     }
-    .layer.selected .layer-del { display: inline-flex; }
-
     .layer-resize {
-      position: absolute;
-      right: -6px;
-      bottom: -6px;
-      width: 14px;
-      height: 14px;
-      border-radius: 3px;
-      border: 2px solid var(--accent);
-      background: #fff;
-      cursor: nwse-resize;
-      display: none;
+      position: absolute; right: -7px; bottom: -7px; width: 18px; height: 18px; border-radius: 4px;
+      border: 2px solid var(--accent); background: #fff; display: none; cursor: nwse-resize;
     }
-    .layer.selected .layer-resize { display: block; }
-
     .layer-rotate {
-      position: absolute;
-      top: -32px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid var(--accent);
-      background: #fff;
-      color: var(--accent);
-      font-size: 12px;
-      padding: 0;
-      justify-content: center;
-      cursor: grab;
-      display: none;
+      position: absolute; top: -32px; left: 50%; transform: translateX(-50%); width: 24px; height: 24px;
+      border-radius: 50%; border: 2px solid var(--accent); background: #fff; color: var(--accent); font-size: 12px;
+      display: none; align-items: center; justify-content: center; cursor: grab;
     }
-    .layer-rotate::after {
-      content: "";
-      position: absolute;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 1.5px;
-      height: 11px;
-      background: var(--accent);
-    }
-    .layer.selected .layer-rotate { display: inline-flex; }
+    .layer.selected .layer-del, .layer.selected .layer-resize, .layer.selected .layer-rotate { display: inline-flex; }
 
     .layer-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--muted);
-      min-height: 36px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      font-size: 12px; color: var(--muted); min-height: 40px;
+      border-top: 1px solid var(--line); padding-top: 10px;
     }
+    .layer-edit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; width: 100%; }
 
-    .export-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(37, 34, 32, 0.68);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-    }
+    .export-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
     .export-modal.show { display: flex; }
-    .export-card {
-      background: var(--panel);
-      border-radius: var(--radius);
-      padding: 16px;
-      max-width: 480px;
-      width: 100%;
-      max-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 20px 48px rgba(0,0,0,0.28);
-    }
-    .export-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .export-card img {
-      width: 100%;
-      max-height: 58vh;
-      object-fit: contain;
-      border-radius: 10px;
-      background: var(--soft);
-    }
-    .export-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: flex-end;
-    }
-
+    .export-card { background: #fff; border-radius: 14px; padding: 16px; max-width: 460px; width: 100%; display: flex; flex-direction: column; gap: 12px; }
+    .export-card img { width: 100%; max-height: 56vh; object-fit: contain; background: var(--soft); border-radius: 10px; }
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%) translateY(16px);
-      background: #252220;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      z-index: 999;
-      white-space: nowrap;
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(14px);
+      background: #22262b; color: #fff; padding: 9px 15px; border-radius: 999px; font-size: 13px;
+      opacity: 0; pointer-events: none; transition: 0.2s; z-index: 2000;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .hidden-input { display: none; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <h1>Atelier Nail Studio</h1>
-      <p>原圖基準超高清匯出・IG 3:4 比例・可調 % 數朦朧外框・固定對話串小圖</p>
+    <div>
+      <h1>Atelier Nail Studio Pro</h1>
+      <p>完整比例（3:4 / 4:5 / 9:16 / 16:9）・尺規常駐與直線/圓形吸附・完整中英手寫字體・50 款貼圖</p>
     </div>
     <div class="header-actions">
-      <button type="button" id="uploadNailBtn">＋ 上傳美甲原圖</button>
-      <input type="file" id="nailFileInput" class="hidden-input" accept="image/*" />
+      <button type="button" id="undoBtn" disabled>↶ 上一步</button>
+      <button type="button" id="redoBtn" disabled>↷ 下一步</button>
+      <button type="button" id="uploadNailBtn">＋ 上傳原圖</button>
+      <input type="file" id="nailFileInput" class="hidden" accept="image/*" />
       <button type="button" class="primary" id="exportBtn">匯出超高清合成圖</button>
     </div>
   </header>
 
   <main class="workspace">
     <aside class="sidebar">
-      <div class="tabs" role="tablist">
-        <button type="button" class="active" data-tab="sig">1. 透明簽名檔</button>
-        <button type="button" data-tab="mood">2. 氛圍小圖庫</button>
+      <div class="tabs">
+        <button type="button" data-tab="brush">手繪筆刷</button>
+        <button type="button" data-tab="stickers">50款貼圖</button>
+        <button type="button" class="active" data-tab="sig">簽名檔</button>
+        <button type="button" data-tab="mood">小圖庫</button>
       </div>
 
+      <!-- 1. 筆刷與尺規 -->
+      <section id="tab-brush" class="card hidden">
+        <h2>實用筆刷與尺規</h2>
+        <div class="row-2">
+          <button type="button" id="toggleDrawBtn" class="primary">手繪：關閉（移圖）</button>
+          <button type="button" id="eraserBtn">橡皮擦（獨立設定）</button>
+        </div>
+
+        <div class="brush-grid">
+          <button type="button" class="brush-btn active-tool" data-brush="liner">✎ 極細勾線</button>
+          <button type="button" class="brush-btn" data-brush="watercolor">〰 水彩暈染</button>
+          <button type="button" class="brush-btn" data-brush="airbrush">◌ 柔光氣刷</button>
+          <button type="button" class="brush-btn" data-brush="pearl">◎ 晶鑽點珠</button>
+          <button type="button" class="brush-btn" data-brush="sparkle">✦ 細閃星塵</button>
+          <button type="button" class="brush-btn" data-brush="charcoal">◼ 炭筆乾刷</button>
+        </div>
+        <p class="hint" id="brushHint">極細勾線：乾淨實心線條，適合法式邊緣與描邊。</p>
+
+        <div class="row-2">
+          <label>顏色<div class="color-wrap"><input type="color" id="brushColor" value="#3d566e" /><span id="brushHex">#3D566E</span></div></label>
+          <label>尺規模式（常駐顯示／吸附）
+            <select id="rulerMode">
+              <option value="none" selected>關閉尺規</option>
+              <option value="cross">中心十字尺（常駐）</option>
+              <option value="grid">九宮格尺（常駐）</option>
+              <option value="angle">45° 角度尺（常駐）</option>
+              <option value="line">直線尺（拖曳畫直線）</option>
+              <option value="circle">圓形尺（拖曳畫圓形）</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row-2">
+          <label>
+            <span class="label-row"><span id="modeSizeLabel">筆刷粗細</span><input type="number" class="num-input" id="brushSizeNum" min="1" max="120" value="8" /></span>
+            <input type="range" id="brushSize" min="1" max="120" value="8" />
+          </label>
+          <label>
+            <span class="label-row"><span id="modeAlphaLabel">筆刷透明</span><input type="number" class="num-input" id="brushAlphaNum" min="5" max="100" value="90" /></span>
+            <input type="range" id="brushAlpha" min="5" max="100" value="90" />
+          </label>
+        </div>
+
+        <label>
+          <span class="label-row">
+            <span id="modeSpreadLabel">紋理／擴散強度（炭筆斷續、星塵範圍、水彩邊界）</span>
+            <input type="number" class="num-input" id="brushSpreadNum" min="0" max="100" value="50" />
+          </span>
+          <input type="range" id="brushSpread" min="0" max="100" value="50" />
+        </label>
+        <p class="hint">選「中心十字／九宮格／45°」會直接顯示尺規；選「直線尺／圓形尺」按住拖曳會顯示吸附預覽，放開完成。</p>
+        <button type="button" id="clearDrawBtn">清除手繪圖層</button>
+      </section>
+
+      <!-- 2. 50 款造型各異貼圖＋改色 -->
+      <section id="tab-stickers" class="card hidden">
+        <h2>造型各異貼圖庫（50 款）</h2>
+        <div class="row-2">
+          <label>貼圖色彩
+            <div class="color-wrap"><input type="color" id="stickerTintColor" value="#3d566e" /><span id="stickerTintHex">#3D566E</span></div>
+          </label>
+          <label>著色模式
+            <select id="stickerTintMode">
+              <option value="tint" selected>單色改色</option>
+              <option value="original">保留原色</option>
+            </select>
+          </label>
+        </div>
+        <div class="sticker-grid" id="stickerGrid"></div>
+      </section>
+
+      <!-- 3. 簽名檔（完整字體與效果） -->
       <section id="tab-sig" class="card">
-        <h2>透明簽名檔生成器</h2>
-        <div class="sig-preview-box">
-          <img id="sigPreviewImg" alt="簽名檔預覽" />
+        <h2>透明簽名檔與文字特效</h2>
+        <div class="sig-preview"><img id="sigPreviewImg" alt="簽名預覽" /></div>
+        <div class="row-2">
+          <label>主簽名<input type="text" id="sigText" value="Atelier Nail" /></label>
+          <label>日期（可留空）<input type="text" id="sigDate" value="2026.12" /></label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span class="label-row"><span>主字級</span><input type="number" class="num-input" id="textSizeNum" min="20" max="160" value="74" /></span>
+            <input type="range" id="textSize" min="20" max="160" step="2" value="74" />
+          </label>
+          <label>
+            <span class="label-row"><span>日期字級</span><input type="number" class="num-input" id="dateSizeNum" min="14" max="90" value="34" /></span>
+            <input type="range" id="dateSize" min="14" max="90" step="2" value="34" />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span class="label-row"><span>主弧度 <button type="button" class="mini" data-reset="textCurve">0</button></span><input type="number" class="num-input" id="textCurveNum" min="-100" max="100" value="24" /></span>
+            <input type="range" id="textCurve" min="-100" max="100" value="24" />
+          </label>
+          <label>
+            <span class="label-row"><span>日期弧度 <button type="button" class="mini" data-reset="dateCurve">0</button></span><input type="number" class="num-input" id="dateCurveNum" min="-100" max="100" value="0" /></span>
+            <input type="range" id="dateCurve" min="-100" max="100" value="0" />
+          </label>
         </div>
 
         <div class="row-2">
-          <label>
-            品牌／主簽名
-            <input type="text" id="sigText" value="Atelier Nail" />
-          </label>
-          <label>
-            日期（可留空）
-            <input type="text" id="sigDate" value="2026.12" />
-          </label>
-        </div>
-
-        <div class="row-2">
-          <label>
-            <span class="label-row">
-              <span>主簽名字級</span>
-              <strong id="textSizeVal">74px</strong>
-            </span>
-            <input type="range" id="textSize" min="32" max="136" step="2" value="74" />
-          </label>
-          <label>
-            <span class="label-row">
-              <span>日期字級</span>
-              <strong id="dateSizeVal">34px</strong>
-            </span>
-            <input type="range" id="dateSize" min="18" max="76" step="2" value="34" />
-          </label>
-        </div>
-
-        <label>
-          <span class="label-row">
-            <span>主簽名弧度（-100 凹 ～ +100 拱）</span>
-            <span><strong id="textCurveVal">24</strong> <button type="button" class="mini" data-reset="textCurve">歸零</button></span>
-          </span>
-          <input type="range" id="textCurve" min="-100" max="100" step="1" value="24" />
-        </label>
-
-        <label>
-          <span class="label-row">
-            <span>日期弧度（獨立設定）</span>
-            <span><strong id="dateCurveVal">0</strong> <button type="button" class="mini" data-reset="dateCurve">歸零</button></span>
-          </span>
-          <input type="range" id="dateCurve" min="-100" max="100" step="1" value="0" />
-        </label>
-
-        <div class="row-2">
-          <label>
-            字體風格
+          <label>字形（完整中英手寫／草體／可愛）
             <select id="sigFont">
-              <optgroup label="中文／通用">
-                <option value="'Noto Serif TC', Georgia, serif">思源宋體（優雅明體）</option>
-                <option value="'LXGW WenKai TC', cursive">霞鶩文楷（手寫書法）</option>
-                <option value="'Noto Sans TC', sans-serif">思源黑體（俐落現代）</option>
-              </optgroup>
-              <optgroup label="英文／品牌感">
-                <option value="'Playfair Display', Georgia, serif">Playfair（時尚襯線）</option>
-                <option value="'Cormorant Garamond', Georgia, serif">Cormorant（法式高冷）</option>
-                <option value="'Dancing Script', cursive">Dancing Script（連筆手寫）</option>
-                <option value="'Pacifico', cursive">Pacifico（圓潤復古）</option>
-                <option value="'Cinzel', Georgia, serif">Cinzel（精品雕字）</option>
-                <option value="'Space Mono', monospace">Space Mono（打字機）</option>
-              </optgroup>
-              <optgroup label="本機備援">
-                <option value="Georgia, serif">襯線優雅</option>
-                <option value="'Helvetica Neue', sans-serif">極簡無襯線</option>
-                <option value="'Courier New', monospace">打字機手感</option>
-              </optgroup>
+              <option value="'Noto Serif TC', Georgia, serif">思源宋體</option>
+              <option value="'LXGW WenKai TC', cursive">霞鶩文楷（中文手寫）</option>
+              <option value="'Ma Shan Zheng', cursive">毛筆手寫（中文狂草）</option>
+              <option value="'Long Cang', cursive">龍藏草書（中文手寫）</option>
+              <option value="'Zhi Mang Xing', cursive">知 Mang 行書（中文手寫）</option>
+              <option value="'Noto Sans TC', sans-serif">思源黑體</option>
+              <option value="'Caveat', cursive">Caveat（英文手寫）</option>
+              <option value="'Kalam', cursive">Kalam（英文筆記手寫）</option>
+              <option value="'Sacramento', cursive">Sacramento（英文細草）</option>
+              <option value="'Allura', cursive">Allura（英文花體草寫）</option>
+              <option value="'Dancing Script', cursive">Dancing Script</option>
+              <option value="'Great Vibes', cursive">Great Vibes</option>
+              <option value="'Parisienne', cursive">Parisienne</option>
+              <option value="'Pacifico', cursive">Pacifico</option>
+              <option value="'ZCOOL KuaiLe', cursive">站酷快樂體（可愛）</option>
+              <option value="'Playfair Display', Georgia, serif">Playfair</option>
+              <option value="'Cormorant Garamond', Georgia, serif">Cormorant</option>
+              <option value="'Cinzel', Georgia, serif">Cinzel</option>
             </select>
           </label>
-          <label>
-            文字顏色（自由選色）
-            <div class="color-picker-wrap">
-              <input type="color" id="sigColor" value="#ffffff" aria-label="選擇文字顏色" />
-              <span class="color-hex" id="sigColorHex">#FFFFFF</span>
-            </div>
+          <label>疊加效果
+            <select id="sigBlend">
+              <option value="source-over" selected>正常疊加</option>
+              <option value="multiply">正片疊底</option>
+              <option value="screen">濾色提亮</option>
+              <option value="overlay">覆蓋對比</option>
+              <option value="lighter">光感疊加</option>
+            </select>
           </label>
         </div>
 
-        <div class="swatch-row" id="colorSwatches" aria-label="常用色票">
-          <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff;" title="純白"></button>
-          <button type="button" class="swatch" data-color="#252220" style="background:#252220;" title="炭黑"></button>
-          <button type="button" class="swatch" data-color="#8c6d58" style="background:#8c6d58;" title="暖咖"></button>
-          <button type="button" class="swatch" data-color="#d88a9c" style="background:#d88a9c;" title="野莓粉"></button>
-          <button type="button" class="swatch" data-color="#4e7969" style="background:#4e7969;" title="翡翠綠"></button>
-          <button type="button" class="swatch" data-color="#c9a96e" style="background:#c9a96e;" title="香檳金"></button>
-          <button type="button" class="swatch" data-color="#7b7485" style="background:#7b7485;" title="煙灰紫"></button>
+        <div class="row-3">
+          <button type="button" class="mini" id="styleBoldBtn">B 粗體</button>
+          <button type="button" class="mini" id="styleItalicBtn">I 斜體</button>
+          <button type="button" class="mini" id="styleUnderlineBtn">U 底顯</button>
         </div>
 
         <div class="row-2">
-          <label>
-            文字效果
-            <select id="sigEffect">
-              <option value="none">無效果</option>
-              <option value="shadow" selected>柔和投影</option>
-              <option value="stroke">細描邊</option>
-              <option value="glow">微發光</option>
-              <option value="offset">雙層錯位</option>
-            </select>
-          </label>
-          <label>
-            <span class="label-row">
-              <span>字距</span>
-              <span id="sigTrackingVal">4px</span>
-            </span>
-            <input type="range" id="sigTracking" min="0" max="24" step="1" value="4" />
-          </label>
+          <label>顏色<div class="color-wrap"><input type="color" id="sigColor" value="#ffffff" /><span id="sigColorHex">#FFFFFF</span></div></label>
+          <div class="swatch-row" id="sigSwatches" style="align-items:flex-end;">
+            <button type="button" class="swatch active" data-color="#ffffff" style="background:#ffffff;"></button>
+            <button type="button" class="swatch" data-color="#cfe8ff" style="background:#cfe8ff;"></button>
+            <button type="button" class="swatch" data-color="#6e8ca6" style="background:#6e8ca6;"></button>
+            <button type="button" class="swatch" data-color="#9b8fc2" style="background:#9b8fc2;"></button>
+            <button type="button" class="swatch" data-color="#252220" style="background:#252220;"></button>
+          </div>
         </div>
 
-        <div class="sticker-actions">
+        <div class="row-2">
           <button type="button" id="downloadSigBtn">下載透明 PNG</button>
-          <button type="button" class="primary" id="addSigToCanvasBtn">＋ 放上畫布</button>
+          <button type="button" class="primary" id="addSigBtn">＋ 放上畫布</button>
         </div>
       </section>
 
-      <section id="tab-mood" class="card" style="display:none;">
-        <h2>固定對話串捷徑與小圖匯入</h2>
-        <p class="hint">
-          預設使用你的固定對話串連結（亦可手動修改並暫存於本機）。點開後貼上固定指令並傳美甲照，再把下載的小圖匯入排版。
-        </p>
-
-        <div class="mood-link-bar">
-          <a
-            id="openChatThreadBtn"
-            class="btn-link primary"
-            href="https://share.gemini.google/XlQgs4m9xtkK"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            開啟「美甲小圖庫」對話框
-          </a>
-          <button type="button" id="copyFixedPromptBtn">複製固定指令</button>
-        </div>
-
-        <label>
-          固定對話串網址（暫存於本機）
-          <input
-            type="text"
-            id="threadUrlInput"
-            value="https://share.gemini.google/XlQgs4m9xtkK"
-            placeholder="https://share.gemini.google/..."
-          />
-        </label>
-
-        <label>
-          固定指令內容
-          <textarea id="fixedPromptText" readonly></textarea>
-        </label>
-
-        <div class="row-2">
-          <label>
-            匯入小圖比例
-            <select id="stickerRatio">
-              <option value="1 / 1">1:1 正方形</option>
-              <option value="3 / 4">3:4 直式</option>
-              <option value="4 / 3">4:3 橫式</option>
-            </select>
-          </label>
-          <label>
-            匯入小圖邊框
-            <select id="stickerFrame">
-              <option value="none">無邊框</option>
-              <option value="frame-white">細白框</option>
-              <option value="frame-polaroid">拍立得</option>
-              <option value="frame-round">圓角</option>
-            </select>
-          </label>
-        </div>
-
-        <button type="button" class="primary" id="uploadStickerBtn">＋ 自行上傳小圖（支援多選）</button>
-        <input type="file" id="stickerFileInput" class="hidden-input" accept="image/*" multiple />
-
-        <div id="stickerGrid" class="sticker-grid"></div>
+      <!-- 4. 小圖庫 -->
+      <section id="tab-mood" class="card hidden">
+        <h2>小圖匯入與固定指令</h2>
+        <a class="btn-link primary" href="https://share.gemini.google/XlQgs4m9xtkK" target="_blank" rel="noopener noreferrer">開啟固定對話框</a>
+        <button type="button" id="copyPromptBtn">複製固定指令</button>
+        <textarea id="promptBox" readonly rows="4"></textarea>
+        <button type="button" id="uploadStickerBtn">＋ 上傳自訂小圖</button>
+        <input type="file" id="stickerFileInput" class="hidden" accept="image/*" multiple />
       </section>
     </aside>
 
     <section class="stage-panel">
       <div class="toolbar">
         <div class="toolbar-group">
-          <label style="flex-direction:row; align-items:center; gap:6px;">
-            <span>比例</span>
-            <select id="canvasRatio" style="width:auto;">
-              <option value="original">原圖比例</option>
+          <label style="flex-direction:row;align-items:center;gap:6px;"><span>比例</span>
+            <select id="ratioSelect" style="width:auto;">
+              <option value="original">原圖</option>
               <option value="3/4">3:4</option>
               <option value="4/5">4:5</option>
-              <option value="4/3">4:3</option>
-              <option value="16/9">16:9</option>
               <option value="9/16" selected>9:16</option>
+              <option value="16/9">16:9</option>
             </select>
           </label>
-          <label style="flex-direction:row; align-items:center; gap:6px;">
-            <span>外框</span>
-            <select id="backdropMode" style="width:auto;">
+          <label style="flex-direction:row;align-items:center;gap:6px;"><span>外框</span>
+            <select id="backdropSelect" style="width:auto;">
               <option value="blur" selected>朦朧填滿</option>
               <option value="contain">完整留邊</option>
               <option value="cover">裁切填滿</option>
             </select>
           </label>
-          <label id="blurControlWrap" style="flex-direction:row; align-items:center; gap:6px;">
-            <span>朦朧</span>
-            <input type="range" id="blurPercent" min="0" max="100" step="1" value="45" style="width:88px;" />
-            <strong id="blurPercentVal">45%</strong>
-          </label>
-          <label style="flex-direction:row; align-items:center; gap:6px;">
-            <span>超清上限</span>
-            <select id="exportCap" style="width:auto;">
-              <option value="2400">手機穩妥 2400px</option>
-              <option value="3072" selected>超高清 3072px</option>
-              <option value="4096">極致 4096px</option>
-            </select>
+          <label style="flex-direction:row;align-items:center;gap:6px;"><span>朦朧</span>
+            <input type="range" id="blurRange" min="0" max="100" value="45" style="width:76px;" />
+            <input type="number" class="num-input" id="blurNum" min="0" max="100" value="45" style="width:52px !important;" />
           </label>
         </div>
-        <div class="toolbar-group">
-          <button type="button" id="clearLayersBtn">清空貼層</button>
-        </div>
+        <button type="button" id="clearLayersBtn">清空貼層</button>
       </div>
 
       <div class="canvas-wrap" id="canvasWrap">
-        <div class="stage-box" id="stageBox" style="width:320px; height:568px;">
+        <div class="stage-box" id="stageBox">
           <div class="stage-clip">
-            <img id="blurBackdrop" class="blur-backdrop" alt="朦朧外框背景" />
-            <img id="basePhoto" class="base-photo" alt="美甲原圖" style="display:none;" />
-            <div class="guide-v" id="guideV"></div>
-            <div class="guide-h" id="guideH"></div>
+            <img id="blurBackdrop" class="blur-backdrop" alt="" />
+            <img id="basePhoto" class="base-photo" alt="" />
+            <canvas id="drawCanvas" class="draw-canvas"></canvas>
+            <canvas id="rulerOverlay" class="ruler-overlay"></canvas>
           </div>
         </div>
       </div>
 
-      <div class="layer-bar" id="layerBar">
-        <span>尚未選取貼層。點擊左側「放上畫布」或拖曳小圖到畫布上。</span>
-      </div>
+      <div class="layer-bar" id="layerBar">尚未選取貼層。</div>
     </section>
   </main>
 
-  <div class="export-modal" id="exportModal" role="dialog" aria-modal="true" aria-label="合成圖預覽與儲存">
+  <div class="export-modal" id="exportModal">
     <div class="export-card">
-      <div class="export-meta">
-        <strong>超高清預覽（iPhone 可長按存到照片）</strong>
-        <span id="exportDimLabel"></span>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
+        <strong>超高清預覽</strong><span id="exportDim"></span>
       </div>
-      <img id="exportPreviewImg" alt="合成圖預覽" />
-      <div class="export-actions">
-        <select id="exportFormat" style="width:auto;">
-          <option value="image/png" selected>PNG（無損）</option>
-          <option value="image/jpeg">JPG（較省容量）</option>
-        </select>
-        <button type="button" id="closeExportModalBtn">關閉</button>
-        <button type="button" class="primary" id="shareSaveBtn">分享／儲存圖片</button>
+      <img id="exportImg" alt="" />
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" id="closeExportBtn">關閉</button>
+        <button type="button" class="primary" id="saveExportBtn">下載圖片</button>
       </div>
     </div>
   </div>
@@ -851,885 +416,604 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const FIXED_PROMPT =
-      "這是我的「美甲小圖庫」固定對話串。之後我每次會傳一張新的美甲照，請你幫我生成 3～5 張適合該美甲色系與氛圍的獨立小圖（例如花藝、布料、光影靜物），比例與邊框依圖片氣質自行決定。這3-5張要獨立生成，嚴格規則：只輸出單獨的小圖本身，不要合併到美甲照上、不要出現手或指甲、不要加文字或浮水印。";
+    (function () {
+      const FIXED_PROMPT = "這是我的「美甲小圖庫」固定對話串。之後我每次會傳一張新的美甲照，請你幫我生成 3～5 張適合該美甲色系與氛圍的獨立小圖（花藝、布料、光影靜物），只輸出單獨小圖本身，不要合併到美甲照、不要出現手或指甲、不要加文字或浮水印。";
+      document.getElementById("promptBox").value = FIXED_PROMPT;
 
-    const DEFAULT_THREAD_URL = "https://share.gemini.google/XlQgs4m9xtkK";
-    const STORAGE_KEY = "atelier_nail_studio_v9";
-
-    const state = {
-      baseImg: null,
-      baseSrc: "",
-      ratio: "9/16",
-      backdropMode: "blur", // "blur" | "contain" | "cover"
-      blurPercent: 45,
-      exportCap: 3072,
-      layers: [],
-      selectedId: null,
-      stickers: [],
-      threadUrl: DEFAULT_THREAD_URL,
-      sig: {
-        text: "Atelier Nail",
-        date: "2026.12",
-        textSize: 74,
-        dateSize: 34,
-        textCurve: 24,
-        dateCurve: 0,
-        font: "'Noto Serif TC', Georgia, serif",
-        color: "#ffffff",
-        effect: "shadow",
-        tracking: 4
-      }
-    };
-
-    const toastEl = document.getElementById("toast");
-    const stageBox = document.getElementById("stageBox");
-    const canvasWrap = document.getElementById("canvasWrap");
-    const blurBackdrop = document.getElementById("blurBackdrop");
-    const basePhoto = document.getElementById("basePhoto");
-    const guideV = document.getElementById("guideV");
-    const guideH = document.getElementById("guideH");
-    const layerBar = document.getElementById("layerBar");
-    const stickerGrid = document.getElementById("stickerGrid");
-    const openChatThreadBtn = document.getElementById("openChatThreadBtn");
-    const threadUrlInput = document.getElementById("threadUrlInput");
-    const fixedPromptText = document.getElementById("fixedPromptText");
-    const exportModal = document.getElementById("exportModal");
-    const exportPreviewImg = document.getElementById("exportPreviewImg");
-    const exportDimLabel = document.getElementById("exportDimLabel");
-    const exportFormatSelect = document.getElementById("exportFormat");
-
-    let lastExportCanvas = null;
-    let currentExportUrl = "";
-    let currentExportFile = null;
-
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2500);
-    }
-
-    function normalizeThreadUrl(url) {
-      const cleaned = (url || "").trim();
-      return /^https?:\/\//i.test(cleaned) ? cleaned : DEFAULT_THREAD_URL;
-    }
-
-    function savePrefs() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          threadUrl: state.threadUrl,
-          sig: state.sig,
-          ratio: state.ratio,
-          backdropMode: state.backdropMode,
-          blurPercent: state.blurPercent,
-          exportCap: state.exportCap
-        }));
-      } catch (_) {}
-    }
-
-    function loadPrefs() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const p = JSON.parse(raw);
-        if (p.threadUrl) state.threadUrl = normalizeThreadUrl(p.threadUrl);
-        if (p.sig) state.sig = { ...state.sig, ...p.sig };
-        if (p.ratio) state.ratio = p.ratio;
-        if (p.backdropMode) state.backdropMode = p.backdropMode;
-        if (typeof p.blurPercent === "number") state.blurPercent = p.blurPercent;
-        if (p.exportCap) state.exportCap = Number(p.exportCap) || 3072;
-      } catch (_) {}
-    }
-
-    function syncBackdropUI() {
-      const blurWrap = document.getElementById("blurControlWrap");
-      const blurVal = document.getElementById("blurPercentVal");
-      const modeSelect = document.getElementById("backdropMode");
-      const rangeEl = document.getElementById("blurPercent");
-
-      modeSelect.value = state.backdropMode;
-      rangeEl.value = state.blurPercent;
-      blurVal.textContent = `${state.blurPercent}%`;
-
-      const isBlur = state.backdropMode === "blur";
-      blurWrap.style.display = isBlur ? "inline-flex" : "none";
-      basePhoto.classList.toggle("contain", state.backdropMode !== "cover");
-
-      if (state.baseSrc && isBlur) {
-        const blurPx = (state.blurPercent / 100) * 48;
-        blurBackdrop.src = state.baseSrc;
-        blurBackdrop.style.filter = `blur(${blurPx.toFixed(1)}px) saturate(1.08)`;
-        blurBackdrop.style.display = "block";
-      } else {
-        blurBackdrop.style.display = "none";
-      }
-    }
-
-    function syncThreadLink() {
-      const safeUrl = normalizeThreadUrl(threadUrlInput.value);
-      state.threadUrl = safeUrl;
-      threadUrlInput.value = safeUrl;
-      openChatThreadBtn.href = safeUrl;
-      savePrefs();
-    }
-
-    function hexToRgb(hex) {
-      const clean = (hex || "#ffffff").replace("#", "");
-      if (clean.length !== 6) return { r: 255, g: 255, b: 255 };
-      return {
-        r: parseInt(clean.slice(0, 2), 16) || 0,
-        g: parseInt(clean.slice(2, 4), 16) || 0,
-        b: parseInt(clean.slice(4, 6), 16) || 0
+      const BRUSH_HINTS = {
+        liner: "極細勾線：乾淨實心線條，適合法式邊緣與描邊。",
+        watercolor: "水彩暈染：中心較實、邊緣微擴散的透感疊色。",
+        airbrush: "柔光氣刷：平滑漸層噴霧，適合底色過渡。",
+        pearl: "晶鑽點珠：帶高光與陰影的立體圓點。",
+        sparkle: "細閃星塵：分佈均勻的微粒光點，擴散控制範圍。",
+        charcoal: "炭筆乾刷：斷續顆粒筆觸，擴散控制顆粒密度。"
       };
-    }
 
-    function isLightColor(hex) {
-      const { r, g, b } = hexToRgb(hex);
-      return (0.299 * r + 0.587 * g + 0.114 * b) > 150;
-    }
+      const stageBox = document.getElementById("stageBox");
+      const canvasWrap = document.getElementById("canvasWrap");
+      const blurBackdrop = document.getElementById("blurBackdrop");
+      const basePhoto = document.getElementById("basePhoto");
+      const drawCanvas = document.getElementById("drawCanvas");
+      const drawCtx = drawCanvas.getContext("2d");
+      const rulerOverlay = document.getElementById("rulerOverlay");
+      const rulerCtx = rulerOverlay.getContext("2d");
+      const layerBar = document.getElementById("layerBar");
+      const toast = document.getElementById("toast");
 
-    function drawCurvedLine(ctx, text, centerX, baseY, fontSize, curve, fontFamily, color, effect, tracking) {
-      if (!text) return;
-      const chars = Array.from(text);
-      ctx.save();
-      ctx.font = `600 ${fontSize}px ${fontFamily}`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
+      const state = {
+        baseImg: null, baseSrc: "", ratio: "9/16", backdrop: "blur", blur: 45,
+        drawMode: false, eraser: false, brush: "liner", color: "#3d566e",
+        ruler: "none",
+        brushCfg: { size: 8, alpha: 90, spread: 50 },
+        eraserCfg: { size: 28, alpha: 100, spread: 20 },
+        stickerTint: "#3d566e", stickerTintMode: "tint",
+        layers: [], selectedId: null, history: [], historyIdx: -1,
+        sig: {
+          text: "Atelier Nail", date: "2026.12",
+          textSize: 74, dateSize: 34, textCurve: 24, dateCurve: 0,
+          font: "'Noto Serif TC', Georgia, serif", color: "#ffffff",
+          blend: "source-over", bold: false, italic: false, underline: false, tracking: 4
+        }
+      };
 
-      const widths = chars.map((ch) => ctx.measureText(ch).width + tracking);
-      const totalWidth = Math.max(1, widths.reduce((a, b) => a + b, 0) - tracking);
-      const curveFactor = curve / 100;
-      const maxSag = fontSize * 1.35 * curveFactor;
+      function activeToolCfg() { return state.eraser ? state.eraserCfg : state.brushCfg; }
+      function clamp(v, min, max) { const n = Number(v); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min; }
+      function showToast(msg) {
+        toast.textContent = msg; toast.classList.add("show");
+        clearTimeout(showToast._t); showToast._t = setTimeout(() => toast.classList.remove("show"), 2000);
+      }
 
-      let cursorX = centerX - totalWidth / 2;
-      const points = chars.map((ch, i) => {
-        const w = widths[i];
-        const midX = cursorX + w / 2 - tracking / 2;
-        const norm = (midX - centerX) / (totalWidth / 2 || 1);
-        const yOffset = -maxSag * (1 - norm * norm);
-        const angle = Math.atan2(2 * maxSag * norm, totalWidth / 2 || 1);
-        cursorX += w;
-        return { ch, x: midX, y: baseY + yOffset, angle };
-      });
+      function bindPair(rangeId, numId, getter, setter) {
+        const r = document.getElementById(rangeId), n = document.getElementById(numId);
+        const min = Number(r.min), max = Number(r.max);
+        const sync = (val) => { const v = clamp(val, min, max); setter(v); r.value = v; n.value = v; };
+        r.addEventListener("input", () => sync(r.value));
+        n.addEventListener("change", () => sync(n.value));
+        return () => { const v = getter(); r.value = v; n.value = v; };
+      }
 
-      const paintPass = (dx, dy, fillStyle, strokeStyle, shadowBlur, shadowColor) => {
-        points.forEach((p) => {
-          ctx.save();
-          ctx.translate(p.x + dx, p.y + dy);
-          ctx.rotate(p.angle);
-          ctx.shadowColor = shadowColor || "transparent";
-          ctx.shadowBlur = shadowBlur || 0;
-          if (strokeStyle) {
-            ctx.strokeStyle = strokeStyle;
-            ctx.lineWidth = Math.max(2, fontSize * 0.06);
-            ctx.lineJoin = "round";
-            ctx.strokeText(p.ch, 0, 0);
+      const syncSizePair = bindPair("brushSize", "brushSizeNum", () => activeToolCfg().size, (v) => activeToolCfg().size = v);
+      const syncAlphaPair = bindPair("brushAlpha", "brushAlphaNum", () => activeToolCfg().alpha, (v) => activeToolCfg().alpha = v);
+      const syncSpreadPair = bindPair("brushSpread", "brushSpreadNum", () => activeToolCfg().spread, (v) => activeToolCfg().spread = v);
+
+      function syncDrawUI() {
+        drawCanvas.classList.toggle("active", state.drawMode);
+        document.getElementById("toggleDrawBtn").textContent = state.drawMode ? "手繪：開啟（作畫中）" : "手繪：關閉（移圖）";
+        document.getElementById("eraserBtn").classList.toggle("active-tool", state.eraser);
+        document.getElementById("modeSizeLabel").textContent = state.eraser ? "橡皮擦粗細" : "筆刷粗細";
+        document.getElementById("modeAlphaLabel").textContent = state.eraser ? "橡皮擦強度" : "筆刷透明";
+        document.getElementById("modeSpreadLabel").textContent = state.eraser ? "橡皮擦邊緣柔化" : "紋理／擴散強度";
+        document.getElementById("brushHint").textContent = BRUSH_HINTS[state.brush] || "";
+        syncSizePair(); syncAlphaPair(); syncSpreadPair();
+      }
+
+      function snapshot() {
+        const snap = { layers: JSON.parse(JSON.stringify(state.layers)), draw: drawCanvas.toDataURL("image/png") };
+        state.history = state.history.slice(0, state.historyIdx + 1);
+        state.history.push(snap);
+        if (state.history.length > 20) state.history.shift();
+        state.historyIdx = state.history.length - 1;
+        document.getElementById("undoBtn").disabled = state.historyIdx <= 0;
+        document.getElementById("redoBtn").disabled = state.historyIdx >= state.history.length - 1;
+      }
+      function restore(idx) {
+        const snap = state.history[idx]; if (!snap) return;
+        state.historyIdx = idx;
+        state.layers = JSON.parse(JSON.stringify(snap.layers));
+        state.selectedId = state.layers[state.layers.length - 1]?.id || null;
+        renderLayers();
+        const im = new Image();
+        im.onload = () => { drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height); drawCtx.drawImage(im, 0, 0, drawCanvas.width, drawCanvas.height); };
+        im.src = snap.draw;
+        document.getElementById("undoBtn").disabled = state.historyIdx <= 0;
+        document.getElementById("redoBtn").disabled = state.historyIdx >= state.history.length - 1;
+      }
+      document.getElementById("undoBtn").onclick = () => restore(state.historyIdx - 1);
+      document.getElementById("redoBtn").onclick = () => restore(state.historyIdx + 1);
+
+      function resizeStage() {
+        const maxW = Math.max(240, canvasWrap.clientWidth - 32), maxH = 540;
+        let aspect = 9 / 16;
+        if (state.ratio === "original" && state.baseImg) aspect = state.baseImg.naturalWidth / Math.max(1, state.baseImg.naturalHeight);
+        else { const [w, h] = state.ratio.split("/").map(Number); if (w && h) aspect = w / h; }
+        let w = maxW, h = w / aspect;
+        if (h > maxH) { h = maxH; w = h * aspect; }
+        w = Math.round(w); h = Math.round(h);
+        const tmp = document.createElement("canvas");
+        tmp.width = Math.max(1, drawCanvas.width); tmp.height = Math.max(1, drawCanvas.height);
+        tmp.getContext("2d").drawImage(drawCanvas, 0, 0);
+        stageBox.style.width = w + "px"; stageBox.style.height = h + "px";
+        drawCanvas.width = w; drawCanvas.height = h; rulerOverlay.width = w; rulerOverlay.height = h;
+        drawCtx.drawImage(tmp, 0, 0, w, h); renderRuler();
+      }
+
+      let rulerAnchor = null, rulerCurrent = null;
+      function renderRuler() {
+        const w = rulerOverlay.width, h = rulerOverlay.height;
+        rulerCtx.clearRect(0, 0, w, h);
+        const isStatic = state.ruler === "cross" || state.ruler === "grid" || state.ruler === "angle";
+        const isActiveDrag = (state.ruler === "line" || state.ruler === "circle") && rulerAnchor && rulerCurrent;
+        rulerOverlay.classList.toggle("show", isStatic || isActiveDrag);
+        if (!isStatic && !isActiveDrag) return;
+
+        rulerCtx.save();
+        rulerCtx.strokeStyle = "rgba(91,130,166,0.78)";
+        rulerCtx.lineWidth = 1.5;
+        rulerCtx.setLineDash([6, 4]);
+
+        if (state.ruler === "cross" || state.ruler === "angle") {
+          rulerCtx.beginPath(); rulerCtx.moveTo(w / 2, 0); rulerCtx.lineTo(w / 2, h);
+          rulerCtx.moveTo(0, h / 2); rulerCtx.lineTo(w, h / 2); rulerCtx.stroke();
+        }
+        if (state.ruler === "grid") {
+          for (let i = 1; i <= 2; i++) {
+            rulerCtx.beginPath(); rulerCtx.moveTo((w * i) / 3, 0); rulerCtx.lineTo((w * i) / 3, h);
+            rulerCtx.moveTo(0, (h * i) / 3); rulerCtx.lineTo(w, (h * i) / 3); rulerCtx.stroke();
           }
-          ctx.fillStyle = fillStyle;
-          ctx.fillText(p.ch, 0, 0);
+        }
+        if (state.ruler === "angle") {
+          rulerCtx.beginPath(); rulerCtx.moveTo(0, 0); rulerCtx.lineTo(w, h);
+          rulerCtx.moveTo(w, 0); rulerCtx.lineTo(0, h); rulerCtx.stroke();
+        }
+        if (isActiveDrag && state.ruler === "line") {
+          rulerCtx.beginPath(); rulerCtx.moveTo(rulerAnchor.x, rulerAnchor.y); rulerCtx.lineTo(rulerCurrent.x, rulerCurrent.y); rulerCtx.stroke();
+          const angle = Math.atan2(rulerCurrent.y - rulerAnchor.y, rulerCurrent.x - rulerAnchor.x);
+          rulerCtx.setLineDash([]);
+          rulerCtx.translate(rulerAnchor.x, rulerAnchor.y); rulerCtx.rotate(angle);
+          rulerCtx.fillStyle = "rgba(91,130,166,0.14)";
+          rulerCtx.fillRect(-12, -10, Math.hypot(rulerCurrent.x - rulerAnchor.x, rulerCurrent.y - rulerAnchor.y) + 24, 20);
+        }
+        if (isActiveDrag && state.ruler === "circle") {
+          const r = Math.hypot(rulerCurrent.x - rulerAnchor.x, rulerCurrent.y - rulerAnchor.y);
+          rulerCtx.beginPath(); rulerCtx.arc(rulerAnchor.x, rulerAnchor.y, r, 0, Math.PI * 2); rulerCtx.stroke();
+          rulerCtx.beginPath(); rulerCtx.moveTo(rulerAnchor.x - 6, rulerAnchor.y); rulerCtx.lineTo(rulerAnchor.x + 6, rulerAnchor.y);
+          rulerCtx.moveTo(rulerAnchor.x, rulerAnchor.y - 6); rulerCtx.lineTo(rulerAnchor.x, rulerAnchor.y + 6); rulerCtx.stroke();
+        }
+        rulerCtx.restore();
+      }
+
+      function syncBackdrop() {
+        const isBlur = state.backdrop === "blur";
+        basePhoto.classList.toggle("contain", state.backdrop !== "cover");
+        if (state.baseSrc && isBlur) {
+          blurBackdrop.src = state.baseSrc;
+          blurBackdrop.style.filter = `blur(${((state.blur / 100) * 44).toFixed(1)}px) saturate(1.08)`;
+          blurBackdrop.style.display = "block";
+        } else blurBackdrop.style.display = "none";
+      }
+
+      let drawing = false, lastPt = null;
+      function pt(e) {
+        const r = drawCanvas.getBoundingClientRect();
+        return { x: (e.clientX - r.left) * (drawCanvas.width / Math.max(1, r.width)), y: (e.clientY - r.top) * (drawCanvas.height / Math.max(1, r.height)) };
+      }
+
+      function drawShapeOnCanvas(p1, p2) {
+        const cfg = activeToolCfg();
+        const s = cfg.size, a = cfg.alpha / 100, sp = cfg.spread / 100;
+        drawCtx.save();
+        if (state.eraser) {
+          drawCtx.globalCompositeOperation = "destination-out";
+          drawCtx.strokeStyle = `rgba(0,0,0,${a})`;
+          drawCtx.lineWidth = s; drawCtx.lineCap = "round";
+          if (sp > 0.05) drawCtx.filter = `blur(${(sp * s * 0.25).toFixed(1)}px)`;
+        } else {
+          drawCtx.strokeStyle = state.color; drawCtx.fillStyle = state.color; drawCtx.globalAlpha = a;
+          drawCtx.lineWidth = s; drawCtx.lineCap = "round"; drawCtx.lineJoin = "round";
+        }
+        if (state.ruler === "line") {
+          drawCtx.beginPath(); drawCtx.moveTo(p1.x, p1.y); drawCtx.lineTo(p2.x, p2.y); drawCtx.stroke();
+        } else if (state.ruler === "circle") {
+          const r = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+          drawCtx.beginPath(); drawCtx.arc(p1.x, p1.y, r, 0, Math.PI * 2); drawCtx.stroke();
+        }
+        drawCtx.restore();
+      }
+
+      function stampBrush(p1, p2) {
+        const cfg = activeToolCfg();
+        const s = cfg.size, a = cfg.alpha / 100, sp = cfg.spread / 100;
+        drawCtx.save();
+
+        if (state.eraser) {
+          drawCtx.globalCompositeOperation = "destination-out";
+          drawCtx.strokeStyle = `rgba(0,0,0,${a})`;
+          drawCtx.lineWidth = s; drawCtx.lineCap = "round"; drawCtx.lineJoin = "round";
+          if (sp > 0.05) drawCtx.filter = `blur(${(sp * s * 0.22).toFixed(1)}px)`;
+          drawCtx.beginPath(); drawCtx.moveTo(p1.x, p1.y); drawCtx.lineTo(p2.x, p2.y); drawCtx.stroke();
+          drawCtx.restore(); return;
+        }
+
+        const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+        const steps = Math.max(1, Math.ceil(dist / Math.max(1.5, s * 0.25)));
+
+        if (state.brush === "liner") {
+          drawCtx.globalAlpha = a; drawCtx.strokeStyle = state.color; drawCtx.lineWidth = s;
+          drawCtx.lineCap = "round"; drawCtx.lineJoin = "round";
+          drawCtx.beginPath(); drawCtx.moveTo(p1.x, p1.y); drawCtx.lineTo(p2.x, p2.y); drawCtx.stroke();
+        } else if (state.brush === "watercolor") {
+          for (let i = 0; i <= steps; i++) {
+            const x = p1.x + (p2.x - p1.x) * (i / steps), y = p1.y + (p2.y - p1.y) * (i / steps);
+            const g = drawCtx.createRadialGradient(x, y, s * 0.1, x, y, s * (0.9 + sp * 0.9));
+            g.addColorStop(0, state.color); g.addColorStop(1, "rgba(255,255,255,0)");
+            drawCtx.globalAlpha = a * 0.16; drawCtx.fillStyle = g;
+            drawCtx.beginPath(); drawCtx.arc(x, y, s * (0.9 + sp * 0.9), 0, Math.PI * 2); drawCtx.fill();
+          }
+        } else if (state.brush === "airbrush") {
+          for (let i = 0; i <= steps; i++) {
+            const x = p1.x + (p2.x - p1.x) * (i / steps), y = p1.y + (p2.y - p1.y) * (i / steps);
+            const g = drawCtx.createRadialGradient(x, y, 0, x, y, s * 1.4);
+            g.addColorStop(0, state.color); g.addColorStop(1, "rgba(255,255,255,0)");
+            drawCtx.globalAlpha = a * 0.08; drawCtx.fillStyle = g;
+            drawCtx.beginPath(); drawCtx.arc(x, y, s * 1.4, 0, Math.PI * 2); drawCtx.fill();
+          }
+        } else if (state.brush === "pearl") {
+          const step = Math.max(10, s * 1.3);
+          const count = Math.max(1, Math.floor(dist / step));
+          for (let i = 0; i <= count; i++) {
+            const x = p1.x + (p2.x - p1.x) * (i / Math.max(1, count)), y = p1.y + (p2.y - p1.y) * (i / Math.max(1, count));
+            const r = s * 0.55;
+            drawCtx.globalAlpha = a; drawCtx.fillStyle = state.color;
+            drawCtx.beginPath(); drawCtx.arc(x, y, r, 0, Math.PI * 2); drawCtx.fill();
+            drawCtx.fillStyle = "rgba(255,255,255,0.85)";
+            drawCtx.beginPath(); drawCtx.arc(x - r * 0.3, y - r * 0.3, r * 0.28, 0, Math.PI * 2); drawCtx.fill();
+          }
+        } else if (state.brush === "sparkle") {
+          for (let i = 0; i <= steps; i++) {
+            const x = p1.x + (p2.x - p1.x) * (i / steps), y = p1.y + (p2.y - p1.y) * (i / steps);
+            const dots = Math.round(3 + sp * 10);
+            for (let k = 0; k < dots; k++) {
+              const ang = Math.random() * Math.PI * 2, rad = Math.random() * s * (0.6 + sp * 2.4);
+              drawCtx.globalAlpha = a * (0.3 + Math.random() * 0.7); drawCtx.fillStyle = state.color;
+              drawCtx.beginPath(); drawCtx.arc(x + Math.cos(ang) * rad, y + Math.sin(ang) * rad, Math.max(0.8, Math.random() * 2.2), 0, Math.PI * 2); drawCtx.fill();
+            }
+          }
+        } else if (state.brush === "charcoal") {
+          const skip = Math.max(1, Math.round((1 - sp) * 5));
+          for (let i = 0; i <= steps; i += skip) {
+            const x = p1.x + (p2.x - p1.x) * (i / steps), y = p1.y + (p2.y - p1.y) * (i / steps);
+            drawCtx.globalAlpha = a * (0.25 + sp * 0.45); drawCtx.fillStyle = state.color;
+            drawCtx.fillRect(x - s * 0.5, y - s * 0.25, s, Math.max(1.5, s * 0.35));
+          }
+        }
+        drawCtx.restore();
+      }
+
+      drawCanvas.addEventListener("pointerdown", (e) => {
+        if (!state.drawMode) return;
+        e.preventDefault(); drawCanvas.setPointerCapture(e.pointerId);
+        document.body.classList.add("lock-scroll"); drawing = true;
+        const p = pt(e); lastPt = p;
+        if (state.ruler === "line" || state.ruler === "circle") {
+          rulerAnchor = p; rulerCurrent = p; renderRuler();
+        } else {
+          stampBrush(p, p);
+        }
+      });
+      drawCanvas.addEventListener("pointermove", (e) => {
+        if (!drawing) return; e.preventDefault();
+        const p = pt(e);
+        if (state.ruler === "line" || state.ruler === "circle") {
+          rulerCurrent = p; renderRuler();
+        } else {
+          stampBrush(lastPt, p); lastPt = p;
+        }
+      });
+      const finishDraw = () => {
+        if (!drawing) return;
+        if ((state.ruler === "line" || state.ruler === "circle") && rulerAnchor && rulerCurrent) {
+          drawShapeOnCanvas(rulerAnchor, rulerCurrent);
+        }
+        drawing = false; lastPt = null; rulerAnchor = null; rulerCurrent = null; renderRuler();
+        document.body.classList.remove("lock-scroll"); snapshot();
+      };
+      drawCanvas.addEventListener("pointerup", finishDraw); drawCanvas.addEventListener("pointercancel", finishDraw);
+
+      const STICKER_SPECS = [
+        ["蝴蝶結", `<path d="M18 32 L46 50 L18 68 Z M82 32 L54 50 L82 68 Z"/><circle cx="50" cy="50" r="8"/><path d="M46 58 L32 88 M54 58 L68 88"/>`],
+        ["雙層結", `<path d="M16 36 Q38 22 48 50 Q38 78 16 64 Z M84 36 Q62 22 52 50 Q62 78 84 64 Z"/><circle cx="50" cy="50" r="7"/>`],
+        ["單鑽", `<polygon points="50,14 84,50 50,86 16,50"/><line x1="33" y1="33" x2="67" y2="67"/><line x1="67" y1="33" x2="33" y2="67"/>`],
+        ["排鑽", `<circle cx="20" cy="50" r="7"/><circle cx="40" cy="50" r="9"/><circle cx="60" cy="50" r="11"/><circle cx="80" cy="50" r="8"/>`],
+        ["愛心", `<path d="M50 84 C16 60,14 28,34 24 C43 22,48 30,50 36 C52 30,57 22,66 24 C86 28,84 60,50 84 Z"/>`],
+        ["雙心", `<path d="M36 74 C14 58,14 36,28 34 C34 33,37 38,38 42 C44 36,56 32,68 38 C84 46,82 70,56 84"/>`],
+        ["櫻桃", `<path d="M50 20 Q34 42 30 62 M50 20 Q66 42 70 62"/><circle cx="30" cy="68" r="13"/><circle cx="70" cy="68" r="13"/>`],
+        ["小雛菊", `<circle cx="50" cy="24" r="11"/><circle cx="75" cy="42" r="11"/><circle cx="65" cy="72" r="11"/><circle cx="35" cy="72" r="11"/><circle cx="25" cy="42" r="11"/><circle cx="50" cy="50" r="9"/>`],
+        ["鬱金香", `<path d="M26 52 Q26 24 50 18 Q74 24 74 52 Q50 68 26 52 Z"/><line x1="50" y1="58" x2="50" y2="90"/>`],
+        ["四葉草", `<circle cx="36" cy="36" r="15"/><circle cx="64" cy="36" r="15"/><circle cx="36" cy="64" r="15"/><circle cx="64" cy="64" r="15"/><line x1="50" y1="50" x2="50" y2="90"/>`],
+        ["四角星", `<polygon points="50,12 60,40 88,50 60,60 50,88 40,60 12,50 40,40"/>`],
+        ["五角星", `<polygon points="50,14 61,38 87,41 67,58 73,84 50,70 27,84 33,58 13,41 39,38"/>`],
+        ["彎月", `<path d="M64 18 A34 34 0 1 0 74 80 A26 26 0 1 1 64 18 Z"/>`],
+        ["十字架", `<path d="M44 16 H56 V44 H84 V56 H56 V84 H44 V56 H16 V44 H44 Z"/>`],
+        ["皇冠", `<polygon points="16,72 22,32 40,54 50,24 60,54 78,32 84,72"/>`],
+        ["緞帶", `<path d="M16 72 Q50 28 84 68"/><path d="M22 80 Q50 40 78 76"/>`],
+        ["水滴", `<path d="M50 16 C28 46,22 64,22 72 A28 28 0 0 0 78 72 C78 64,72 46,50 16 Z"/>`],
+        ["海星", `<polygon points="50,14 60,40 88,38 66,56 76,84 50,68 24,84 34,56 12,38 40,40"/>`],
+        ["貝殼", `<path d="M18 74 C18 32,82 32,82 74 Z"/><line x1="50" y1="74" x2="50" y2="38"/><line x1="34" y1="74" x2="28" y2="46"/><line x1="66" y1="74" x2="72" y2="46"/>`],
+        ["羽毛", `<path d="M22 78 Q52 46 80 20 Q64 56 38 78 Z"/><line x1="22" y1="78" x2="74" y2="26"/>`],
+        ["音符", `<ellipse cx="34" cy="72" rx="12" ry="9"/><path d="M46 72 V24 L78 18 V60"/><ellipse cx="66" cy="60" rx="12" ry="9"/>`],
+        ["鑰匙", `<circle cx="32" cy="50" r="14"/><line x1="46" y1="50" x2="84" y2="50"/><line x1="70" y1="50" x2="70" y2="66"/><line x1="82" y1="50" x2="82" y2="62"/>`],
+        ["笑臉", `<circle cx="50" cy="50" r="32"/><circle cx="38" cy="42" r="3.5"/><circle cx="62" cy="42" r="3.5"/><path d="M34 58 Q50 72 66 58"/>`],
+        ["蝴蝶", `<path d="M50 52 C26 24,12 34,20 56 C25 68,42 60,50 52 Z M50 52 C74 24,88 34,80 56 C75 68,58 60,50 52 Z"/><line x1="50" y1="32" x2="50" y2="82"/>`],
+        ["貓耳", `<polygon points="20,76 28,26 46,56 54,56 72,26 80,76"/>`],
+        ["雲朵", `<path d="M26 70 H74 A16 16 0 0 0 74 38 A22 22 0 0 0 34 36 A16 16 0 0 0 26 70 Z"/>`],
+        ["閃電", `<polygon points="56,14 26,54 48,54 42,86 74,44 52,44"/>`],
+        ["鎖頭", `<rect x="26" y="46" width="48" height="36" rx="8"/><path d="M34 46 V32 A16 16 0 0 1 66 32 V46"/>`],
+        ["鑽戒", `<polygon points="24,44 36,24 64,24 76,44 50,82"/>`],
+        ["珍珠串", `<circle cx="24" cy="64" r="9"/><circle cx="42" cy="48" r="11"/><circle cx="64" cy="42" r="12"/><circle cx="80" cy="60" r="9"/>`],
+        ["楓葉", `<polygon points="50,14 60,38 84,34 68,54 80,68 54,68 50,88 46,68 20,68 32,54 16,34 40,38"/>`],
+        ["波浪", `<path d="M16 40 Q33 24 50 40 T84 40 M16 62 Q33 46 50 62 T84 62"/>`],
+        ["靶心", `<circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="19"/><circle cx="50" cy="50" r="7"/>`],
+        ["螺旋", `<path d="M50 50 m-6 0 a6 6 0 1 0 12 0 a13 13 0 1 0 -26 0 a21 21 0 1 0 42 0 a29 29 0 1 0 -58 0"/>`],
+        ["棋盤格", `<rect x="22" y="22" width="56" height="56"/><line x1="50" y1="22" x2="50" y2="78"/><line x1="22" y1="50" x2="78" y2="50"/>`],
+        ["雙圈", `<circle cx="42" cy="50" r="22"/><circle cx="60" cy="50" r="22"/>`],
+        ["三角形", `<polygon points="50,18 84,78 16,78"/>`],
+        ["菱形框", `<polygon points="50,16 82,50 50,84 18,50"/><polygon points="50,30 68,50 50,70 32,50"/>`],
+        ["拱門", `<path d="M24 82 V48 A26 26 0 0 1 76 48 V82"/>`],
+        ["藤蔓", `<path d="M18 78 Q38 40 82 22"/><circle cx="36" cy="56" r="6"/><circle cx="58" cy="36" r="6"/>`],
+        ["八芒星", `<path d="M50 12 V88 M12 50 H88 M23 23 L77 77 M77 23 L23 77"/>`],
+        ["小傘", `<path d="M18 54 A32 32 0 0 1 82 54 Z"/><path d="M50 54 V80 A8 8 0 0 0 66 80"/>`],
+        ["酒杯", `<path d="M28 20 H72 L54 52 V78 H68 M32 78 H54"/>`],
+        ["茶杯", `<rect x="24" y="38" width="44" height="34" rx="6"/><path d="M68 46 H78 A8 8 0 0 1 78 62 H68"/>`],
+        ["信封", `<rect x="18" y="28" width="64" height="44" rx="6"/><polyline points="18,30 50,56 82,30"/>`],
+        ["眼鏡", `<circle cx="32" cy="52" r="14"/><circle cx="68" cy="52" r="14"/><line x1="46" y1="52" x2="54" y2="52"/>`],
+        ["櫻花", `<circle cx="50" cy="28" r="12"/><circle cx="71" cy="43" r="12"/><circle cx="63" cy="68" r="12"/><circle cx="37" cy="68" r="12"/><circle cx="29" cy="43" r="12"/>`],
+        ["葉片", `<path d="M20 78 C24 34,56 20,82 20 C80 48,66 76,20 78 Z"/><line x1="20" y1="78" x2="72" y2="28"/>`],
+        ["圓點簇", `<circle cx="32" cy="34" r="7"/><circle cx="64" cy="30" r="9"/><circle cx="50" cy="56" r="12"/><circle cx="74" cy="66" r="7"/><circle cx="28" cy="68" r="8"/>`],
+        ["箭頭", `<line x1="20" y1="50" x2="78" y2="50"/><polyline points="56,28 78,50 56,72"/>`]
+      ];
+
+      function buildStickerSrc(inner, color) {
+        const stroke = state.stickerTintMode === "original" ? "#2c3e50" : color;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="${stroke}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+        return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+      }
+
+      const stickerGrid = document.getElementById("stickerGrid");
+      function renderStickerGrid() {
+        stickerGrid.innerHTML = "";
+        STICKER_SPECS.forEach(([name, inner]) => {
+          const src = buildStickerSrc(inner, state.stickerTint);
+          const b = document.createElement("button"); b.type = "button"; b.className = "sticker-btn";
+          b.innerHTML = `<img src="${src}" alt="${name}" /><span>${name}</span>`;
+          b.onclick = () => addLayer({ type: "sticker", src, rawInner: inner, w: Math.round(stageBox.clientWidth * 0.26), h: Math.round(stageBox.clientWidth * 0.26) });
+          stickerGrid.appendChild(b);
+        });
+      }
+
+      function renderSignatureDataUrl(cfg) {
+        const c = document.createElement("canvas"); c.width = 2400; c.height = 920;
+        const ctx = c.getContext("2d");
+        const stylePrefix = `${cfg.italic ? "italic " : ""}${cfg.bold ? "700 " : "500 "}`;
+        const drawLine = (text, y, size, curve) => {
+          if (!text) return;
+          const chars = Array.from(text);
+          ctx.save();
+          ctx.font = `${stylePrefix}${size * 2}px ${cfg.font}`;
+          ctx.fillStyle = cfg.color; ctx.strokeStyle = cfg.color;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.shadowColor = cfg.blend === "lighter" || cfg.blend === "screen" ? cfg.color : "rgba(0,0,0,0.25)";
+          ctx.shadowBlur = cfg.blend === "lighter" || cfg.blend === "screen" ? 28 : 16;
+          const widths = chars.map((ch) => ctx.measureText(ch).width + (cfg.tracking || 4) * 2);
+          const total = Math.max(1, widths.reduce((a, b) => a + b, 0));
+          let cur = c.width / 2 - total / 2;
+          const sag = size * 2.5 * ((curve || 0) / 100);
+          chars.forEach((ch, i) => {
+            const mid = cur + widths[i] / 2, norm = (mid - c.width / 2) / (total / 2), py = y - sag * (1 - norm * norm);
+            ctx.save(); ctx.translate(mid, py); ctx.rotate(Math.atan2(2 * sag * norm, total / 2));
+            ctx.fillText(ch, 0, 0);
+            if (cfg.underline) { ctx.lineWidth = Math.max(3, size * 0.12); ctx.beginPath(); ctx.moveTo(-widths[i] * 0.45, size * 1.15); ctx.lineTo(widths[i] * 0.45, size * 1.15); ctx.stroke(); }
+            ctx.restore(); cur += widths[i];
+          });
           ctx.restore();
-        });
-      };
-
-      const light = isLightColor(color);
-      const { r, g, b } = hexToRgb(color);
-
-      if (effect === "offset") {
-        const accent = light ? "rgba(37,34,32,0.35)" : "rgba(140,109,88,0.45)";
-        paintPass(10, 10, accent, null, 0, null);
-        paintPass(0, 0, color, null, 0, null);
-      } else if (effect === "stroke") {
-        const strokeCol = light ? "rgba(37,34,32,0.6)" : "rgba(255,255,255,0.88)";
-        paintPass(0, 0, color, strokeCol, 0, null);
-      } else if (effect === "glow") {
-        paintPass(0, 0, color, null, fontSize * 0.35, `rgba(${r},${g},${b},0.85)`);
-        paintPass(0, 0, color, null, 0, null);
-      } else if (effect === "shadow") {
-        paintPass(0, 0, color, null, 20, "rgba(0,0,0,0.28)");
-      } else {
-        paintPass(0, 0, color, null, 0, null);
-      }
-
-      ctx.restore();
-    }
-
-    function buildSignatureDataUrl() {
-      const c = document.createElement("canvas");
-      c.width = 2400;
-      c.height = 920;
-      const ctx = c.getContext("2d");
-      ctx.clearRect(0, 0, c.width, c.height);
-
-      const scaleFactor = 2;
-      const { text, date, textSize, dateSize, textCurve, dateCurve, font, color, effect, tracking } = state.sig;
-      const tSize = textSize * scaleFactor;
-      const dSize = dateSize * scaleFactor;
-      const trk = tracking * scaleFactor;
-      const hasDate = Boolean(date && date.trim());
-      const gap = Math.max(48, (tSize + dSize) * 0.45);
-      const mainY = hasDate ? c.height / 2 - gap * 0.45 : c.height / 2;
-      const dateY = mainY + gap;
-
-      drawCurvedLine(ctx, text || "Atelier Nail", c.width / 2, mainY, tSize, textCurve, font, color, effect, trk);
-      if (hasDate) {
-        drawCurvedLine(ctx, date.trim(), c.width / 2, dateY, dSize, dateCurve, font, color, effect, Math.max(2, trk * 0.7));
-      }
-      return c.toDataURL("image/png");
-    }
-
-    function renderSignatureControls() {
-      const hex = (state.sig.color || "#ffffff").toLowerCase();
-      document.getElementById("sigText").value = state.sig.text;
-      document.getElementById("sigDate").value = state.sig.date;
-      document.getElementById("textSize").value = state.sig.textSize;
-      document.getElementById("dateSize").value = state.sig.dateSize;
-      document.getElementById("textSizeVal").textContent = `${state.sig.textSize}px`;
-      document.getElementById("dateSizeVal").textContent = `${state.sig.dateSize}px`;
-      document.getElementById("textCurve").value = state.sig.textCurve;
-      document.getElementById("dateCurve").value = state.sig.dateCurve;
-      document.getElementById("textCurveVal").textContent = state.sig.textCurve;
-      document.getElementById("dateCurveVal").textContent = state.sig.dateCurve;
-
-      const fontSelect = document.getElementById("sigFont");
-      fontSelect.value = state.sig.font;
-      if (!fontSelect.value) {
-        fontSelect.selectedIndex = 0;
-        state.sig.font = fontSelect.value;
-      }
-
-      document.getElementById("sigColor").value = hex;
-      document.getElementById("sigColorHex").textContent = hex.toUpperCase();
-      document.getElementById("sigEffect").value = state.sig.effect;
-      document.getElementById("sigTracking").value = state.sig.tracking;
-      document.getElementById("sigTrackingVal").textContent = `${state.sig.tracking}px`;
-
-      document.querySelectorAll("#colorSwatches .swatch").forEach((sw) => {
-        sw.classList.toggle("active", (sw.dataset.color || "").toLowerCase() === hex);
-      });
-
-      document.getElementById("sigPreviewImg").src = buildSignatureDataUrl();
-    }
-
-    function computeStageSize() {
-      const maxW = Math.max(240, canvasWrap.clientWidth - 36);
-      const maxH = 540;
-      let aspect = 9 / 16;
-
-      if (state.ratio === "original" && state.baseImg) {
-        aspect = state.baseImg.naturalWidth / Math.max(1, state.baseImg.naturalHeight);
-      } else if (state.ratio !== "original") {
-        const [w, h] = state.ratio.split("/").map(Number);
-        if (w && h) aspect = w / h;
-      }
-
-      let w = maxW;
-      let h = w / aspect;
-      if (h > maxH) {
-        h = maxH;
-        w = h * aspect;
-      }
-      stageBox.style.width = `${Math.round(w)}px`;
-      stageBox.style.height = `${Math.round(h)}px`;
-    }
-
-    function renderStickers() {
-      stickerGrid.innerHTML = "";
-      state.stickers.forEach((st) => {
-        const card = document.createElement("div");
-        card.className = "sticker-item";
-
-        const thumb = document.createElement("div");
-        thumb.className = "sticker-thumb";
-        thumb.style.aspectRatio = st.ratio;
-
-        const img = document.createElement("img");
-        img.src = st.src;
-        img.draggable = true;
-        img.addEventListener("dragstart", (e) => {
-          e.dataTransfer.setData("text/sticker-id", st.id);
-        });
-        thumb.appendChild(img);
-
-        const actions = document.createElement("div");
-        actions.className = "sticker-actions";
-
-        const dlBtn = document.createElement("button");
-        dlBtn.textContent = "下載";
-        dlBtn.onclick = () => {
-          const a = document.createElement("a");
-          a.href = st.src;
-          a.download = `mood_${st.id}.png`;
-          a.click();
         };
-
-        const addBtn = document.createElement("button");
-        addBtn.className = "primary";
-        addBtn.textContent = "＋ 畫布";
-        addBtn.onclick = () => addLayerFromSticker(st);
-
-        actions.append(dlBtn, addBtn);
-        card.append(thumb, actions);
-        stickerGrid.appendChild(card);
-      });
-    }
-
-    function addLayerFromSticker(st, xPct = 0.72, yPct = 0.74) {
-      const boxW = stageBox.clientWidth;
-      const boxH = stageBox.clientHeight;
-      const w = Math.round(boxW * 0.28);
-      const [rw, rh] = (st.ratio || "1 / 1").split("/").map(Number);
-      const h = Math.round(w * ((rh || 1) / (rw || 1)));
-
-      const layer = {
-        id: `layer_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        src: st.src,
-        frame: st.frame || "none",
-        x: Math.round(boxW * xPct - w / 2),
-        y: Math.round(boxH * yPct - h / 2),
-        w,
-        h,
-        rotation: 0,
-        opacity: 1
-      };
-      state.layers.push(layer);
-      state.selectedId = layer.id;
-      renderLayers();
-    }
-
-    function addSignatureLayer() {
-      const src = buildSignatureDataUrl();
-      const boxW = stageBox.clientWidth;
-      const boxH = stageBox.clientHeight;
-      const w = Math.round(boxW * 0.62);
-      const h = Math.round(w * (920 / 2400));
-
-      const layer = {
-        id: `sig_${Date.now()}`,
-        src,
-        frame: "none",
-        x: Math.round((boxW - w) / 2),
-        y: Math.round(boxH * 0.76),
-        w,
-        h,
-        rotation: 0,
-        opacity: 0.96
-      };
-      state.layers.push(layer);
-      state.selectedId = layer.id;
-      renderLayers();
-    }
-
-    function snapAngle(deg) {
-      let normalized = ((deg % 360) + 360) % 360;
-      if (normalized > 180) normalized -= 360;
-      const targets = [-180, -90, 0, 90, 180];
-      for (const t of targets) {
-        if (Math.abs(normalized - t) <= 4) return t;
+        const hasDate = Boolean(cfg.date && cfg.date.trim());
+        drawLine(cfg.text || "Atelier Nail", hasDate ? 370 : 460, cfg.textSize || 74, cfg.textCurve || 0);
+        if (hasDate) drawLine(cfg.date.trim(), 580, cfg.dateSize || 34, cfg.dateCurve || 0);
+        return c.toDataURL("image/png");
       }
-      return Math.round(normalized);
-    }
 
-    function renderLayers() {
-      stageBox.querySelectorAll(".layer").forEach((el) => el.remove());
+      function syncSigUI() {
+        const cfg = state.sig;
+        document.getElementById("sigText").value = cfg.text; document.getElementById("sigDate").value = cfg.date;
+        document.getElementById("textSize").value = cfg.textSize; document.getElementById("textSizeNum").value = cfg.textSize;
+        document.getElementById("dateSize").value = cfg.dateSize; document.getElementById("dateSizeNum").value = cfg.dateSize;
+        document.getElementById("textCurve").value = cfg.textCurve; document.getElementById("textCurveNum").value = cfg.textCurve;
+        document.getElementById("dateCurve").value = cfg.dateCurve; document.getElementById("dateCurveNum").value = cfg.dateCurve;
+        document.getElementById("sigFont").value = cfg.font; document.getElementById("sigBlend").value = cfg.blend;
+        document.getElementById("sigColor").value = cfg.color; document.getElementById("sigColorHex").textContent = cfg.color.toUpperCase();
+        document.getElementById("styleBoldBtn").classList.toggle("active-tool", cfg.bold);
+        document.getElementById("styleItalicBtn").classList.toggle("active-tool", cfg.italic);
+        document.getElementById("styleUnderlineBtn").classList.toggle("active-tool", cfg.underline);
+        document.querySelectorAll("#sigSwatches .swatch").forEach((sw) => sw.classList.toggle("active", sw.dataset.color.toLowerCase() === cfg.color.toLowerCase()));
+        document.getElementById("sigPreviewImg").src = renderSignatureDataUrl(cfg);
+      }
 
-      state.layers.forEach((layer) => {
-        const el = document.createElement("div");
-        el.className = `layer ${layer.frame} ${layer.id === state.selectedId ? "selected" : ""}`;
-        el.style.left = `${layer.x}px`;
-        el.style.top = `${layer.y}px`;
-        el.style.width = `${layer.w}px`;
-        el.style.height = `${layer.h}px`;
-        el.style.transform = `rotate(${layer.rotation || 0}deg)`;
-        el.style.opacity = layer.opacity;
-
-        const img = document.createElement("img");
-        img.src = layer.src;
-        el.appendChild(img);
-
-        const rotBtn = document.createElement("button");
-        rotBtn.type = "button";
-        rotBtn.className = "layer-rotate";
-        rotBtn.title = "拖曳旋轉";
-        rotBtn.textContent = "↻";
-        el.appendChild(rotBtn);
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "layer-del";
-        delBtn.textContent = "✕";
-        delBtn.onclick = (e) => {
-          e.stopPropagation();
-          state.layers = state.layers.filter((l) => l.id !== layer.id);
-          if (state.selectedId === layer.id) state.selectedId = null;
-          renderLayers();
+      function addLayer(opts) {
+        const w = opts.w, h = opts.h;
+        const l = {
+          id: "l_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+          type: opts.type || "sticker", src: opts.src, rawInner: opts.rawInner || null,
+          sigCfg: opts.sigCfg ? { ...opts.sigCfg } : null,
+          x: opts.x ?? Math.round((stageBox.clientWidth - w) / 2),
+          y: opts.y ?? Math.round(stageBox.clientHeight * (opts.type === "text" ? 0.76 : 0.42)),
+          w, h, rot: 0, op: 0.96
         };
-        el.appendChild(delBtn);
-
-        const resizeHandle = document.createElement("div");
-        resizeHandle.className = "layer-resize";
-        el.appendChild(resizeHandle);
-
-        el.addEventListener("pointerdown", (e) => {
-          if (e.target === delBtn) return;
-          e.stopPropagation();
-          state.selectedId = layer.id;
-          renderLayers();
-
-          const isResize = e.target === resizeHandle;
-          const isRotate = e.target === rotBtn;
-          const startX = e.clientX;
-          const startY = e.clientY;
-          const orig = { ...layer };
-
-          const rect = stageBox.getBoundingClientRect();
-          const centerX = rect.left + orig.x + orig.w / 2;
-          const centerY = rect.top + orig.y + orig.h / 2;
-          const startAngle = Math.atan2(startY - centerY, startX - centerX) * (180 / Math.PI);
-
-          const onMove = (ev) => {
-            if (isRotate) {
-              const curAngle = Math.atan2(ev.clientY - centerY, ev.clientX - centerX) * (180 / Math.PI);
-              layer.rotation = snapAngle((orig.rotation || 0) + (curAngle - startAngle));
-            } else if (isResize) {
-              const dx = ev.clientX - startX;
-              const dy = ev.clientY - startY;
-              layer.w = Math.max(40, orig.w + dx);
-              layer.h = Math.max(30, orig.h + dy);
-            } else {
-              const dx = ev.clientX - startX;
-              const dy = ev.clientY - startY;
-              layer.x = orig.x + dx;
-              layer.y = orig.y + dy;
-              const cx = stageBox.clientWidth / 2;
-              const cy = stageBox.clientHeight / 2;
-              const lcx = layer.x + layer.w / 2;
-              const lcy = layer.y + layer.h / 2;
-              const snapV = Math.abs(lcx - cx) < 8;
-              const snapH = Math.abs(lcy - cy) < 8;
-              if (snapV) layer.x = cx - layer.w / 2;
-              if (snapH) layer.y = cy - layer.h / 2;
-              guideV.style.display = snapV ? "block" : "none";
-              guideH.style.display = snapH ? "block" : "none";
-            }
-            renderLayers();
-          };
-
-          const onUp = () => {
-            guideV.style.display = "none";
-            guideH.style.display = "none";
-            window.removeEventListener("pointermove", onMove);
-            window.removeEventListener("pointerup", onUp);
-          };
-
-          window.addEventListener("pointermove", onMove);
-          window.addEventListener("pointerup", onUp);
-        });
-
-        stageBox.appendChild(el);
-      });
-
-      renderLayerBar();
-    }
-
-    function renderLayerBar() {
-      const sel = state.layers.find((l) => l.id === state.selectedId);
-      if (!sel) {
-        layerBar.innerHTML = "<span>尚未選取貼層。點擊左側「放上畫布」或拖曳小圖到畫布上。</span>";
-        return;
+        state.layers.push(l); state.selectedId = l.id; state.drawMode = false; state.eraser = false; syncDrawUI();
+        renderLayers(); snapshot(); showToast("已放上畫布");
       }
-      layerBar.innerHTML = `
-        <span>貼層角度：<strong>${sel.rotation || 0}°</strong></span>
-        <button type="button" class="mini" id="rotMinusBtn">-15°</button>
-        <button type="button" class="mini" id="rotPlusBtn">+15°</button>
-        <button type="button" class="mini" id="rotResetBtn">重設 0°</button>
-        <label style="flex-direction:row; align-items:center; gap:6px;">
-          <span>角度</span>
-          <input type="range" id="rotRange" min="-180" max="180" step="1" value="${sel.rotation || 0}" style="width:110px;" />
-        </label>
-        <label style="flex-direction:row; align-items:center; gap:6px;">
-          <span>透明度</span>
-          <input type="range" id="opRange" min="0.2" max="1" step="0.05" value="${sel.opacity}" style="width:90px;" />
-        </label>
-      `;
 
-      const setRot = (deg) => {
-        let n = deg;
-        if (n > 180) n -= 360;
-        if (n < -180) n += 360;
-        sel.rotation = Math.round(n);
-        renderLayers();
-      };
+      function renderLayers() {
+        stageBox.querySelectorAll(".layer").forEach((n) => n.remove());
+        state.layers.forEach((l) => {
+          const el = document.createElement("div");
+          el.className = "layer" + (l.id === state.selectedId ? " selected" : "");
+          el.style.left = l.x + "px"; el.style.top = l.y + "px"; el.style.width = l.w + "px"; el.style.height = l.h + "px";
+          el.style.transform = `rotate(${l.rot || 0}deg)`; el.style.opacity = l.op;
+          if (l.type === "text" && l.sigCfg?.blend) el.style.mixBlendMode = l.sigCfg.blend;
 
-      document.getElementById("rotMinusBtn").onclick = () => setRot((sel.rotation || 0) - 15);
-      document.getElementById("rotPlusBtn").onclick = () => setRot((sel.rotation || 0) + 15);
-      document.getElementById("rotResetBtn").onclick = () => setRot(0);
-      document.getElementById("rotRange").oninput = (e) => setRot(Number(e.target.value));
-      document.getElementById("opRange").oninput = (e) => {
-        sel.opacity = Number(e.target.value);
-        renderLayers();
-      };
-    }
+          const im = document.createElement("img"); im.src = l.src; el.appendChild(im);
+          const rot = document.createElement("button"); rot.type = "button"; rot.className = "layer-rotate"; rot.textContent = "↻"; el.appendChild(rot);
+          const del = document.createElement("button"); del.type = "button"; del.className = "layer-del"; del.textContent = "✕";
+          del.onclick = (e) => { e.stopPropagation(); state.layers = state.layers.filter((x) => x.id !== l.id); if (state.selectedId === l.id) state.selectedId = null; renderLayers(); snapshot(); };
+          el.appendChild(del);
+          const res = document.createElement("div"); res.className = "layer-resize"; el.appendChild(res);
 
-    // Tabs
-    const tabBtns = Array.from(document.querySelectorAll(".tabs button[data-tab]"));
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-        document.getElementById("tab-sig").style.display = tab === "sig" ? "flex" : "none";
-        document.getElementById("tab-mood").style.display = tab === "mood" ? "flex" : "none";
-      });
-    });
-
-    // Signature events
-    const sigBindings = [
-      ["sigText", "text", "string"],
-      ["sigDate", "date", "string"],
-      ["textSize", "textSize", "number"],
-      ["dateSize", "dateSize", "number"],
-      ["textCurve", "textCurve", "number"],
-      ["dateCurve", "dateCurve", "number"],
-      ["sigFont", "font", "string"],
-      ["sigColor", "color", "string"],
-      ["sigEffect", "effect", "string"],
-      ["sigTracking", "tracking", "number"]
-    ];
-    sigBindings.forEach(([id, key, type]) => {
-      document.getElementById(id).addEventListener("input", (e) => {
-        state.sig[key] = type === "number" ? Number(e.target.value) : e.target.value;
-        renderSignatureControls();
-        savePrefs();
-      });
-    });
-    document.querySelectorAll("#colorSwatches .swatch").forEach((sw) => {
-      sw.addEventListener("click", () => {
-        state.sig.color = sw.dataset.color;
-        renderSignatureControls();
-        savePrefs();
-      });
-    });
-    document.querySelectorAll("[data-reset]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.dataset.reset;
-        state.sig[key] = 0;
-        renderSignatureControls();
-        savePrefs();
-      });
-    });
-    document.getElementById("downloadSigBtn").addEventListener("click", () => {
-      const a = document.createElement("a");
-      a.href = buildSignatureDataUrl();
-      a.download = "signature_transparent.png";
-      a.click();
-    });
-    document.getElementById("addSigToCanvasBtn").addEventListener("click", addSignatureLayer);
-
-    // Fixed thread URL & prompt copy
-    fixedPromptText.value = FIXED_PROMPT;
-    threadUrlInput.addEventListener("input", syncThreadLink);
-    document.getElementById("copyFixedPromptBtn").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(FIXED_PROMPT);
-        showToast("已複製固定指令，貼進對話框後再傳美甲照");
-      } catch (_) {
-        fixedPromptText.select();
-        document.execCommand("copy");
-        showToast("已複製固定指令");
-      }
-    });
-
-    // Base nail photo upload
-    document.getElementById("uploadNailBtn").addEventListener("click", () => {
-      document.getElementById("nailFileInput").click();
-    });
-    document.getElementById("nailFileInput").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          state.baseImg = img;
-          state.baseSrc = reader.result;
-          basePhoto.src = reader.result;
-          basePhoto.style.display = "block";
-          computeStageSize();
-          syncBackdropUI();
-          showToast(`已載入美甲原圖（${img.naturalWidth}×${img.naturalHeight}）`);
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Sticker uploads
-    document.getElementById("uploadStickerBtn").addEventListener("click", () => {
-      document.getElementById("stickerFileInput").click();
-    });
-    document.getElementById("stickerFileInput").addEventListener("change", (e) => {
-      const files = Array.from(e.target.files || []);
-      const ratio = document.getElementById("stickerRatio").value;
-      const frame = document.getElementById("stickerFrame").value;
-      files.forEach((file, idx) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          state.stickers.push({
-            id: `${Date.now()}_${idx}`,
-            src: reader.result,
-            ratio,
-            frame
+          el.addEventListener("pointerdown", (e) => {
+            if (e.target === del || state.drawMode) return;
+            e.preventDefault(); e.stopPropagation(); state.selectedId = l.id; renderLayers();
+            document.body.classList.add("lock-scroll");
+            const isRes = e.target === res, isRot = e.target === rot;
+            const sx = e.clientX, sy = e.clientY, orig = { ...l };
+            const rect = stageBox.getBoundingClientRect(), cx = rect.left + orig.x + orig.w / 2, cy = rect.top + orig.y + orig.h / 2;
+            const sa = Math.atan2(sy - cy, sx - cx) * 180 / Math.PI;
+            const onMove = (ev) => {
+              ev.preventDefault();
+              if (isRot) l.rot = Math.round(orig.rot + (Math.atan2(ev.clientY - cy, ev.clientX - cx) * 180 / Math.PI - sa));
+              else if (isRes) { l.w = Math.max(36, orig.w + ev.clientX - sx); l.h = Math.max(28, orig.h + ev.clientY - sy); }
+              else { l.x = orig.x + ev.clientX - sx; l.y = orig.y + ev.clientY - sy; }
+              renderLayers();
+            };
+            const onUp = () => { document.body.classList.remove("lock-scroll"); window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); snapshot(); };
+            window.addEventListener("pointermove", onMove, { passive: false }); window.addEventListener("pointerup", onUp);
           });
-          renderStickers();
-        };
-        reader.readAsDataURL(file);
-      });
-      e.target.value = "";
-    });
-
-    stageBox.addEventListener("dragover", (e) => e.preventDefault());
-    stageBox.addEventListener("drop", (e) => {
-      e.preventDefault();
-      const id = e.dataTransfer.getData("text/sticker-id");
-      const st = state.stickers.find((s) => s.id === id);
-      if (!st) return;
-      const rect = stageBox.getBoundingClientRect();
-      const xPct = (e.clientX - rect.left) / rect.width;
-      const yPct = (e.clientY - rect.top) / rect.height;
-      addLayerFromSticker(st, xPct, yPct);
-    });
-
-    // Canvas ratio, backdrop, blur & cap
-    document.getElementById("canvasRatio").addEventListener("change", (e) => {
-      state.ratio = e.target.value;
-      computeStageSize();
-      savePrefs();
-    });
-    document.getElementById("backdropMode").addEventListener("change", (e) => {
-      state.backdropMode = e.target.value;
-      syncBackdropUI();
-      savePrefs();
-    });
-    document.getElementById("blurPercent").addEventListener("input", (e) => {
-      state.blurPercent = Number(e.target.value);
-      syncBackdropUI();
-      savePrefs();
-    });
-    document.getElementById("exportCap").addEventListener("change", (e) => {
-      state.exportCap = Number(e.target.value) || 3072;
-      savePrefs();
-    });
-    document.getElementById("clearLayersBtn").addEventListener("click", () => {
-      state.layers = [];
-      state.selectedId = null;
-      renderLayers();
-    });
-
-    function getTargetExportSize(boxW, boxH, baseImg, ratioMode, capLimit) {
-      let aspect = boxW / Math.max(1, boxH);
-      if (ratioMode === "original" && baseImg) {
-        aspect = baseImg.naturalWidth / Math.max(1, baseImg.naturalHeight);
-      } else if (ratioMode !== "original") {
-        const [rw, rh] = ratioMode.split("/").map(Number);
-        if (rw && rh) aspect = rw / rh;
+          stageBox.appendChild(el);
+        });
+        renderLayerBar();
       }
 
-      const baseW = baseImg ? baseImg.naturalWidth : boxW * 3;
-      const baseH = baseImg ? baseImg.naturalHeight : boxH * 3;
-
-      let outW, outH;
-      if (aspect >= 1) {
-        outW = Math.max(baseW, Math.round(boxW * 3));
-        outH = Math.round(outW / aspect);
-      } else {
-        outH = Math.max(baseH, Math.round(boxH * 3));
-        outW = Math.round(outH * aspect);
-      }
-
-      const cap = Math.min(1, capLimit / Math.max(outW, outH));
-      return {
-        outW: Math.max(1, Math.round(outW * cap)),
-        outH: Math.max(1, Math.round(outH * cap))
-      };
-    }
-
-    function encodeExportPreview() {
-      if (!lastExportCanvas) return;
-      const mime = exportFormatSelect.value || "image/png";
-      const ext = mime === "image/jpeg" ? "jpg" : "png";
-      const filename = `nail_studio_${Date.now()}.${ext}`;
-
-      lastExportCanvas.toBlob((blob) => {
-        if (!blob) {
-          showToast("編碼失敗，請再試一次");
+      function renderLayerBar() {
+        const sel = state.layers.find((x) => x.id === state.selectedId);
+        if (!sel) { layerBar.textContent = "尚未選取貼層。"; return; }
+        if (sel.type === "text" && sel.sigCfg) {
+          const cfg = sel.sigCfg;
+          layerBar.innerHTML = `
+            <div class="layer-edit-grid">
+              <label>字形<select id="editFont">
+                <option value="'Noto Serif TC', Georgia, serif">思源宋體</option>
+                <option value="'LXGW WenKai TC', cursive">霞鶩文楷</option>
+                <option value="'Ma Shan Zheng', cursive">毛筆手寫</option>
+                <option value="'Caveat', cursive">Caveat</option>
+                <option value="'Sacramento', cursive">Sacramento</option>
+                <option value="'Allura', cursive">Allura</option>
+                <option value="'ZCOOL KuaiLe', cursive">站酷快樂體</option>
+              </select></label>
+              <label>主字級<input type="number" class="num-input" id="editSize" min="20" max="160" value="${cfg.textSize}" /></label>
+              <label>弧度<input type="number" class="num-input" id="editCurve" min="-100" max="100" value="${cfg.textCurve}" /></label>
+              <label>顏色<input type="color" id="editColor" value="${cfg.color}" /></label>
+            </div>`;
+          const fSel = document.getElementById("editFont"); fSel.value = cfg.font;
+          const apply = () => { sel.src = renderSignatureDataUrl(cfg); renderLayers(); };
+          fSel.onchange = (e) => { cfg.font = e.target.value; apply(); snapshot(); };
+          document.getElementById("editSize").onchange = (e) => { cfg.textSize = clamp(e.target.value, 20, 160); apply(); snapshot(); };
+          document.getElementById("editCurve").onchange = (e) => { cfg.textCurve = clamp(e.target.value, -100, 100); apply(); snapshot(); };
+          document.getElementById("editColor").oninput = (e) => { cfg.color = e.target.value; apply(); };
           return;
         }
-        if (currentExportUrl) URL.revokeObjectURL(currentExportUrl);
-        currentExportFile = new File([blob], filename, { type: mime });
-        currentExportUrl = URL.createObjectURL(blob);
-        exportPreviewImg.src = currentExportUrl;
-      }, mime, 0.95);
-    }
-
-    exportFormatSelect.addEventListener("change", encodeExportPreview);
-
-    function closeExportModal() {
-      exportModal.classList.remove("show");
-    }
-    document.getElementById("closeExportModalBtn").addEventListener("click", closeExportModal);
-    exportModal.addEventListener("click", (e) => {
-      if (e.target === exportModal) closeExportModal();
-    });
-
-    document.getElementById("shareSaveBtn").addEventListener("click", async () => {
-      if (!currentExportFile) {
-        showToast("尚未產生可分享的圖片");
-        return;
-      }
-      if (navigator.canShare && navigator.canShare({ files: [currentExportFile] })) {
-        try {
-          await navigator.share({
-            files: [currentExportFile],
-            title: currentExportFile.name
-          });
+        if (sel.rawInner) {
+          layerBar.innerHTML = `
+            <label style="flex-direction:row;align-items:center;gap:6px;"><span>貼圖改色</span><input type="color" id="editStickerColor" value="${state.stickerTint}" /></label>
+            <button type="button" class="mini" id="rotL">-15°</button><button type="button" class="mini" id="rotR">+15°</button>
+          `;
+          document.getElementById("editStickerColor").oninput = (e) => { sel.src = buildStickerSrc(sel.rawInner, e.target.value); renderLayers(); };
+          document.getElementById("rotL").onclick = () => { sel.rot = (sel.rot || 0) - 15; renderLayers(); snapshot(); };
+          document.getElementById("rotR").onclick = () => { sel.rot = (sel.rot || 0) + 15; renderLayers(); snapshot(); };
           return;
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
         }
+        layerBar.innerHTML = `<span>角度：<strong>${sel.rot || 0}°</strong></span><button type="button" class="mini" id="rotL">-15°</button><button type="button" class="mini" id="rotR">+15°</button>`;
+        document.getElementById("rotL").onclick = () => { sel.rot = (sel.rot || 0) - 15; renderLayers(); snapshot(); };
+        document.getElementById("rotR").onclick = () => { sel.rot = (sel.rot || 0) + 15; renderLayers(); snapshot(); };
       }
-      if (currentExportUrl) {
-        const a = document.createElement("a");
-        a.href = currentExportUrl;
-        a.download = currentExportFile.name;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        showToast("已觸發下載，若未存檔可長按上方預覽圖");
-      }
-    });
 
-    // Export ultra-HD composite image with blur backdrop support
-    document.getElementById("exportBtn").addEventListener("click", async () => {
-      if (!state.baseImg) {
-        showToast("請先上傳美甲原圖");
-        return;
-      }
-      const boxW = Math.max(1, stageBox.clientWidth);
-      const boxH = Math.max(1, stageBox.clientHeight);
-      const { outW, outH } = getTargetExportSize(boxW, boxH, state.baseImg, state.ratio, state.exportCap);
+      document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => {
+        const t = b.dataset.tab;
+        document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("active", x === b));
+        ["brush", "stickers", "sig", "mood"].forEach((id) => document.getElementById("tab-" + id).classList.toggle("hidden", id !== t));
+      });
+      document.getElementById("toggleDrawBtn").onclick = () => { state.drawMode = !state.drawMode; if (state.drawMode) state.eraser = false; syncDrawUI(); };
+      document.getElementById("eraserBtn").onclick = () => { state.eraser = !state.eraser; if (state.eraser) state.drawMode = true; syncDrawUI(); };
+      document.querySelectorAll(".brush-btn").forEach((b) => b.onclick = () => {
+        state.brush = b.dataset.brush; state.eraser = false; state.drawMode = true;
+        document.querySelectorAll(".brush-btn").forEach((x) => x.classList.toggle("active-tool", x === b)); syncDrawUI();
+      });
+      document.getElementById("brushColor").oninput = (e) => { state.color = e.target.value; document.getElementById("brushHex").textContent = e.target.value.toUpperCase(); };
+      document.getElementById("rulerMode").onchange = (e) => { state.ruler = e.target.value; renderRuler(); };
+      document.getElementById("clearDrawBtn").onclick = () => { drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height); snapshot(); };
+      document.getElementById("clearLayersBtn").onclick = () => { state.layers = []; state.selectedId = null; renderLayers(); snapshot(); };
 
-      const out = document.createElement("canvas");
-      out.width = outW;
-      out.height = outH;
-      const ctx = out.getContext("2d");
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
+      document.getElementById("stickerTintColor").oninput = (e) => { state.stickerTint = e.target.value; document.getElementById("stickerTintHex").textContent = e.target.value.toUpperCase(); renderStickerGrid(); };
+      document.getElementById("stickerTintMode").onchange = (e) => { state.stickerTintMode = e.target.value; renderStickerGrid(); };
 
-      ctx.fillStyle = "#f7f4f0";
-      ctx.fillRect(0, 0, outW, outH);
+      ["sigText", "sigDate", "sigFont", "sigBlend", "sigColor"].forEach((id) => document.getElementById(id).oninput = (e) => {
+        const map = { sigText: "text", sigDate: "date", sigFont: "font", sigBlend: "blend", sigColor: "color" };
+        state.sig[map[id]] = e.target.value; syncSigUI();
+      });
+      [
+        ["textSize", "textSizeNum", "textSize", 20, 160],
+        ["dateSize", "dateSizeNum", "dateSize", 14, 90],
+        ["textCurve", "textCurveNum", "textCurve", -100, 100],
+        ["dateCurve", "dateCurveNum", "dateCurve", -100, 100]
+      ].forEach(([rId, nId, key, min, max]) => {
+        const r = document.getElementById(rId), n = document.getElementById(nId);
+        const upd = (v) => { state.sig[key] = clamp(v, min, max); syncSigUI(); };
+        r.oninput = () => upd(r.value); n.onchange = () => upd(n.value);
+      });
+      document.getElementById("styleBoldBtn").onclick = () => { state.sig.bold = !state.sig.bold; syncSigUI(); };
+      document.getElementById("styleItalicBtn").onclick = () => { state.sig.italic = !state.sig.italic; syncSigUI(); };
+      document.getElementById("styleUnderlineBtn").onclick = () => { state.sig.underline = !state.sig.underline; syncSigUI(); };
+      document.querySelectorAll("#sigSwatches .swatch").forEach((sw) => sw.onclick = () => { state.sig.color = sw.dataset.color; syncSigUI(); });
+      document.querySelectorAll("[data-reset]").forEach((btn) => btn.onclick = () => { state.sig[btn.dataset.reset] = 0; syncSigUI(); });
+      document.getElementById("downloadSigBtn").onclick = () => { const a = document.createElement("a"); a.href = renderSignatureDataUrl(state.sig); a.download = "signature_transparent.png"; a.click(); };
+      document.getElementById("addSigBtn").onclick = () => { const w = Math.round(stageBox.clientWidth * 0.64); addLayer({ type: "text", src: renderSignatureDataUrl(state.sig), sigCfg: { ...state.sig }, w, h: Math.round(w * 920 / 2400) }); };
 
-      const imgRatio = state.baseImg.naturalWidth / Math.max(1, state.baseImg.naturalHeight);
-      const boxRatio = outW / Math.max(1, outH);
+      document.getElementById("copyPromptBtn").onclick = async () => { try { await navigator.clipboard.writeText(FIXED_PROMPT); showToast("已複製"); } catch (_) {} };
+      document.getElementById("uploadNailBtn").onclick = () => document.getElementById("nailFileInput").click();
+      document.getElementById("nailFileInput").onchange = (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { state.baseImg = im; state.baseSrc = r.result; basePhoto.src = r.result; basePhoto.style.display = "block"; resizeStage(); syncBackdrop(); snapshot(); }; im.src = r.result; }; r.readAsDataURL(f);
+      };
+      document.getElementById("uploadStickerBtn").onclick = () => document.getElementById("stickerFileInput").click();
+      document.getElementById("stickerFileInput").onchange = (e) => {
+        Array.from(e.target.files || []).forEach((f) => { const r = new FileReader(); r.onload = () => addLayer({ type: "sticker", src: r.result, w: 110, h: 110 }); r.readAsDataURL(f); });
+      };
 
-      if (state.backdropMode === "blur") {
-        let bgW = outW, bgH = outH, bgX = 0, bgY = 0;
-        if (imgRatio > boxRatio) {
-          bgW = outH * imgRatio;
-          bgX = (outW - bgW) / 2;
-        } else {
-          bgH = outW / imgRatio;
-          bgY = (outH - bgH) / 2;
+      document.getElementById("ratioSelect").onchange = (e) => { state.ratio = e.target.value; resizeStage(); };
+      document.getElementById("backdropSelect").onchange = (e) => { state.backdrop = e.target.value; syncBackdrop(); };
+      const blurR = document.getElementById("blurRange"), blurN = document.getElementById("blurNum");
+      const syncBlur = (v) => { state.blur = clamp(v, 0, 100); blurR.value = state.blur; blurN.value = state.blur; syncBackdrop(); };
+      blurR.oninput = () => syncBlur(blurR.value); blurN.onchange = () => syncBlur(blurN.value);
+
+      let exportUrl = "";
+      document.getElementById("closeExportBtn").onclick = () => document.getElementById("exportModal").classList.remove("show");
+      document.getElementById("saveExportBtn").onclick = () => { if (!exportUrl) return; const a = document.createElement("a"); a.href = exportUrl; a.download = "nail_studio_pro.png"; a.click(); };
+      document.getElementById("exportBtn").onclick = async () => {
+        if (!state.baseImg) { showToast("請先上傳原圖"); return; }
+        const bw = stageBox.clientWidth, bh = stageBox.clientHeight;
+        const out = document.createElement("canvas"); out.width = bw * 3; out.height = bh * 3;
+        const ctx = out.getContext("2d");
+        ctx.fillStyle = "#eef2f6"; ctx.fillRect(0, 0, out.width, out.height);
+        ctx.drawImage(state.baseImg, 0, 0, out.width, out.height);
+        ctx.drawImage(drawCanvas, 0, 0, out.width, out.height);
+        for (const l of state.layers) {
+          await new Promise((res) => {
+            const im = new Image();
+            im.onload = () => {
+              ctx.save(); ctx.globalAlpha = l.op;
+              if (l.type === "text" && l.sigCfg?.blend) ctx.globalCompositeOperation = l.sigCfg.blend;
+              ctx.translate((l.x + l.w / 2) * 3, (l.y + l.h / 2) * 3); ctx.rotate((l.rot || 0) * Math.PI / 180);
+              ctx.drawImage(im, (-l.w * 3) / 2, (-l.h * 3) / 2, l.w * 3, l.h * 3); ctx.restore(); res();
+            };
+            im.src = l.src;
+          });
         }
-        const bleed = 1.16;
-        const cx = outW / 2, cy = outH / 2;
-        const blurPx = (state.blurPercent / 100) * (Math.max(outW, outH) * 0.032);
+        exportUrl = out.toDataURL("image/png");
+        document.getElementById("exportImg").src = exportUrl;
+        document.getElementById("exportDim").textContent = `${out.width} × ${out.height} px`;
+        document.getElementById("exportModal").classList.add("show");
+      };
 
-        ctx.save();
-        if (blurPx > 0) ctx.filter = `blur(${blurPx.toFixed(1)}px) saturate(1.08)`;
-        ctx.drawImage(
-          state.baseImg,
-          cx - (bgW * bleed) / 2 + (bgX + bgW / 2 - cx) * bleed,
-          cy - (bgH * bleed) / 2 + (bgY + bgH / 2 - cy) * bleed,
-          bgW * bleed,
-          bgH * bleed
-        );
-        ctx.restore();
-
-        let fgW = outW, fgH = outH;
-        if (imgRatio > boxRatio) {
-          fgH = outW / imgRatio;
-        } else {
-          fgW = outH * imgRatio;
-        }
-        ctx.drawImage(state.baseImg, (outW - fgW) / 2, (outH - fgH) / 2, fgW, fgH);
-      } else {
-        let drawW = outW, drawH = outH, drawX = 0, drawY = 0;
-        const cover = state.backdropMode === "cover";
-        if (cover ? imgRatio > boxRatio : imgRatio <= boxRatio) {
-          drawW = outH * imgRatio;
-          drawX = (outW - drawW) / 2;
-        } else {
-          drawH = outW / imgRatio;
-          drawY = (outH - drawH) / 2;
-        }
-        ctx.drawImage(state.baseImg, drawX, drawY, drawW, drawH);
-      }
-
-      const sx = outW / boxW;
-      const sy = outH / boxH;
-
-      for (const layer of state.layers) {
-        await new Promise((resolve) => {
-          const im = new Image();
-          im.onload = () => {
-            ctx.save();
-            ctx.globalAlpha = layer.opacity;
-            const lx = layer.x * sx;
-            const ly = layer.y * sy;
-            const lw = layer.w * sx;
-            const lh = layer.h * sy;
-            const cx = lx + lw / 2;
-            const cy = ly + lh / 2;
-
-            ctx.translate(cx, cy);
-            ctx.rotate(((layer.rotation || 0) * Math.PI) / 180);
-
-            if (layer.frame === "frame-white" || layer.frame === "frame-polaroid") {
-              ctx.fillStyle = "#ffffff";
-              ctx.fillRect(-lw / 2, -lh / 2, lw, lh);
-              const pad = lw * 0.06;
-              const bottomPad = layer.frame === "frame-polaroid" ? lw * 0.2 : pad;
-              ctx.drawImage(im, -lw / 2 + pad, -lh / 2 + pad, lw - pad * 2, lh - pad - bottomPad);
-            } else {
-              ctx.drawImage(im, -lw / 2, -lh / 2, lw, lh);
-            }
-            ctx.restore();
-            resolve();
-          };
-          im.src = layer.src;
-        });
-      }
-
-      lastExportCanvas = out;
-      exportDimLabel.textContent = `${outW} × ${outH} px`;
-      encodeExportPreview();
-      exportModal.classList.add("show");
-      showToast(`已產生超高清合成圖（${outW}×${outH}）`);
-    });
-
-    // Init
-    loadPrefs();
-    threadUrlInput.value = state.threadUrl;
-    document.getElementById("canvasRatio").value = state.ratio;
-    document.getElementById("exportCap").value = String(state.exportCap);
-    syncBackdropUI();
-    syncThreadLink();
-    renderSignatureControls();
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => renderSignatureControls());
-    }
-    computeStageSize();
-    window.addEventListener("resize", computeStageSize);
+      renderStickerGrid(); syncSigUI(); resizeStage(); syncDrawUI(); snapshot();
+      window.addEventListener("resize", resizeStage);
+    })();
   </script>
 </body>
 </html>
