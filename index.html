@@ -492,7 +492,7 @@
     .export-modal {
       position: fixed;
       inset: 0;
-      background: rgba(37, 34, 32, 0.65);
+      background: rgba(37, 34, 32, 0.68);
       display: none;
       align-items: center;
       justify-content: center;
@@ -504,17 +504,26 @@
       background: var(--panel);
       border-radius: var(--radius);
       padding: 16px;
-      max-width: 460px;
+      max-width: 480px;
       width: 100%;
-      max-height: 90vh;
+      max-height: 92vh;
       display: flex;
       flex-direction: column;
       gap: 12px;
       box-shadow: 0 20px 48px rgba(0,0,0,0.28);
     }
+    .export-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
     .export-card img {
       width: 100%;
-      max-height: 60vh;
+      max-height: 58vh;
       object-fit: contain;
       border-radius: 10px;
       background: var(--soft);
@@ -554,12 +563,12 @@
   <header>
     <div class="brand">
       <h1>Atelier Nail Studio</h1>
-      <p>零失真美甲原圖排版・多款字體與色票簽名檔・獨立弧度與旋轉・固定對話串小圖</p>
+      <p>原圖基準超高清匯出・多款字體與色票簽名檔・獨立弧度與旋轉・固定對話串小圖</p>
     </div>
     <div class="header-actions">
       <button type="button" id="uploadNailBtn">＋ 上傳美甲原圖</button>
       <input type="file" id="nailFileInput" class="hidden-input" accept="image/*" />
-      <button type="button" class="primary" id="exportBtn">匯出合成圖</button>
+      <button type="button" class="primary" id="exportBtn">匯出超高清合成圖</button>
     </div>
   </header>
 
@@ -692,7 +701,7 @@
       <section id="tab-mood" class="card" style="display:none;">
         <h2>固定對話串捷徑與小圖匯入</h2>
         <p class="hint">
-          目前預設使用你的固定對話串連結（亦可手動修改並暫存於本機）。點開後貼上固定指令並傳美甲照，再把下載的小圖匯入排版。
+          預設使用你的固定對話串連結（亦可手動修改並暫存於本機）。點開後貼上固定指令並傳美甲照，再把下載的小圖匯入排版。
         </p>
 
         <div class="mood-link-bar">
@@ -763,6 +772,14 @@
               <option value="9/16" selected>9:16</option>
             </select>
           </label>
+          <label style="flex-direction:row; align-items:center; gap:6px;">
+            <span>超清上限</span>
+            <select id="exportCap" style="width:auto;">
+              <option value="2400">手機穩妥 2400px</option>
+              <option value="3072" selected>超高清 3072px</option>
+              <option value="4096">極致 4096px</option>
+            </select>
+          </label>
           <button type="button" id="fitModeBtn">填滿模式：裁切</button>
         </div>
         <div class="toolbar-group">
@@ -786,13 +803,20 @@
     </section>
   </main>
 
-  <div class="export-modal" id="exportModal" role="dialog" aria-modal="true" aria-label="合成圖預覽與下載">
+  <div class="export-modal" id="exportModal" role="dialog" aria-modal="true" aria-label="合成圖預覽與儲存">
     <div class="export-card">
-      <strong>合成圖預覽（手機可長按圖片儲存到相簿）</strong>
+      <div class="export-meta">
+        <strong>超高清預覽（iPhone 可長按存到照片）</strong>
+        <span id="exportDimLabel"></span>
+      </div>
       <img id="exportPreviewImg" alt="合成圖預覽" />
       <div class="export-actions">
+        <select id="exportFormat" style="width:auto;">
+          <option value="image/png" selected>PNG（無損）</option>
+          <option value="image/jpeg">JPG（較省容量）</option>
+        </select>
         <button type="button" id="closeExportModalBtn">關閉</button>
-        <a id="directDownloadBtn" class="btn-link primary" download="nail_studio.png">直接下載 PNG</a>
+        <button type="button" class="primary" id="shareSaveBtn">分享／儲存圖片</button>
       </div>
     </div>
   </div>
@@ -804,12 +828,13 @@
       "這是我的「美甲小圖庫」固定對話串。之後我每次會傳一張新的美甲照，請你幫我生成 3～5 張適合該美甲色系與氛圍的獨立小圖（例如花藝、布料、光影靜物），比例與邊框依圖片氣質自行決定。這3-5張要獨立生成，嚴格規則：只輸出單獨的小圖本身，不要合併到美甲照上、不要出現手或指甲、不要加文字或浮水印。";
 
     const DEFAULT_THREAD_URL = "https://share.gemini.google/XlQgs4m9xtkK";
-    const STORAGE_KEY = "atelier_nail_studio_v7";
+    const STORAGE_KEY = "atelier_nail_studio_v8";
 
     const state = {
       baseImg: null,
       baseSrc: "",
       ratio: "9/16",
+      exportCap: 3072,
       fitCover: true,
       layers: [],
       selectedId: null,
@@ -842,14 +867,18 @@
     const fixedPromptText = document.getElementById("fixedPromptText");
     const exportModal = document.getElementById("exportModal");
     const exportPreviewImg = document.getElementById("exportPreviewImg");
-    const directDownloadBtn = document.getElementById("directDownloadBtn");
+    const exportDimLabel = document.getElementById("exportDimLabel");
+    const exportFormatSelect = document.getElementById("exportFormat");
+
+    let lastExportCanvas = null;
     let currentExportUrl = "";
+    let currentExportFile = null;
 
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2400);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2500);
     }
 
     function normalizeThreadUrl(url) {
@@ -863,6 +892,7 @@
           threadUrl: state.threadUrl,
           sig: state.sig,
           ratio: state.ratio,
+          exportCap: state.exportCap,
           fitCover: state.fitCover
         }));
       } catch (_) {}
@@ -876,6 +906,7 @@
         if (p.threadUrl) state.threadUrl = normalizeThreadUrl(p.threadUrl);
         if (p.sig) state.sig = { ...state.sig, ...p.sig };
         if (p.ratio) state.ratio = p.ratio;
+        if (p.exportCap) state.exportCap = Number(p.exportCap) || 3072;
         if (typeof p.fitCover === "boolean") state.fitCover = p.fitCover;
       } catch (_) {}
     }
@@ -951,7 +982,7 @@
 
       if (effect === "offset") {
         const accent = light ? "rgba(37,34,32,0.35)" : "rgba(140,109,88,0.45)";
-        paintPass(5, 5, accent, null, 0, null);
+        paintPass(10, 10, accent, null, 0, null);
         paintPass(0, 0, color, null, 0, null);
       } else if (effect === "stroke") {
         const strokeCol = light ? "rgba(37,34,32,0.6)" : "rgba(255,255,255,0.88)";
@@ -960,7 +991,7 @@
         paintPass(0, 0, color, null, fontSize * 0.35, `rgba(${r},${g},${b},0.85)`);
         paintPass(0, 0, color, null, 0, null);
       } else if (effect === "shadow") {
-        paintPass(0, 0, color, null, 10, "rgba(0,0,0,0.28)");
+        paintPass(0, 0, color, null, 20, "rgba(0,0,0,0.28)");
       } else {
         paintPass(0, 0, color, null, 0, null);
       }
@@ -970,22 +1001,25 @@
 
     function buildSignatureDataUrl() {
       const c = document.createElement("canvas");
-      c.width = 1200;
-      c.height = 460;
+      c.width = 2400;
+      c.height = 920;
       const ctx = c.getContext("2d");
       ctx.clearRect(0, 0, c.width, c.height);
 
+      const scaleFactor = 2;
       const { text, date, textSize, dateSize, textCurve, dateCurve, font, color, effect, tracking } = state.sig;
+      const tSize = textSize * scaleFactor;
+      const dSize = dateSize * scaleFactor;
+      const trk = tracking * scaleFactor;
       const hasDate = Boolean(date && date.trim());
-      const gap = Math.max(24, (textSize + dateSize) * 0.45);
+      const gap = Math.max(48, (tSize + dSize) * 0.45);
       const mainY = hasDate ? c.height / 2 - gap * 0.45 : c.height / 2;
       const dateY = mainY + gap;
 
-      drawCurvedLine(ctx, text || "Atelier Nail", c.width / 2, mainY, textSize, textCurve, font, color, effect, tracking);
+      drawCurvedLine(ctx, text || "Atelier Nail", c.width / 2, mainY, tSize, textCurve, font, color, effect, trk);
       if (hasDate) {
-        drawCurvedLine(ctx, date.trim(), c.width / 2, dateY, dateSize, dateCurve, font, color, effect, Math.max(1, tracking * 0.7));
+        drawCurvedLine(ctx, date.trim(), c.width / 2, dateY, dSize, dateCurve, font, color, effect, Math.max(2, trk * 0.7));
       }
-
       return c.toDataURL("image/png");
     }
 
@@ -1028,7 +1062,7 @@
       let aspect = 9 / 16;
 
       if (state.ratio === "original" && state.baseImg) {
-        aspect = state.baseImg.naturalWidth / state.baseImg.naturalHeight;
+        aspect = state.baseImg.naturalWidth / Math.max(1, state.baseImg.naturalHeight);
       } else if (state.ratio !== "original") {
         const [w, h] = state.ratio.split("/").map(Number);
         if (w && h) aspect = w / h;
@@ -1113,7 +1147,7 @@
       const boxW = stageBox.clientWidth;
       const boxH = stageBox.clientHeight;
       const w = Math.round(boxW * 0.62);
-      const h = Math.round(w * (460 / 1200));
+      const h = Math.round(w * (920 / 2400));
 
       const layer = {
         id: `sig_${Date.now()}`,
@@ -1366,7 +1400,7 @@
           basePhoto.src = reader.result;
           basePhoto.style.display = "block";
           computeStageSize();
-          showToast("已載入美甲原圖（色彩與形狀零失真）");
+          showToast(`已載入美甲原圖（${img.naturalWidth}×${img.naturalHeight}）`);
         };
         img.src = reader.result;
       };
@@ -1409,10 +1443,14 @@
       addLayerFromSticker(st, xPct, yPct);
     });
 
-    // Canvas ratio & fit mode
+    // Canvas ratio, cap & fit mode
     document.getElementById("canvasRatio").addEventListener("change", (e) => {
       state.ratio = e.target.value;
       computeStageSize();
+      savePrefs();
+    });
+    document.getElementById("exportCap").addEventListener("change", (e) => {
+      state.exportCap = Number(e.target.value) || 3072;
       savePrefs();
     });
     document.getElementById("fitModeBtn").addEventListener("click", (e) => {
@@ -1427,38 +1465,111 @@
       renderLayers();
     });
 
+    function getTargetExportSize(boxW, boxH, baseImg, ratioMode, capLimit) {
+      let aspect = boxW / Math.max(1, boxH);
+      if (ratioMode === "original" && baseImg) {
+        aspect = baseImg.naturalWidth / Math.max(1, baseImg.naturalHeight);
+      } else if (ratioMode !== "original") {
+        const [rw, rh] = ratioMode.split("/").map(Number);
+        if (rw && rh) aspect = rw / rh;
+      }
+
+      const baseW = baseImg ? baseImg.naturalWidth : boxW * 3;
+      const baseH = baseImg ? baseImg.naturalHeight : boxH * 3;
+
+      let outW, outH;
+      if (aspect >= 1) {
+        outW = Math.max(baseW, Math.round(boxW * 3));
+        outH = Math.round(outW / aspect);
+      } else {
+        outH = Math.max(baseH, Math.round(boxH * 3));
+        outW = Math.round(outH * aspect);
+      }
+
+      const cap = Math.min(1, capLimit / Math.max(outW, outH));
+      return {
+        outW: Math.max(1, Math.round(outW * cap)),
+        outH: Math.max(1, Math.round(outH * cap))
+      };
+    }
+
+    function encodeExportPreview() {
+      if (!lastExportCanvas) return;
+      const mime = exportFormatSelect.value || "image/png";
+      const ext = mime === "image/jpeg" ? "jpg" : "png";
+      const filename = `nail_studio_${Date.now()}.${ext}`;
+
+      lastExportCanvas.toBlob((blob) => {
+        if (!blob) {
+          showToast("編碼失敗，請再試一次");
+          return;
+        }
+        if (currentExportUrl) URL.revokeObjectURL(currentExportUrl);
+        currentExportFile = new File([blob], filename, { type: mime });
+        currentExportUrl = URL.createObjectURL(blob);
+        exportPreviewImg.src = currentExportUrl;
+      }, mime, 0.95);
+    }
+
+    exportFormatSelect.addEventListener("change", encodeExportPreview);
+
     function closeExportModal() {
       exportModal.classList.remove("show");
-      if (currentExportUrl) {
-        URL.revokeObjectURL(currentExportUrl);
-        currentExportUrl = "";
-      }
     }
     document.getElementById("closeExportModalBtn").addEventListener("click", closeExportModal);
     exportModal.addEventListener("click", (e) => {
       if (e.target === exportModal) closeExportModal();
     });
 
-    // Export composite image (mobile-safe Blob + preview modal)
+    document.getElementById("shareSaveBtn").addEventListener("click", async () => {
+      if (!currentExportFile) {
+        showToast("尚未產生可分享的圖片");
+        return;
+      }
+      if (navigator.canShare && navigator.canShare({ files: [currentExportFile] })) {
+        try {
+          await navigator.share({
+            files: [currentExportFile],
+            title: currentExportFile.name
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      if (currentExportUrl) {
+        const a = document.createElement("a");
+        a.href = currentExportUrl;
+        a.download = currentExportFile.name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast("已觸發下載，若未存檔可長按上方預覽圖");
+      }
+    });
+
+    // Export ultra-HD composite image based on base photo resolution
     document.getElementById("exportBtn").addEventListener("click", async () => {
       if (!state.baseImg) {
         showToast("請先上傳美甲原圖");
         return;
       }
-      const isMobile = window.innerWidth < 768;
-      const scale = isMobile ? 2 : 3;
-      const outW = Math.round(stageBox.clientWidth * scale);
-      const outH = Math.round(stageBox.clientHeight * scale);
+      const boxW = Math.max(1, stageBox.clientWidth);
+      const boxH = Math.max(1, stageBox.clientHeight);
+      const { outW, outH } = getTargetExportSize(boxW, boxH, state.baseImg, state.ratio, state.exportCap);
+
       const out = document.createElement("canvas");
       out.width = outW;
       out.height = outH;
       const ctx = out.getContext("2d");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
 
       ctx.fillStyle = "#f7f4f0";
       ctx.fillRect(0, 0, outW, outH);
 
-      const imgRatio = state.baseImg.naturalWidth / state.baseImg.naturalHeight;
-      const boxRatio = outW / outH;
+      const imgRatio = state.baseImg.naturalWidth / Math.max(1, state.baseImg.naturalHeight);
+      const boxRatio = outW / Math.max(1, outH);
       let drawW = outW, drawH = outH, drawX = 0, drawY = 0;
 
       if (state.fitCover) {
@@ -1480,16 +1591,19 @@
       }
       ctx.drawImage(state.baseImg, drawX, drawY, drawW, drawH);
 
+      const sx = outW / boxW;
+      const sy = outH / boxH;
+
       for (const layer of state.layers) {
         await new Promise((resolve) => {
           const im = new Image();
           im.onload = () => {
             ctx.save();
             ctx.globalAlpha = layer.opacity;
-            const lx = layer.x * scale;
-            const ly = layer.y * scale;
-            const lw = layer.w * scale;
-            const lh = layer.h * scale;
+            const lx = layer.x * sx;
+            const ly = layer.y * sy;
+            const lw = layer.w * sx;
+            const lh = layer.h * sy;
             const cx = lx + lw / 2;
             const cy = ly + lh / 2;
 
@@ -1512,38 +1626,18 @@
         });
       }
 
-      const filename = `nail_studio_${Date.now()}.png`;
-      out.toBlob((blob) => {
-        if (!blob) {
-          showToast("匯出失敗，請再試一次");
-          return;
-        }
-        if (currentExportUrl) URL.revokeObjectURL(currentExportUrl);
-        currentExportUrl = URL.createObjectURL(blob);
-
-        exportPreviewImg.src = currentExportUrl;
-        directDownloadBtn.href = currentExportUrl;
-        directDownloadBtn.download = filename;
-        exportModal.classList.add("show");
-
-        if (!isMobile) {
-          const a = document.createElement("a");
-          a.href = currentExportUrl;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          showToast("已匯出合成圖");
-        } else {
-          showToast("已產生合成圖，可長按圖片或點直接下載");
-        }
-      }, "image/png");
+      lastExportCanvas = out;
+      exportDimLabel.textContent = `${outW} × ${outH} px`;
+      encodeExportPreview();
+      exportModal.classList.add("show");
+      showToast(`已產生超高清合成圖（${outW}×${outH}）`);
     });
 
     // Init
     loadPrefs();
     threadUrlInput.value = state.threadUrl;
     document.getElementById("canvasRatio").value = state.ratio;
+    document.getElementById("exportCap").value = String(state.exportCap);
     basePhoto.classList.toggle("contain", !state.fitCover);
     document.getElementById("fitModeBtn").textContent = `填滿模式：${state.fitCover ? "裁切" : "完整留邊"}`;
     syncThreadLink();
