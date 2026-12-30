@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Atelier Nail Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Dancing+Script:wght@600;700&family=LXGW+WenKai+TC:wght@400;600&family=Noto+Sans+TC:wght@500;700&family=Noto+Serif+TC:wght@500;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;1,600&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
       --bg: #f6f3ef;
@@ -241,7 +247,7 @@
     }
 
     .sig-preview-box {
-      height: 120px;
+      height: 128px;
       border: 1px dashed #cfc5ba;
       border-radius: 10px;
       background: repeating-conic-gradient(#efeae4 0% 25%, #ffffff 0% 50%) 50% / 16px 16px;
@@ -511,7 +517,7 @@
   <header>
     <div class="brand">
       <h1>Atelier Nail Studio</h1>
-      <p>零失真美甲原圖排版・自訂色票簽名檔・獨立弧度與旋轉・固定對話串小圖</p>
+      <p>零失真美甲原圖排版・多款字體與色票簽名檔・獨立弧度與旋轉・固定對話串小圖</p>
     </div>
     <div class="header-actions">
       <button type="button" id="uploadNailBtn">＋ 上傳美甲原圖</button>
@@ -524,6 +530,7 @@
     <aside class="sidebar">
       <div class="tabs" role="tablist">
         <button type="button" class="active" data-tab="sig">1. 透明簽名檔</button>
+        <button type="button" class="active" id="moodTabBtn" data-tab="mood" style="display:none;"></button>
         <button type="button" data-tab="mood">2. 氛圍小圖庫</button>
       </div>
 
@@ -541,6 +548,23 @@
           <label>
             日期（可留空）
             <input type="text" id="sigDate" value="2026.12" />
+          </label>
+        </div>
+
+        <div class="row-2">
+          <label>
+            <span class="label-row">
+              <span>主簽名字級</span>
+              <strong id="textSizeVal">74px</strong>
+            </span>
+            <input type="range" id="textSize" min="32" max="136" step="2" value="74" />
+          </label>
+          <label>
+            <span class="label-row">
+              <span>日期字級</span>
+              <strong id="dateSizeVal">34px</strong>
+            </span>
+            <input type="range" id="dateSize" min="18" max="76" step="2" value="34" />
           </label>
         </div>
 
@@ -564,9 +588,24 @@
           <label>
             字體風格
             <select id="sigFont">
-              <option value="Georgia, serif">襯線優雅</option>
-              <option value="'Helvetica Neue', sans-serif">極簡無襯線</option>
-              <option value="'Courier New', monospace">打字機手感</option>
+              <optgroup label="中文／通用">
+                <option value="'Noto Serif TC', Georgia, serif">思源宋體（優雅明體）</option>
+                <option value="'LXGW WenKai TC', cursive">霞鶩文楷（手寫書法）</option>
+                <option value="'Noto Sans TC', sans-serif">思源黑體（俐落現代）</option>
+              </optgroup>
+              <optgroup label="英文／品牌感">
+                <option value="'Playfair Display', Georgia, serif">Playfair（時尚襯線）</option>
+                <option value="'Cormorant Garamond', Georgia, serif">Cormorant（法式高冷）</option>
+                <option value="'Dancing Script', cursive">Dancing Script（連筆手寫）</option>
+                <option value="'Pacifico', cursive">Pacifico（圓潤復古）</option>
+                <option value="'Cinzel', Georgia, serif">Cinzel（精品雕字）</option>
+                <option value="'Space Mono', monospace">Space Mono（打字機）</option>
+              </optgroup>
+              <optgroup label="本機備援">
+                <option value="Georgia, serif">襯線優雅</option>
+                <option value="'Helvetica Neue', sans-serif">極簡無襯線</option>
+                <option value="'Courier New', monospace">打字機手感</option>
+              </optgroup>
             </select>
           </label>
           <label>
@@ -617,14 +656,14 @@
       <section id="tab-mood" class="card" style="display:none;">
         <h2>固定對話串捷徑與小圖匯入</h2>
         <p class="hint">
-          將下方連結替換為你可互動的聊天室網址（非唯讀分享頁），點開後貼上固定指令並傳美甲照，再把下載的小圖匯入排版。
+          目前預設使用你的固定對話串連結（亦可手動修改並暫存於本機）。點開後貼上固定指令並傳美甲照，再把下載的小圖匯入排版。
         </p>
 
         <div class="mood-link-bar">
           <a
             id="openChatThreadBtn"
             class="btn-link primary"
-            href="https://gemini.google.com/app"
+            href="https://share.gemini.google/XlQgs4m9xtkK"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -638,8 +677,8 @@
           <input
             type="text"
             id="threadUrlInput"
-            value="https://gemini.google.com/app"
-            placeholder="https://gemini.google.com/app/..."
+            value="https://share.gemini.google/XlQgs4m9xtkK"
+            placeholder="https://share.gemini.google/..."
           />
         </label>
 
@@ -717,7 +756,8 @@
     const FIXED_PROMPT =
       "這是我的「美甲小圖庫」固定對話串。之後我每次會傳一張新的美甲照，請你幫我生成 3～5 張適合該美甲色系與氛圍的獨立小圖（例如花藝、布料、光影靜物），比例與邊框依圖片氣質自行決定。這3-5張要獨立生成，嚴格規則：只輸出單獨的小圖本身，不要合併到美甲照上、不要出現手或指甲、不要加文字或浮水印。";
 
-    const STORAGE_KEY = "atelier_nail_studio_v3";
+    const DEFAULT_THREAD_URL = "https://share.gemini.google/XlQgs4m9xtkK";
+    const STORAGE_KEY = "atelier_nail_studio_v6";
 
     const state = {
       baseImg: null,
@@ -727,13 +767,15 @@
       layers: [],
       selectedId: null,
       stickers: [],
-      threadUrl: "https://gemini.google.com/app",
+      threadUrl: DEFAULT_THREAD_URL,
       sig: {
         text: "Atelier Nail",
         date: "2026.12",
+        textSize: 74,
+        dateSize: 34,
         textCurve: 24,
         dateCurve: 0,
-        font: "Georgia, serif",
+        font: "'Noto Serif TC', Georgia, serif",
         color: "#ffffff",
         effect: "shadow",
         tracking: 4
@@ -759,6 +801,11 @@
       showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2400);
     }
 
+    function normalizeThreadUrl(url) {
+      const cleaned = (url || "").trim();
+      return /^https?:\/\//i.test(cleaned) ? cleaned : DEFAULT_THREAD_URL;
+    }
+
     function savePrefs() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -775,7 +822,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const p = JSON.parse(raw);
-        if (p.threadUrl) state.threadUrl = p.threadUrl;
+        if (p.threadUrl) state.threadUrl = normalizeThreadUrl(p.threadUrl);
         if (p.sig) state.sig = { ...state.sig, ...p.sig };
         if (p.ratio) state.ratio = p.ratio;
         if (typeof p.fitCover === "boolean") state.fitCover = p.fitCover;
@@ -783,9 +830,9 @@
     }
 
     function syncThreadLink() {
-      const cleaned = (threadUrlInput.value || "").trim();
-      const safeUrl = /^https?:\/\//i.test(cleaned) ? cleaned : "https://gemini.google.com/app";
+      const safeUrl = normalizeThreadUrl(threadUrlInput.value);
       state.threadUrl = safeUrl;
+      threadUrlInput.value = safeUrl;
       openChatThreadBtn.href = safeUrl;
       savePrefs();
     }
@@ -872,40 +919,20 @@
 
     function buildSignatureDataUrl() {
       const c = document.createElement("canvas");
-      c.width = 1000;
-      c.height = 360;
+      c.width = 1200;
+      c.height = 460;
       const ctx = c.getContext("2d");
       ctx.clearRect(0, 0, c.width, c.height);
 
-      const { text, date, textCurve, dateCurve, font, color, effect, tracking } = state.sig;
+      const { text, date, textSize, dateSize, textCurve, dateCurve, font, color, effect, tracking } = state.sig;
       const hasDate = Boolean(date && date.trim());
+      const gap = Math.max(24, (textSize + dateSize) * 0.45);
+      const mainY = hasDate ? c.height / 2 - gap * 0.45 : c.height / 2;
+      const dateY = mainY + gap;
 
-      drawCurvedLine(
-        ctx,
-        text || "Atelier Nail",
-        c.width / 2,
-        hasDate ? 145 : 185,
-        74,
-        textCurve,
-        font,
-        color,
-        effect,
-        tracking
-      );
-
+      drawCurvedLine(ctx, text || "Atelier Nail", c.width / 2, mainY, textSize, textCurve, font, color, effect, tracking);
       if (hasDate) {
-        drawCurvedLine(
-          ctx,
-          date.trim(),
-          c.width / 2,
-          255,
-          34,
-          dateCurve,
-          font,
-          color,
-          effect,
-          Math.max(1, tracking * 0.7)
-        );
+        drawCurvedLine(ctx, date.trim(), c.width / 2, dateY, dateSize, dateCurve, font, color, effect, Math.max(1, tracking * 0.7));
       }
 
       return c.toDataURL("image/png");
@@ -915,11 +942,22 @@
       const hex = (state.sig.color || "#ffffff").toLowerCase();
       document.getElementById("sigText").value = state.sig.text;
       document.getElementById("sigDate").value = state.sig.date;
+      document.getElementById("textSize").value = state.sig.textSize;
+      document.getElementById("dateSize").value = state.sig.dateSize;
+      document.getElementById("textSizeVal").textContent = `${state.sig.textSize}px`;
+      document.getElementById("dateSizeVal").textContent = `${state.sig.dateSize}px`;
       document.getElementById("textCurve").value = state.sig.textCurve;
       document.getElementById("dateCurve").value = state.sig.dateCurve;
       document.getElementById("textCurveVal").textContent = state.sig.textCurve;
       document.getElementById("dateCurveVal").textContent = state.sig.dateCurve;
-      document.getElementById("sigFont").value = state.sig.font;
+
+      const fontSelect = document.getElementById("sigFont");
+      fontSelect.value = state.sig.font;
+      if (!fontSelect.value) {
+        fontSelect.selectedIndex = 0;
+        state.sig.font = fontSelect.value;
+      }
+
       document.getElementById("sigColor").value = hex;
       document.getElementById("sigColorHex").textContent = hex.toUpperCase();
       document.getElementById("sigEffect").value = state.sig.effect;
@@ -1023,15 +1061,15 @@
       const src = buildSignatureDataUrl();
       const boxW = stageBox.clientWidth;
       const boxH = stageBox.clientHeight;
-      const w = Math.round(boxW * 0.56);
-      const h = Math.round(w * (360 / 1000));
+      const w = Math.round(boxW * 0.62);
+      const h = Math.round(w * (460 / 1200));
 
       const layer = {
         id: `sig_${Date.now()}`,
         src,
         frame: "none",
         x: Math.round((boxW - w) / 2),
-        y: Math.round(boxH * 0.78),
+        y: Math.round(boxH * 0.76),
         w,
         h,
         rotation: 0,
@@ -1194,11 +1232,11 @@
     }
 
     // Tabs
-    document.querySelectorAll(".tabs button").forEach((btn) => {
+    const tabBtns = Array.from(document.querySelectorAll(".tabs button[data-tab]"));
+    tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tabs button").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
         const tab = btn.dataset.tab;
+        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
         document.getElementById("tab-sig").style.display = tab === "sig" ? "flex" : "none";
         document.getElementById("tab-mood").style.display = tab === "mood" ? "flex" : "none";
       });
@@ -1208,6 +1246,8 @@
     const sigBindings = [
       ["sigText", "text", "string"],
       ["sigDate", "date", "string"],
+      ["textSize", "textSize", "number"],
+      ["dateSize", "dateSize", "number"],
       ["textCurve", "textCurve", "number"],
       ["dateCurve", "dateCurve", "number"],
       ["sigFont", "font", "string"],
@@ -1423,6 +1463,9 @@
     document.getElementById("fitModeBtn").textContent = `填滿模式：${state.fitCover ? "裁切" : "完整留邊"}`;
     syncThreadLink();
     renderSignatureControls();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => renderSignatureControls());
+    }
     computeStageSize();
     window.addEventListener("resize", computeStageSize);
   </script>
