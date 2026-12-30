@@ -489,6 +489,43 @@
       min-height: 36px;
     }
 
+    .export-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(37, 34, 32, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .export-modal.show { display: flex; }
+    .export-card {
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 16px;
+      max-width: 460px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 48px rgba(0,0,0,0.28);
+    }
+    .export-card img {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: var(--soft);
+    }
+    .export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
     .toast {
       position: fixed;
       left: 50%;
@@ -530,7 +567,6 @@
     <aside class="sidebar">
       <div class="tabs" role="tablist">
         <button type="button" class="active" data-tab="sig">1. 透明簽名檔</button>
-        <button type="button" class="active" id="moodTabBtn" data-tab="mood" style="display:none;"></button>
         <button type="button" data-tab="mood">2. 氛圍小圖庫</button>
       </div>
 
@@ -750,6 +786,17 @@
     </section>
   </main>
 
+  <div class="export-modal" id="exportModal" role="dialog" aria-modal="true" aria-label="合成圖預覽與下載">
+    <div class="export-card">
+      <strong>合成圖預覽（手機可長按圖片儲存到相簿）</strong>
+      <img id="exportPreviewImg" alt="合成圖預覽" />
+      <div class="export-actions">
+        <button type="button" id="closeExportModalBtn">關閉</button>
+        <a id="directDownloadBtn" class="btn-link primary" download="nail_studio.png">直接下載 PNG</a>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -757,7 +804,7 @@
       "這是我的「美甲小圖庫」固定對話串。之後我每次會傳一張新的美甲照，請你幫我生成 3～5 張適合該美甲色系與氛圍的獨立小圖（例如花藝、布料、光影靜物），比例與邊框依圖片氣質自行決定。這3-5張要獨立生成，嚴格規則：只輸出單獨的小圖本身，不要合併到美甲照上、不要出現手或指甲、不要加文字或浮水印。";
 
     const DEFAULT_THREAD_URL = "https://share.gemini.google/XlQgs4m9xtkK";
-    const STORAGE_KEY = "atelier_nail_studio_v6";
+    const STORAGE_KEY = "atelier_nail_studio_v7";
 
     const state = {
       baseImg: null,
@@ -793,6 +840,10 @@
     const openChatThreadBtn = document.getElementById("openChatThreadBtn");
     const threadUrlInput = document.getElementById("threadUrlInput");
     const fixedPromptText = document.getElementById("fixedPromptText");
+    const exportModal = document.getElementById("exportModal");
+    const exportPreviewImg = document.getElementById("exportPreviewImg");
+    const directDownloadBtn = document.getElementById("directDownloadBtn");
+    let currentExportUrl = "";
 
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -1376,13 +1427,26 @@
       renderLayers();
     });
 
-    // Export composite image
+    function closeExportModal() {
+      exportModal.classList.remove("show");
+      if (currentExportUrl) {
+        URL.revokeObjectURL(currentExportUrl);
+        currentExportUrl = "";
+      }
+    }
+    document.getElementById("closeExportModalBtn").addEventListener("click", closeExportModal);
+    exportModal.addEventListener("click", (e) => {
+      if (e.target === exportModal) closeExportModal();
+    });
+
+    // Export composite image (mobile-safe Blob + preview modal)
     document.getElementById("exportBtn").addEventListener("click", async () => {
       if (!state.baseImg) {
         showToast("請先上傳美甲原圖");
         return;
       }
-      const scale = 3;
+      const isMobile = window.innerWidth < 768;
+      const scale = isMobile ? 2 : 3;
       const outW = Math.round(stageBox.clientWidth * scale);
       const outH = Math.round(stageBox.clientHeight * scale);
       const out = document.createElement("canvas");
@@ -1448,11 +1512,32 @@
         });
       }
 
-      const a = document.createElement("a");
-      a.href = out.toDataURL("image/png");
-      a.download = `nail_studio_${Date.now()}.png`;
-      a.click();
-      showToast("已匯出合成圖");
+      const filename = `nail_studio_${Date.now()}.png`;
+      out.toBlob((blob) => {
+        if (!blob) {
+          showToast("匯出失敗，請再試一次");
+          return;
+        }
+        if (currentExportUrl) URL.revokeObjectURL(currentExportUrl);
+        currentExportUrl = URL.createObjectURL(blob);
+
+        exportPreviewImg.src = currentExportUrl;
+        directDownloadBtn.href = currentExportUrl;
+        directDownloadBtn.download = filename;
+        exportModal.classList.add("show");
+
+        if (!isMobile) {
+          const a = document.createElement("a");
+          a.href = currentExportUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast("已匯出合成圖");
+        } else {
+          showToast("已產生合成圖，可長按圖片或點直接下載");
+        }
+      }, "image/png");
     });
 
     // Init
