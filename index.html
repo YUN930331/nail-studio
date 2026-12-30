@@ -363,6 +363,19 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      background: #f7f4f0;
+    }
+
+    .blur-backdrop {
+      position: absolute;
+      inset: -12%;
+      width: 124%;
+      height: 124%;
+      object-fit: cover;
+      filter: blur(22px) saturate(1.08);
+      transform: scale(1.12);
+      pointer-events: none;
+      display: none;
     }
 
     .base-photo {
@@ -375,7 +388,7 @@
     }
     .base-photo.contain {
       object-fit: contain;
-      background: #f7f4f0;
+      background: transparent;
     }
 
     .guide-v, .guide-h {
@@ -563,7 +576,7 @@
   <header>
     <div class="brand">
       <h1>Atelier Nail Studio</h1>
-      <p>原圖基準超高清匯出・多款字體與色票簽名檔・獨立弧度與旋轉・固定對話串小圖</p>
+      <p>原圖基準超高清匯出・IG 3:4 比例・可調 % 數朦朧外框・固定對話串小圖</p>
     </div>
     <div class="header-actions">
       <button type="button" id="uploadNailBtn">＋ 上傳美甲原圖</button>
@@ -766,11 +779,25 @@
             <span>比例</span>
             <select id="canvasRatio" style="width:auto;">
               <option value="original">原圖比例</option>
+              <option value="3/4">3:4</option>
+              <option value="4/5">4:5</option>
               <option value="4/3">4:3</option>
               <option value="16/9">16:9</option>
-              <option value="4/5">4:5</option>
               <option value="9/16" selected>9:16</option>
             </select>
+          </label>
+          <label style="flex-direction:row; align-items:center; gap:6px;">
+            <span>外框</span>
+            <select id="backdropMode" style="width:auto;">
+              <option value="blur" selected>朦朧填滿</option>
+              <option value="contain">完整留邊</option>
+              <option value="cover">裁切填滿</option>
+            </select>
+          </label>
+          <label id="blurControlWrap" style="flex-direction:row; align-items:center; gap:6px;">
+            <span>朦朧</span>
+            <input type="range" id="blurPercent" min="0" max="100" step="1" value="45" style="width:88px;" />
+            <strong id="blurPercentVal">45%</strong>
           </label>
           <label style="flex-direction:row; align-items:center; gap:6px;">
             <span>超清上限</span>
@@ -780,7 +807,6 @@
               <option value="4096">極致 4096px</option>
             </select>
           </label>
-          <button type="button" id="fitModeBtn">填滿模式：裁切</button>
         </div>
         <div class="toolbar-group">
           <button type="button" id="clearLayersBtn">清空貼層</button>
@@ -790,6 +816,7 @@
       <div class="canvas-wrap" id="canvasWrap">
         <div class="stage-box" id="stageBox" style="width:320px; height:568px;">
           <div class="stage-clip">
+            <img id="blurBackdrop" class="blur-backdrop" alt="朦朧外框背景" />
             <img id="basePhoto" class="base-photo" alt="美甲原圖" style="display:none;" />
             <div class="guide-v" id="guideV"></div>
             <div class="guide-h" id="guideH"></div>
@@ -828,14 +855,15 @@
       "這是我的「美甲小圖庫」固定對話串。之後我每次會傳一張新的美甲照，請你幫我生成 3～5 張適合該美甲色系與氛圍的獨立小圖（例如花藝、布料、光影靜物），比例與邊框依圖片氣質自行決定。這3-5張要獨立生成，嚴格規則：只輸出單獨的小圖本身，不要合併到美甲照上、不要出現手或指甲、不要加文字或浮水印。";
 
     const DEFAULT_THREAD_URL = "https://share.gemini.google/XlQgs4m9xtkK";
-    const STORAGE_KEY = "atelier_nail_studio_v8";
+    const STORAGE_KEY = "atelier_nail_studio_v9";
 
     const state = {
       baseImg: null,
       baseSrc: "",
       ratio: "9/16",
+      backdropMode: "blur", // "blur" | "contain" | "cover"
+      blurPercent: 45,
       exportCap: 3072,
-      fitCover: true,
       layers: [],
       selectedId: null,
       stickers: [],
@@ -857,6 +885,7 @@
     const toastEl = document.getElementById("toast");
     const stageBox = document.getElementById("stageBox");
     const canvasWrap = document.getElementById("canvasWrap");
+    const blurBackdrop = document.getElementById("blurBackdrop");
     const basePhoto = document.getElementById("basePhoto");
     const guideV = document.getElementById("guideV");
     const guideH = document.getElementById("guideH");
@@ -892,8 +921,9 @@
           threadUrl: state.threadUrl,
           sig: state.sig,
           ratio: state.ratio,
-          exportCap: state.exportCap,
-          fitCover: state.fitCover
+          backdropMode: state.backdropMode,
+          blurPercent: state.blurPercent,
+          exportCap: state.exportCap
         }));
       } catch (_) {}
     }
@@ -906,9 +936,34 @@
         if (p.threadUrl) state.threadUrl = normalizeThreadUrl(p.threadUrl);
         if (p.sig) state.sig = { ...state.sig, ...p.sig };
         if (p.ratio) state.ratio = p.ratio;
+        if (p.backdropMode) state.backdropMode = p.backdropMode;
+        if (typeof p.blurPercent === "number") state.blurPercent = p.blurPercent;
         if (p.exportCap) state.exportCap = Number(p.exportCap) || 3072;
-        if (typeof p.fitCover === "boolean") state.fitCover = p.fitCover;
       } catch (_) {}
+    }
+
+    function syncBackdropUI() {
+      const blurWrap = document.getElementById("blurControlWrap");
+      const blurVal = document.getElementById("blurPercentVal");
+      const modeSelect = document.getElementById("backdropMode");
+      const rangeEl = document.getElementById("blurPercent");
+
+      modeSelect.value = state.backdropMode;
+      rangeEl.value = state.blurPercent;
+      blurVal.textContent = `${state.blurPercent}%`;
+
+      const isBlur = state.backdropMode === "blur";
+      blurWrap.style.display = isBlur ? "inline-flex" : "none";
+      basePhoto.classList.toggle("contain", state.backdropMode !== "cover");
+
+      if (state.baseSrc && isBlur) {
+        const blurPx = (state.blurPercent / 100) * 48;
+        blurBackdrop.src = state.baseSrc;
+        blurBackdrop.style.filter = `blur(${blurPx.toFixed(1)}px) saturate(1.08)`;
+        blurBackdrop.style.display = "block";
+      } else {
+        blurBackdrop.style.display = "none";
+      }
     }
 
     function syncThreadLink() {
@@ -1400,6 +1455,7 @@
           basePhoto.src = reader.result;
           basePhoto.style.display = "block";
           computeStageSize();
+          syncBackdropUI();
           showToast(`已載入美甲原圖（${img.naturalWidth}×${img.naturalHeight}）`);
         };
         img.src = reader.result;
@@ -1443,20 +1499,24 @@
       addLayerFromSticker(st, xPct, yPct);
     });
 
-    // Canvas ratio, cap & fit mode
+    // Canvas ratio, backdrop, blur & cap
     document.getElementById("canvasRatio").addEventListener("change", (e) => {
       state.ratio = e.target.value;
       computeStageSize();
       savePrefs();
     });
-    document.getElementById("exportCap").addEventListener("change", (e) => {
-      state.exportCap = Number(e.target.value) || 3072;
+    document.getElementById("backdropMode").addEventListener("change", (e) => {
+      state.backdropMode = e.target.value;
+      syncBackdropUI();
       savePrefs();
     });
-    document.getElementById("fitModeBtn").addEventListener("click", (e) => {
-      state.fitCover = !state.fitCover;
-      basePhoto.classList.toggle("contain", !state.fitCover);
-      e.target.textContent = `填滿模式：${state.fitCover ? "裁切" : "完整留邊"}`;
+    document.getElementById("blurPercent").addEventListener("input", (e) => {
+      state.blurPercent = Number(e.target.value);
+      syncBackdropUI();
+      savePrefs();
+    });
+    document.getElementById("exportCap").addEventListener("change", (e) => {
+      state.exportCap = Number(e.target.value) || 3072;
       savePrefs();
     });
     document.getElementById("clearLayersBtn").addEventListener("click", () => {
@@ -1548,7 +1608,7 @@
       }
     });
 
-    // Export ultra-HD composite image based on base photo resolution
+    // Export ultra-HD composite image with blur backdrop support
     document.getElementById("exportBtn").addEventListener("click", async () => {
       if (!state.baseImg) {
         showToast("請先上傳美甲原圖");
@@ -1570,26 +1630,50 @@
 
       const imgRatio = state.baseImg.naturalWidth / Math.max(1, state.baseImg.naturalHeight);
       const boxRatio = outW / Math.max(1, outH);
-      let drawW = outW, drawH = outH, drawX = 0, drawY = 0;
 
-      if (state.fitCover) {
+      if (state.backdropMode === "blur") {
+        let bgW = outW, bgH = outH, bgX = 0, bgY = 0;
         if (imgRatio > boxRatio) {
-          drawW = outH * imgRatio;
-          drawX = (outW - drawW) / 2;
+          bgW = outH * imgRatio;
+          bgX = (outW - bgW) / 2;
         } else {
-          drawH = outW / imgRatio;
-          drawY = (outH - drawH) / 2;
+          bgH = outW / imgRatio;
+          bgY = (outH - bgH) / 2;
         }
+        const bleed = 1.16;
+        const cx = outW / 2, cy = outH / 2;
+        const blurPx = (state.blurPercent / 100) * (Math.max(outW, outH) * 0.032);
+
+        ctx.save();
+        if (blurPx > 0) ctx.filter = `blur(${blurPx.toFixed(1)}px) saturate(1.08)`;
+        ctx.drawImage(
+          state.baseImg,
+          cx - (bgW * bleed) / 2 + (bgX + bgW / 2 - cx) * bleed,
+          cy - (bgH * bleed) / 2 + (bgY + bgH / 2 - cy) * bleed,
+          bgW * bleed,
+          bgH * bleed
+        );
+        ctx.restore();
+
+        let fgW = outW, fgH = outH;
+        if (imgRatio > boxRatio) {
+          fgH = outW / imgRatio;
+        } else {
+          fgW = outH * imgRatio;
+        }
+        ctx.drawImage(state.baseImg, (outW - fgW) / 2, (outH - fgH) / 2, fgW, fgH);
       } else {
-        if (imgRatio > boxRatio) {
-          drawH = outW / imgRatio;
-          drawY = (outH - drawH) / 2;
-        } else {
+        let drawW = outW, drawH = outH, drawX = 0, drawY = 0;
+        const cover = state.backdropMode === "cover";
+        if (cover ? imgRatio > boxRatio : imgRatio <= boxRatio) {
           drawW = outH * imgRatio;
           drawX = (outW - drawW) / 2;
+        } else {
+          drawH = outW / imgRatio;
+          drawY = (outH - drawH) / 2;
         }
+        ctx.drawImage(state.baseImg, drawX, drawY, drawW, drawH);
       }
-      ctx.drawImage(state.baseImg, drawX, drawY, drawW, drawH);
 
       const sx = outW / boxW;
       const sy = outH / boxH;
@@ -1638,8 +1722,7 @@
     threadUrlInput.value = state.threadUrl;
     document.getElementById("canvasRatio").value = state.ratio;
     document.getElementById("exportCap").value = String(state.exportCap);
-    basePhoto.classList.toggle("contain", !state.fitCover);
-    document.getElementById("fitModeBtn").textContent = `填滿模式：${state.fitCover ? "裁切" : "完整留邊"}`;
+    syncBackdropUI();
     syncThreadLink();
     renderSignatureControls();
     if (document.fonts && document.fonts.ready) {
