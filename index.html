@@ -3,1964 +3,1428 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>美甲透明簽名檔與 AI 氛圍小圖排版工作室</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: 手寫體、襯線體、無襯線體、中文字型 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Sacramento&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            morandi: {
-              bg: '#F4F1EE',
-              surface: '#FAF8F6',
-              card: '#FFFFFF',
-              border: '#E5DDD5',
-              taupe: '#A89B90',
-              taupeDark: '#877A6F',
-              milk: '#D8CCC2',
-              text: '#3E3834',
-              sub: '#7B716A',
-              accent: '#B08968',
-              accentHover: '#9A7454'
-            }
-          },
-          fontFamily: {
-            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
-            serif: ['"Noto Serif TC"', '"Cormorant Garamond"', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
-
+  <title>Atelier Nail Studio</title>
   <style>
-    /* 透明背景棋盤格樣式 */
-    .checkerboard {
-      background-color: #ffffff;
-      background-image:
-        linear-gradient(45deg, #eae5e0 25%, transparent 25%),
-        linear-gradient(-45deg, #eae5e0 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #eae5e0 75%),
-        linear-gradient(-45deg, transparent 75%, #eae5e0 75%);
-      background-size: 16px 16px;
-      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    :root {
+      --bg: #f6f3ef;
+      --panel: #ffffff;
+      --ink: #252220;
+      --muted: #6f6862;
+      --line: #e4ddd5;
+      --accent: #8c6d58;
+      --accent-ink: #ffffff;
+      --soft: #efe9e2;
+      --danger: #b84a4a;
+      --radius: 14px;
     }
 
-    /* 自訂捲軸 */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F4F1EE;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #D8CCC2;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #A89B90;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
     }
 
-    /* 滑桿樣式 */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button, .btn-link {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover, .btn-link:hover {
+      background: var(--soft);
+      border-color: #d0c5b9;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    button.primary:hover {
+      background: #775a47;
+    }
+    button.mini {
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 385px 1fr;
+      gap: 18px;
+      padding: 18px 20px;
+      max-width: 1440px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .sidebar {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--soft);
+      padding: 4px;
+      border-radius: 11px;
+    }
+    .tabs button {
+      border: none;
+      background: transparent;
+      justify-content: center;
+      padding: 8px;
+    }
+    .tabs button.active {
+      background: var(--panel);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fcfbfa;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .hint {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--panel);
+      font-family: inherit;
+    }
     input[type="range"] {
-      accent-color: #B08968;
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 86px;
+      line-height: 1.5;
     }
 
-    /* 氛圍小圖拖曳提示 */
-    .mood-card-draggable {
+    .color-picker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 5px 8px;
+    }
+    input[type="color"] {
+      width: 34px;
+      height: 28px;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .color-hex {
+      font-size: 12px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      min-width: 64px;
+    }
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(0,0,0,0.16);
+      padding: 0;
+      cursor: pointer;
+    }
+    .swatch.active {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sig-preview-box {
+      height: 120px;
+      border: 1px dashed #cfc5ba;
+      border-radius: 10px;
+      background: repeating-conic-gradient(#efeae4 0% 25%, #ffffff 0% 50%) 50% / 16px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+    }
+    .sig-preview-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .mood-link-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .sticker-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      background: var(--panel);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sticker-thumb {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sticker-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       cursor: grab;
     }
-    .mood-card-draggable:active {
-      cursor: grabbing;
+    .sticker-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .sticker-actions button {
+      padding: 5px 6px;
+      font-size: 11px;
+      justify-content: center;
     }
 
-    /* 畫布拖放高亮 */
-    .canvas-drop-active {
-      box-shadow: 0 0 0 3px #B08968 !important;
+    .stage-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    /* 載入動畫 */
-    @keyframes pulse-soft {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
     }
-    .animate-pulse-soft {
-      animation: pulse-soft 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 540px;
+      background: #ece7e1;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .stage-box {
+      position: relative;
+      background: #ffffff;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      overflow: visible;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .stage-clip {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .base-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .base-photo.contain {
+      object-fit: contain;
+      background: #f7f4f0;
+    }
+
+    .guide-v, .guide-h {
+      position: absolute;
+      background: rgba(140, 109, 88, 0.65);
+      pointer-events: none;
+      display: none;
+      z-index: 50;
+    }
+    .guide-v { top: 0; bottom: 0; width: 1px; left: 50%; }
+    .guide-h { left: 0; right: 0; height: 1px; top: 50%; }
+
+    .layer {
+      position: absolute;
+      cursor: move;
+      z-index: 10;
+      border: 1.5px solid transparent;
+      transform-origin: center center;
+    }
+    .layer.selected {
+      border-color: var(--accent);
+      z-index: 30;
+    }
+    .layer img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .layer.frame-white img {
+      padding: 6%;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+    .layer.frame-polaroid img {
+      padding: 6% 6% 20% 6%;
+      background: #ffffff;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+    }
+    .layer.frame-round img {
+      border-radius: 14px;
+    }
+
+    .layer-del {
+      position: absolute;
+      top: -11px;
+      right: -11px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: var(--danger);
+      color: #fff;
+      font-size: 12px;
+      padding: 0;
+      justify-content: center;
+      display: none;
+    }
+    .layer.selected .layer-del { display: inline-flex; }
+
+    .layer-resize {
+      position: absolute;
+      right: -6px;
+      bottom: -6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 2px solid var(--accent);
+      background: #fff;
+      cursor: nwse-resize;
+      display: none;
+    }
+    .layer.selected .layer-resize { display: block; }
+
+    .layer-rotate {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      font-size: 12px;
+      padding: 0;
+      justify-content: center;
+      cursor: grab;
+      display: none;
+    }
+    .layer-rotate::after {
+      content: "";
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1.5px;
+      height: 11px;
+      background: var(--accent);
+    }
+    .layer.selected .layer-rotate { display: inline-flex; }
+
+    .layer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 36px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: #252220;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden-input { display: none; }
   </style>
 </head>
-<body class="bg-morandi-bg text-morandi-text font-sans min-h-screen flex flex-col selection:bg-morandi-milk selection:text-morandi-text">
-
-  <!-- 頂部導覽列 -->
-  <header class="bg-morandi-surface border-b border-morandi-border sticky top-0 z-40">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-morandi-accent text-white flex items-center justify-center shadow-sm">
-          <i class="fa-solid fa-sparkles text-sm"></i>
-        </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-semibold tracking-wide text-morandi-text leading-tight">
-            Atelier Nail Studio
-          </h1>
-          <p class="text-[11px] text-morandi-sub hidden sm:block">美甲透明簽名檔與 AI 氛圍小圖排版工作室</p>
-        </div>
-      </div>
-
-      <!-- 零失真徽章 & 上傳原圖快速按鈕 -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <span class="hidden md:inline-flex items-center gap-1.5 text-xs bg-white border border-morandi-border text-morandi-sub px-3 py-1.5 rounded-full">
-          <i class="fa-solid fa-shield-heart text-morandi-accent"></i>
-          原圖零失真・不改變甲型與色彩
-        </span>
-        <label class="cursor-pointer inline-flex items-center gap-2 bg-morandi-text hover:bg-black text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-xl transition shadow-sm">
-          <i class="fa-solid fa-cloud-arrow-up"></i>
-          <span>上傳美甲圖</span>
-          <input type="file" id="mainImageUpload" accept="image/*" class="hidden" />
-        </label>
-      </div>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Atelier Nail Studio</h1>
+      <p>零失真美甲原圖排版・自訂色票簽名檔・獨立弧度與旋轉・固定對話串小圖</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="uploadNailBtn">＋ 上傳美甲原圖</button>
+      <input type="file" id="nailFileInput" class="hidden-input" accept="image/*" />
+      <button type="button" class="primary" id="exportBtn">匯出合成圖</button>
     </div>
   </header>
 
-  <!-- 主要工作區 -->
-  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-    <!-- 左側控制面板（區塊一 + 區塊二） -->
-    <aside class="lg:col-span-5 xl:col-span-4 flex flex-col gap-5">
-
-      <!-- 切換分頁（方便手機與桌面快速切換焦點，也可同時展開） -->
-      <div class="bg-morandi-surface border border-morandi-border rounded-2xl p-1.5 flex gap-1 shadow-sm">
-        <button id="tabBtnSig" onclick="switchLeftTab('sig')" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2 bg-white text-morandi-text shadow-sm">
-          <i class="fa-solid fa-signature text-morandi-accent"></i>
-          透明簽名檔
-        </button>
-        <button id="tabBtnMood" onclick="switchLeftTab('mood')" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2 text-morandi-sub hover:text-morandi-text">
-          <i class="fa-solid fa-images text-morandi-accent"></i>
-          AI 氛圍小圖
-        </button>
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="tabs" role="tablist">
+        <button type="button" class="active" data-tab="sig">1. 透明簽名檔</button>
+        <button type="button" data-tab="mood">2. 氛圍小圖庫</button>
       </div>
 
-      <!-- 區塊一：透明簽名檔生成器 -->
-      <section id="panelSig" class="bg-morandi-card border border-morandi-border rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
-        <div class="flex items-center justify-between border-b border-morandi-border pb-3">
-          <div>
-            <h2 class="text-sm sm:text-base font-semibold text-morandi-text">1. 透明簽名檔生成器</h2>
-            <p class="text-xs text-morandi-sub mt-0.5">文字 + 日期即時預覽・自動記住設定</p>
-          </div>
-          <span class="text-[11px] px-2.5 py-1 rounded-full bg-morandi-bg text-morandi-sub">PNG 透明背景</span>
+      <section id="tab-sig" class="card">
+        <h2>透明簽名檔生成器</h2>
+        <div class="sig-preview-box">
+          <img id="sigPreviewImg" alt="簽名檔預覽" />
         </div>
 
-        <!-- 棋盤格透明預覽視窗 -->
-        <div class="relative rounded-xl border border-morandi-border overflow-hidden checkerboard h-36 flex items-center justify-center">
-          <canvas id="sigPreviewCanvas" class="max-w-full max-h-full"></canvas>
-          <span class="absolute bottom-1.5 right-2 text-[10px] bg-white/80 text-morandi-sub px-1.5 py-0.5 rounded">即時預覽</span>
-        </div>
-
-        <!-- 文字輸入 -->
-        <div class="space-y-1.5">
-          <label class="text-xs font-medium text-morandi-sub block">品牌名稱 / 簽名文字</label>
-          <input type="text" id="sigText" value="Atelier Nails" placeholder="例如：Lumi Nail Studio"
-            class="w-full px-3.5 py-2.5 text-sm bg-morandi-surface border border-morandi-border rounded-xl focus:outline-none focus:ring-2 focus:ring-morandi-accent/40 focus:border-morandi-accent transition" />
-        </div>
-
-        <!-- 日期開關、日期選擇與格式 -->
-        <div class="bg-morandi-surface border border-morandi-border rounded-xl p-3 space-y-3">
-          <div class="flex items-center justify-between">
-            <label for="sigShowDate" class="text-xs font-medium text-morandi-text flex items-center gap-2 cursor-pointer">
-              <i class="fa-regular fa-calendar text-morandi-accent"></i>
-              顯示日期
-            </label>
-            <input type="checkbox" id="sigShowDate" checked class="w-4 h-4 accent-morandi-accent cursor-pointer rounded" />
-          </div>
-          <div id="dateControls" class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="text-[11px] text-morandi-sub block mb-1">選擇日期</label>
-              <input type="date" id="sigDateValue" class="w-full px-2.5 py-1.5 text-xs bg-white border border-morandi-border rounded-lg focus:outline-none focus:border-morandi-accent" />
-            </div>
-            <div>
-              <label class="text-[11px] text-morandi-sub block mb-1">日期格式</label>
-              <select id="sigDateFormat" class="w-full px-2.5 py-1.5 text-xs bg-white border border-morandi-border rounded-lg focus:outline-none focus:border-morandi-accent">
-                <option value="YYYY.MM.DD">2026.12.30</option>
-                <option value="YYYY/MM/DD">2026/12/30</option>
-                <option value="YYYY-MM-DD">2026-12-30</option>
-                <option value="MM.DD.YYYY">12.30.2026</option>
-                <option value="YYYY.MM">2026.12</option>
-                <option value="YYYY">2026</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- 字型與顏色 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="text-xs font-medium text-morandi-sub block mb-1.5">選擇字型</label>
-            <select id="sigFont" class="w-full px-3 py-2 text-xs bg-morandi-surface border border-morandi-border rounded-xl focus:outline-none focus:border-morandi-accent">
-              <optgroup label="英文手寫體">
-                <option value="'Great Vibes', cursive">Great Vibes（優雅手寫）</option>
-                <option value="'Dancing Script', cursive">Dancing Script（靈動草寫）</option>
-                <option value="'Allura', cursive">Allura（法式細膩）</option>
-                <option value="'Sacramento', cursive">Sacramento（復古細線）</option>
-              </optgroup>
-              <optgroup label="英文襯線 / 極簡">
-                <option value="'Playfair Display', serif">Playfair Display（時尚雜誌）</option>
-                <option value="'Cormorant Garamond', serif">Cormorant Garamond（高雅襯線）</option>
-                <option value="'Montserrat', sans-serif">Montserrat（極簡無襯線）</option>
-              </optgroup>
-              <optgroup label="中文字型">
-                <option value="'Noto Serif TC', serif">思源宋體（質感襯線）</option>
-                <option value="'Noto Sans TC', sans-serif">思源黑體（簡約現代）</option>
-              </optgroup>
-            </select>
-          </div>
-          <div>
-            <label class="text-xs font-medium text-morandi-sub block mb-1.5">簽名顏色</label>
-            <div class="flex items-center gap-2">
-              <input type="color" id="sigColor" value="#3E3834" class="w-9 h-9 rounded-lg border border-morandi-border cursor-pointer p-0.5 bg-white" />
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="setSigColor('#FFFFFF')" title="純白" class="w-6 h-6 rounded-full border border-gray-300 bg-white shadow-sm hover:scale-110 transition"></button>
-                <button type="button" onclick="setSigColor('#1F1D1B')" title="純黑" class="w-6 h-6 rounded-full border border-gray-300 bg-[#1F1D1B] shadow-sm hover:scale-110 transition"></button>
-                <button type="button" onclick="setSigColor('#C5A572')" title="香檳金" class="w-6 h-6 rounded-full border border-gray-200 bg-[#C5A572] shadow-sm hover:scale-110 transition"></button>
-                <button type="button" onclick="setSigColor('#7B7571')" title="莫蘭迪灰" class="w-6 h-6 rounded-full border border-gray-200 bg-[#7B7571] shadow-sm hover:scale-110 transition"></button>
-                <button type="button" onclick="setSigColor('#C9ADA7')" title="奶茶裸粉" class="w-6 h-6 rounded-full border border-gray-200 bg-[#C9ADA7] shadow-sm hover:scale-110 transition"></button>
-                <button type="button" onclick="setSigColor('#8C6D56')" title="焦糖棕" class="w-6 h-6 rounded-full border border-gray-200 bg-[#8C6D56] shadow-sm hover:scale-110 transition"></button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 大小、字距、行距滑桿 -->
-        <div class="space-y-2.5 pt-1">
-          <div>
-            <div class="flex justify-between text-[11px] text-morandi-sub mb-1">
-              <span>文字大小</span>
-              <span id="sigSizeLabel">72px</span>
-            </div>
-            <input type="range" id="sigSize" min="32" max="130" value="72" class="w-full h-1.5 bg-morandi-border rounded-lg appearance-none cursor-pointer" />
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <div class="flex justify-between text-[11px] text-morandi-sub mb-1">
-                <span>字距</span>
-                <span id="sigSpacingLabel">2px</span>
-              </div>
-              <input type="range" id="sigSpacing" min="0" max="16" value="2" class="w-full h-1.5 bg-morandi-border rounded-lg appearance-none cursor-pointer" />
-            </div>
-            <div>
-              <div class="flex justify-between text-[11px] text-morandi-sub mb-1">
-                <span>日期行距</span>
-                <span id="sigLineGapLabel">14px</span>
-              </div>
-              <input type="range" id="sigLineGap" min="0" max="40" value="14" class="w-full h-1.5 bg-morandi-border rounded-lg appearance-none cursor-pointer" />
-            </div>
-          </div>
-        </div>
-
-        <!-- 操作按鈕 -->
-        <div class="grid grid-cols-2 gap-2.5 pt-2">
-          <button type="button" onclick="downloadSignaturePNG()" class="py-2.5 px-3 rounded-xl border border-morandi-border bg-white hover:bg-morandi-surface text-morandi-text text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2 shadow-sm">
-            <i class="fa-solid fa-download text-morandi-accent"></i>
-            下載透明 PNG
-          </button>
-          <button type="button" onclick="addSignatureToCanvas()" class="py-2.5 px-3 rounded-xl bg-morandi-accent hover:bg-morandi-accentHover text-white text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2 shadow-sm">
-            <i class="fa-solid fa-plus"></i>
-            加入畫布
-          </button>
-        </div>
-      </section>
-
-      <!-- 區塊二：AI 美甲氛圍小圖生成 -->
-      <section id="panelMood" class="hidden bg-morandi-card border border-morandi-border rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
-        <div class="flex items-center justify-between border-b border-morandi-border pb-3">
-          <div>
-            <h2 class="text-sm sm:text-base font-semibold text-morandi-text">2. AI 擬真氛圍小圖生成</h2>
-            <p class="text-xs text-morandi-sub mt-0.5">依美甲色系生成寫實花卉・布料・光影小圖</p>
-          </div>
-          <span class="text-[11px] px-2.5 py-1 rounded-full bg-morandi-bg text-morandi-sub">獨立下載</span>
-        </div>
-
-        <!-- 數量、風格輸入與快捷標籤 -->
-        <div class="space-y-2.5">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <div class="sm:col-span-1">
-              <label class="text-[11px] font-medium text-morandi-sub block mb-1">生成數量</label>
-              <select id="moodCount" class="w-full px-2.5 py-2 text-xs bg-morandi-surface border border-morandi-border rounded-xl focus:outline-none focus:border-morandi-accent">
-                <option value="3">3 張</option>
-                <option value="4" selected>4 張</option>
-                <option value="5">5 張</option>
-              </select>
-            </div>
-            <div class="sm:col-span-2">
-              <label class="text-[11px] font-medium text-morandi-sub block mb-1">風格補充（選填，留空由 AI 自由搭配）</label>
-              <input type="text" id="moodStyleInput" placeholder="例：灰玫瑰、白絲綢、法式花藝"
-                class="w-full px-3 py-2 text-xs bg-morandi-surface border border-morandi-border rounded-xl focus:outline-none focus:border-morandi-accent" />
-            </div>
-          </div>
-
-          <!-- 快捷風格標籤 -->
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="setMoodStylePreset('霧面灰調玫瑰花束放在皺褶白絲綢上，高冷韓系攝影質感')" class="px-2 py-1 text-[10px] rounded-full bg-morandi-surface border border-morandi-border hover:border-morandi-accent text-morandi-sub hover:text-morandi-text transition">灰調玫瑰</button>
-            <button type="button" onclick="setMoodStylePreset('極簡白色鬱金香與柔和窗邊光影，溫柔韓系靜物')" class="px-2 py-1 text-[10px] rounded-full bg-morandi-surface border border-morandi-border hover:border-morandi-accent text-morandi-sub hover:text-morandi-text transition">極簡花卉</button>
-            <button type="button" onclick="setMoodStylePreset('柔和皺褶絲綢布料與珍珠質感，低飽和莫蘭迪色')" class="px-2 py-1 text-[10px] rounded-full bg-morandi-surface border border-morandi-border hover:border-morandi-accent text-morandi-sub hover:text-morandi-text transition">絲綢珍珠</button>
-            <button type="button" onclick="setMoodStylePreset('陽光灑落的水波紋與玻璃光影折射，清透氛圍')" class="px-2 py-1 text-[10px] rounded-full bg-morandi-surface border border-morandi-border hover:border-morandi-accent text-morandi-sub hover:text-morandi-text transition">清透光影</button>
-          </div>
-
-          <button type="button" id="btnGenerateMood" onclick="generateMoodImages()" class="w-full py-2.5 px-3 rounded-xl bg-morandi-text hover:bg-black text-white text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2 shadow-sm disabled:opacity-50">
-            <i class="fa-solid fa-wand-magic-sparkles text-amber-200"></i>
-            <span>根據美甲圖生成擬真氛圍小圖</span>
-          </button>
-
-          <label class="w-full cursor-pointer py-2 px-3 rounded-xl border border-dashed border-morandi-accent/60 bg-morandi-surface hover:bg-white text-morandi-text text-xs font-medium transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-folder-plus text-morandi-accent"></i>
-            <span>＋ 自行上傳小圖（支援多選 JPG / PNG / WebP）</span>
-            <input type="file" id="moodCustomUpload" accept="image/*" multiple class="hidden" />
+        <div class="row-2">
+          <label>
+            品牌／主簽名
+            <input type="text" id="sigText" value="Atelier Nail" />
           </label>
-          <!-- 選填：若預覽環境未注入金鑰，可自行填入 Gemini API Key 啟用雲端生圖 -->
-          <div class="space-y-1.5">
-            <div class="flex items-center gap-2">
-              <input type="password" id="geminiApiKeyInput" placeholder="選填：Gemini API Key（留空則自動啟用本機擬真備援）"
-                class="w-full px-3 py-1.5 text-[11px] bg-morandi-surface border border-morandi-border rounded-lg focus:outline-none focus:border-morandi-accent" />
-            </div>
-            <label class="flex items-center gap-1.5 text-[10px] text-morandi-sub cursor-pointer select-none">
-              <input type="checkbox" id="rememberApiKey" class="w-3 h-3 accent-morandi-accent rounded" />
-              記住 API Key（僅存於此瀏覽器本機，不會上傳）
-            </label>
-          </div>
-          <p class="text-[11px] text-morandi-sub text-center">AI 會讀取美甲配色生成寫實氛圍小圖；若無法連線會自動改用本機擬真風格備援。</p>
+          <label>
+            日期（可留空）
+            <input type="text" id="sigDate" value="2026.12" />
+          </label>
         </div>
 
-        <!-- 小圖外觀設定（比例與邊框） -->
-        <div class="bg-morandi-surface border border-morandi-border rounded-xl p-3 space-y-2.5">
-          <div class="text-[11px] font-medium text-morandi-text flex items-center gap-1.5">
-            <i class="fa-solid fa-crop-simple text-morandi-accent"></i>
-            小圖外觀（即時套用於預覽、下載與加入畫布）
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="text-[11px] text-morandi-sub block mb-1">小圖比例</label>
-              <select id="moodRatio" onchange="updateMoodPreviewStyles()" class="w-full px-2.5 py-1.5 text-xs bg-white border border-morandi-border rounded-lg focus:outline-none focus:border-morandi-accent">
-                <option value="1:1">1:1（正方形）</option>
-                <option value="3:4">3:4（直式）</option>
-                <option value="4:3">4:3（橫式）</option>
-              </select>
+        <label>
+          <span class="label-row">
+            <span>主簽名弧度（-100 凹 ～ +100 拱）</span>
+            <span><strong id="textCurveVal">24</strong> <button type="button" class="mini" data-reset="textCurve">歸零</button></span>
+          </span>
+          <input type="range" id="textCurve" min="-100" max="100" step="1" value="24" />
+        </label>
+
+        <label>
+          <span class="label-row">
+            <span>日期弧度（獨立設定）</span>
+            <span><strong id="dateCurveVal">0</strong> <button type="button" class="mini" data-reset="dateCurve">歸零</button></span>
+          </span>
+          <input type="range" id="dateCurve" min="-100" max="100" step="1" value="0" />
+        </label>
+
+        <div class="row-2">
+          <label>
+            字體風格
+            <select id="sigFont">
+              <option value="Georgia, serif">襯線優雅</option>
+              <option value="'Helvetica Neue', sans-serif">極簡無襯線</option>
+              <option value="'Courier New', monospace">打字機手感</option>
+            </select>
+          </label>
+          <label>
+            文字顏色（自由選色）
+            <div class="color-picker-wrap">
+              <input type="color" id="sigColor" value="#ffffff" aria-label="選擇文字顏色" />
+              <span class="color-hex" id="sigColorHex">#FFFFFF</span>
             </div>
-            <div>
-              <label class="text-[11px] text-morandi-sub block mb-1">邊框樣式</label>
-              <select id="moodFrame" onchange="updateMoodPreviewStyles()" class="w-full px-2.5 py-1.5 text-xs bg-white border border-morandi-border rounded-lg focus:outline-none focus:border-morandi-accent">
-                <option value="none">無邊框</option>
-                <option value="thin-white">細白框</option>
-                <option value="polaroid">厚白框（拍立得風）</option>
-                <option value="rounded">圓角</option>
-                <option value="rounded-white">圓角 + 白框</option>
-              </select>
-            </div>
-          </div>
+          </label>
         </div>
 
-        <!-- 生成結果區 -->
-        <div id="moodStatus" class="hidden text-xs text-center py-3 rounded-xl bg-morandi-surface border border-morandi-border text-morandi-sub animate-pulse-soft">
-          正在為你生成高質感擬真氛圍小圖，請稍候...
+        <div class="swatch-row" id="colorSwatches" aria-label="常用色票">
+          <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff;" title="純白"></button>
+          <button type="button" class="swatch" data-color="#252220" style="background:#252220;" title="炭黑"></button>
+          <button type="button" class="swatch" data-color="#8c6d58" style="background:#8c6d58;" title="暖咖"></button>
+          <button type="button" class="swatch" data-color="#d88a9c" style="background:#d88a9c;" title="野莓粉"></button>
+          <button type="button" class="swatch" data-color="#4e7969" style="background:#4e7969;" title="翡翠綠"></button>
+          <button type="button" class="swatch" data-color="#c9a96e" style="background:#c9a96e;" title="香檳金"></button>
+          <button type="button" class="swatch" data-color="#7b7485" style="background:#7b7485;" title="煙灰紫"></button>
         </div>
 
-        <div id="moodGallery" class="grid grid-cols-2 gap-3 min-h-[120px]">
-          <div class="col-span-2 flex flex-col items-center justify-center py-8 px-4 text-center rounded-xl border border-dashed border-morandi-border bg-morandi-surface/60 text-morandi-sub">
-            <i class="fa-regular fa-image text-2xl mb-2 text-morandi-taupe"></i>
-            <p class="text-xs">AI 生成或自行上傳的小圖會顯示在這裡</p>
-            <p class="text-[11px] mt-1 opacity-80">可獨立下載，或直接拖曳到右側畫布</p>
-          </div>
+        <div class="row-2">
+          <label>
+            文字效果
+            <select id="sigEffect">
+              <option value="none">無效果</option>
+              <option value="shadow" selected>柔和投影</option>
+              <option value="stroke">細描邊</option>
+              <option value="glow">微發光</option>
+              <option value="offset">雙層錯位</option>
+            </select>
+          </label>
+          <label>
+            <span class="label-row">
+              <span>字距</span>
+              <span id="sigTrackingVal">4px</span>
+            </span>
+            <input type="range" id="sigTracking" min="0" max="24" step="1" value="4" />
+          </label>
+        </div>
+
+        <div class="sticker-actions">
+          <button type="button" id="downloadSigBtn">下載透明 PNG</button>
+          <button type="button" class="primary" id="addSigToCanvasBtn">＋ 放上畫布</button>
         </div>
       </section>
 
+      <section id="tab-mood" class="card" style="display:none;">
+        <h2>固定對話串捷徑與小圖匯入</h2>
+        <p class="hint">
+          將下方連結替換為你可互動的聊天室網址（非唯讀分享頁），點開後貼上固定指令並傳美甲照，再把下載的小圖匯入排版。
+        </p>
+
+        <div class="mood-link-bar">
+          <a
+            id="openChatThreadBtn"
+            class="btn-link primary"
+            href="https://gemini.google.com/app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            開啟「美甲小圖庫」對話框
+          </a>
+          <button type="button" id="copyFixedPromptBtn">複製固定指令</button>
+        </div>
+
+        <label>
+          固定對話串網址（暫存於本機）
+          <input
+            type="text"
+            id="threadUrlInput"
+            value="https://gemini.google.com/app"
+            placeholder="https://gemini.google.com/app/..."
+          />
+        </label>
+
+        <label>
+          固定指令內容
+          <textarea id="fixedPromptText" readonly></textarea>
+        </label>
+
+        <div class="row-2">
+          <label>
+            匯入小圖比例
+            <select id="stickerRatio">
+              <option value="1 / 1">1:1 正方形</option>
+              <option value="3 / 4">3:4 直式</option>
+              <option value="4 / 3">4:3 橫式</option>
+            </select>
+          </label>
+          <label>
+            匯入小圖邊框
+            <select id="stickerFrame">
+              <option value="none">無邊框</option>
+              <option value="frame-white">細白框</option>
+              <option value="frame-polaroid">拍立得</option>
+              <option value="frame-round">圓角</option>
+            </select>
+          </label>
+        </div>
+
+        <button type="button" class="primary" id="uploadStickerBtn">＋ 自行上傳小圖（支援多選）</button>
+        <input type="file" id="stickerFileInput" class="hidden-input" accept="image/*" multiple />
+
+        <div id="stickerGrid" class="sticker-grid"></div>
+      </section>
     </aside>
 
-    <!-- 右側：區塊三 自由合成畫布工作室 -->
-    <section class="lg:col-span-7 xl:col-span-8 flex flex-col gap-4">
-
-      <!-- 畫布頂部控制列（比例、縮放模式、背景色、復原） -->
-      <div class="bg-morandi-card border border-morandi-border rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-            <!-- 畫布比例 -->
-            <div class="flex items-center gap-1.5">
-              <label class="text-xs font-medium text-morandi-sub whitespace-nowrap">畫布比例</label>
-              <select id="canvasRatio" onchange="changeCanvasRatio(this.value)" class="px-2.5 py-1.5 text-xs bg-morandi-surface border border-morandi-border rounded-xl focus:outline-none focus:border-morandi-accent font-medium">
-                <option value="original">原圖比例</option>
-                <option value="4:3">4:3（IG 貼文）</option>
-                <option value="16:9">16:9（IG 限動）</option>
-                <option value="4:5">4:5（IG 直式貼文）</option>
-                <option value="9:16">9:16（IG 直式限動）</option>
-              </select>
-            </div>
-
-            <!-- 縮放模式 -->
-            <div class="flex items-center bg-morandi-surface p-0.5 rounded-xl border border-morandi-border">
-              <button type="button" id="fitContainBtn" onclick="setFitMode('contain')" class="px-2.5 py-1 text-xs rounded-lg font-medium bg-white shadow-sm text-morandi-text transition">
-                留白填滿
-              </button>
-              <button type="button" id="fitCoverBtn" onclick="setFitMode('cover')" class="px-2.5 py-1 text-xs rounded-lg font-medium text-morandi-sub hover:text-morandi-text transition">
-                裁切填滿
-              </button>
-            </div>
-
-            <!-- 原圖背景微調模式（裁切填滿時有用） -->
-            <button type="button" id="btnAdjustBg" onclick="toggleBgAdjustMode()" class="px-2.5 py-1.5 text-xs rounded-xl border border-morandi-border bg-white hover:bg-morandi-surface text-morandi-sub transition flex items-center gap-1.5" title="移動原圖構圖位置（鎖定比例不變形）">
-              <i class="fa-solid fa-up-down-left-right"></i>
-              <span>微調原圖位置</span>
-            </button>
-          </div>
-
-          <!-- 右側：復原、清空、匯出 -->
-          <div class="flex items-center gap-2">
-            <button type="button" id="btnUndo" onclick="undoAction()" class="px-2.5 py-1.5 text-xs rounded-xl border border-morandi-border bg-white hover:bg-morandi-surface text-morandi-text transition flex items-center gap-1 disabled:opacity-40" title="復原上一步">
-              <i class="fa-solid fa-rotate-left"></i>
-              <span class="hidden sm:inline">復原</span>
-            </button>
-            <button type="button" onclick="clearOverlayObjects()" class="px-2.5 py-1.5 text-xs rounded-xl border border-morandi-border bg-white hover:bg-red-50 hover:text-red-600 hover:border-red-200 text-morandi-sub transition flex items-center gap-1" title="清空所有簽名與小圖">
-              <i class="fa-regular fa-trash-can"></i>
-              <span class="hidden sm:inline">清空物件</span>
-            </button>
-            <button type="button" onclick="exportFinalImage()" class="px-3.5 py-1.5 text-xs sm:text-sm rounded-xl bg-morandi-accent hover:bg-morandi-accentHover text-white font-medium transition flex items-center gap-1.5 shadow-sm">
-              <i class="fa-solid fa-download"></i>
-              <span>匯出合成圖</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 背景留白色票 & 吸色器 -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-morandi-border/60">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-medium text-morandi-sub">背景留白色：</span>
-            <button type="button" onclick="setBgColor('#FFFFFF')" title="純白" class="w-5 h-5 rounded-full border border-gray-300 bg-white hover:scale-110 transition"></button>
-            <button type="button" onclick="setBgColor('#FAF6F0')" title="奶白" class="w-5 h-5 rounded-full border border-gray-300 bg-[#FAF6F0] hover:scale-110 transition"></button>
-            <button type="button" onclick="setBgColor('#D9D2CC')" title="莫蘭迪灰" class="w-5 h-5 rounded-full border border-gray-300 bg-[#D9D2CC] hover:scale-110 transition"></button>
-            <button type="button" onclick="setBgColor('#EDE6DD')" title="淺燕麥色" class="w-5 h-5 rounded-full border border-gray-300 bg-[#EDE6DD] hover:scale-110 transition"></button>
-            <button type="button" onclick="setBgColor('#242220')" title="純黑" class="w-5 h-5 rounded-full border border-gray-300 bg-[#242220] hover:scale-110 transition"></button>
-            <input type="color" id="bgColorPicker" value="#FAF6F0" onchange="setBgColor(this.value)" class="w-6 h-6 rounded cursor-pointer border border-morandi-border p-0 bg-white" title="自訂背景色" />
-            <button type="button" id="btnEyedropper" onclick="toggleEyedropperMode()" class="ml-1 px-2 py-1 text-[11px] rounded-lg border border-morandi-border bg-morandi-surface hover:bg-white text-morandi-text transition flex items-center gap-1">
-              <i class="fa-solid fa-eye-dropper text-morandi-accent"></i>
-              <span>從美甲圖吸色</span>
-            </button>
-          </div>
-          <!-- 裁切原圖縮放滑桿（僅在微調模式或裁切模式顯示） -->
-          <div id="bgZoomControl" class="hidden items-center gap-2">
-            <span class="text-[11px] text-morandi-sub">原圖縮放</span>
-            <input type="range" id="bgScaleRange" min="1" max="2.5" step="0.02" value="1" oninput="updateBgScale(this.value)" class="w-24 h-1.5" />
-          </div>
-        </div>
-      </div>
-
-      <!-- 選取物件的屬性工具列（有選取簽名或小圖時顯示） -->
-      <div id="objectToolbar" class="hidden bg-white border border-morandi-accent/40 rounded-2xl px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2 text-xs font-medium text-morandi-text">
-          <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-          <span id="selectedObjLabel">已選取物件</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
-          <div class="flex items-center gap-2">
-            <label class="text-[11px] text-morandi-sub">透明度</label>
-            <input type="range" id="objOpacity" min="0.1" max="1" step="0.02" value="1" oninput="updateSelectedOpacity(this.value)" class="w-20 sm:w-24 h-1.5" />
-            <span id="objOpacityVal" class="text-[11px] text-morandi-sub w-8">100%</span>
-          </div>
-          <label class="flex items-center gap-1.5 text-xs text-morandi-text cursor-pointer">
-            <input type="checkbox" id="objShadow" onchange="updateSelectedShadow(this.checked)" class="w-3.5 h-3.5 accent-morandi-accent rounded" />
-            柔和陰影
+    <section class="stage-panel">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <label style="flex-direction:row; align-items:center; gap:6px;">
+            <span>比例</span>
+            <select id="canvasRatio" style="width:auto;">
+              <option value="original">原圖比例</option>
+              <option value="4/3">4:3</option>
+              <option value="16/9">16:9</option>
+              <option value="4/5">4:5</option>
+              <option value="9/16" selected>9:16</option>
+            </select>
           </label>
-          <div class="flex items-center gap-1">
-            <button type="button" onclick="bringSelectedToFront()" class="px-2 py-1 text-[11px] rounded-lg border border-morandi-border hover:bg-morandi-surface text-morandi-text transition" title="移到最上層">
-              <i class="fa-solid fa-layer-group"></i> 置頂
-            </button>
-            <button type="button" onclick="sendSelectedToBack()" class="px-2 py-1 text-[11px] rounded-lg border border-morandi-border hover:bg-morandi-surface text-morandi-text transition" title="移到最下層">
-              <i class="fa-regular fa-clone"></i> 置底
-            </button>
-          </div>
-          <button type="button" onclick="deleteSelectedObject()" class="px-2 py-1 text-[11px] rounded-lg bg-red-50 hover:bg-red-100 text-red-600 transition flex items-center gap-1">
-            <i class="fa-solid fa-xmark"></i> 刪除
-          </button>
+          <button type="button" id="fitModeBtn">填滿模式：裁切</button>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" id="clearLayersBtn">清空貼層</button>
         </div>
       </div>
 
-      <!-- 畫布顯示區 -->
-      <div class="bg-[#EAE5DF] border border-morandi-border rounded-2xl p-4 sm:p-6 min-h-[460px] lg:min-h-[600px] flex flex-col items-center justify-center relative overflow-hidden">
-        <!-- 拖放提示 & 吸色模式提示 -->
-        <div id="canvasModeBanner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-morandi-text text-white text-xs shadow-md flex items-center gap-2">
-          <span id="canvasModeText">提示</span>
-          <button type="button" onclick="exitSpecialModes()" class="underline opacity-80 hover:opacity-100 ml-1">完成</button>
-        </div>
-
-        <!-- 畫布容器 -->
-        <div id="canvasWrapper" class="relative shadow-xl rounded-sm overflow-hidden bg-white transition-shadow duration-200 max-w-full flex items-center justify-center">
-          <canvas id="mainCanvas" class="block touch-none max-w-full max-h-[70vh] w-auto h-auto cursor-default"></canvas>
-
-          <!-- 尚未上傳圖片的引導覆蓋層 -->
-          <div id="emptyCanvasOverlay" class="absolute inset-0 flex flex-col items-center justify-center bg-morandi-surface/95 text-center p-6">
-            <div class="w-16 h-16 rounded-2xl bg-morandi-bg border border-morandi-border flex items-center justify-center mb-3 text-morandi-accent">
-              <i class="fa-regular fa-hand-sparkles text-2xl"></i>
-            </div>
-            <h3 class="text-base font-semibold text-morandi-text">上傳你的美甲作品圖</h3>
-            <p class="text-xs text-morandi-sub mt-1.5 max-w-xs leading-relaxed">
-              畫布採用原生像素繪製，絕不改變你的甲型與色彩。<br/>上傳後即可自由拖曳簽名檔與 AI 氛圍小圖。
-            </p>
-            <label class="mt-4 cursor-pointer inline-flex items-center gap-2 bg-morandi-accent hover:bg-morandi-accentHover text-white text-sm font-medium px-5 py-2.5 rounded-xl transition shadow-sm">
-              <i class="fa-solid fa-cloud-arrow-up"></i>
-              選擇照片
-              <input type="file" id="mainImageUploadAlt" accept="image/*" class="hidden" />
-            </label>
+      <div class="canvas-wrap" id="canvasWrap">
+        <div class="stage-box" id="stageBox" style="width:320px; height:568px;">
+          <div class="stage-clip">
+            <img id="basePhoto" class="base-photo" alt="美甲原圖" style="display:none;" />
+            <div class="guide-v" id="guideV"></div>
+            <div class="guide-h" id="guideH"></div>
           </div>
         </div>
+      </div>
 
-        <p class="text-[11px] text-morandi-sub mt-3 text-center">
-          操作提示：點擊物件可顯示控制框、拖曳角落放大縮小、右上角「✕」刪除・拖曳接近中央會自動吸附對齊
-        </p>
+      <div class="layer-bar" id="layerBar">
+        <span>尚未選取貼層。點擊左側「放上畫布」或拖曳小圖到畫布上。</span>
       </div>
     </section>
   </main>
 
-  <!-- 輕量提示訊息 Toast -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 bg-morandi-text text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
-    <i class="fa-solid fa-circle-check text-emerald-300"></i>
-    <span id="toastText">已儲存</span>
-  </div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    // =========================================================================
-    // 1. 全域狀態與畫布參考初始化
-    // =========================================================================
-    const mainCanvas = document.getElementById('mainCanvas');
-    const mainCtx = mainCanvas.getContext('2d');
-    const sigPreviewCanvas = document.getElementById('sigPreviewCanvas');
-    const sigPreviewCtx = sigPreviewCanvas.getContext('2d');
+    const FIXED_PROMPT =
+      "這是我的「美甲小圖庫」固定對話串。之後我每次會傳一張新的美甲照，請你幫我生成 3～5 張適合該美甲色系與氛圍的獨立小圖（例如花藝、布料、光影靜物），比例與邊框依圖片氣質自行決定。這3-5張要獨立生成，嚴格規則：只輸出單獨的小圖本身，不要合併到美甲照上、不要出現手或指甲、不要加文字或浮水印。";
+
+    const STORAGE_KEY = "atelier_nail_studio_v3";
 
     const state = {
-      mainImage: null,
-      mainImageBase64: null,
-      mainImageMime: 'image/jpeg',
-      canvasRatio: 'original',
-      fitMode: 'contain',
-      bgColor: '#FAF6F0',
-      bgOffsetX: 0,
-      bgOffsetY: 0,
-      bgScale: 1,
-      isAdjustingBg: false,
-      isEyedropper: false,
-      objects: [],
+      baseImg: null,
+      baseSrc: "",
+      ratio: "9/16",
+      fitCover: true,
+      layers: [],
       selectedId: null,
-      history: [],
-      moodItems: [],
-      activeHandles: null,
-      dragAction: null,
-      dragStartX: 0,
-      dragStartY: 0,
-      dragInitial: null,
-      snapGuides: { x: null, y: null }
+      stickers: [],
+      threadUrl: "https://gemini.google.com/app",
+      sig: {
+        text: "Atelier Nail",
+        date: "2026.12",
+        textCurve: 24,
+        dateCurve: 0,
+        font: "Georgia, serif",
+        color: "#ffffff",
+        effect: "shadow",
+        tracking: 4
+      }
     };
 
-    // =========================================================================
-    // 2. 共用工具：Toast 提示、分頁切換、圖片主色擷取
-    // =========================================================================
-    let toastTimer = null;
-    function showToast(msg, iconClass = 'fa-circle-check text-emerald-300') {
-      const toast = document.getElementById('toast');
-      const textEl = document.getElementById('toastText');
-      if (!toast || !textEl) return;
-      const iconEl = toast.querySelector('i');
-      if (iconEl) iconEl.className = `fa-solid ${iconClass}`;
-      textEl.textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2800);
+    const toastEl = document.getElementById("toast");
+    const stageBox = document.getElementById("stageBox");
+    const canvasWrap = document.getElementById("canvasWrap");
+    const basePhoto = document.getElementById("basePhoto");
+    const guideV = document.getElementById("guideV");
+    const guideH = document.getElementById("guideH");
+    const layerBar = document.getElementById("layerBar");
+    const stickerGrid = document.getElementById("stickerGrid");
+    const openChatThreadBtn = document.getElementById("openChatThreadBtn");
+    const threadUrlInput = document.getElementById("threadUrlInput");
+    const fixedPromptText = document.getElementById("fixedPromptText");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2400);
     }
 
-    function switchLeftTab(tab) {
-      const panelSig = document.getElementById('panelSig');
-      const panelMood = document.getElementById('panelMood');
-      const btnSig = document.getElementById('tabBtnSig');
-      const btnMood = document.getElementById('tabBtnMood');
-      if (tab === 'sig') {
-        panelSig.classList.remove('hidden');
-        panelMood.classList.add('hidden');
-        btnSig.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2 bg-white text-morandi-text shadow-sm';
-        btnMood.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2 text-morandi-sub hover:text-morandi-text';
-      } else {
-        panelSig.classList.add('hidden');
-        panelMood.classList.remove('hidden');
-        btnMood.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2 bg-white text-morandi-text shadow-sm';
-        btnSig.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2 text-morandi-sub hover:text-morandi-text';
-      }
-    }
-
-    // 從美甲原圖採樣主色系（供 AI 提示詞使用）
-    function extractPaletteFromImage(img, count = 4) {
+    function savePrefs() {
       try {
-        const tmp = document.createElement('canvas');
-        const size = 48;
-        tmp.width = size;
-        tmp.height = size;
-        const tctx = tmp.getContext('2d');
-        tctx.drawImage(img, 0, 0, size, size);
-        const data = tctx.getImageData(0, 0, size, size).data;
-        const buckets = {};
-        for (let i = 0; i < data.length; i += 16) {
-          const r = Math.round(data[i] / 24) * 24;
-          const g = Math.round(data[i + 1] / 24) * 24;
-          const b = Math.round(data[i + 2] / 24) * 24;
-          const key = `${r},${g},${b}`;
-          buckets[key] = (buckets[key] || 0) + 1;
-        }
-        const sorted = Object.entries(buckets).sort((a, b) => b[1] - a[1]).slice(0, count);
-        return sorted.map(([rgb]) => {
-          const [r, g, b] = rgb.split(',').map(Number);
-          return '#' + [r, g, b].map(v => Math.min(255, v).toString(16).padStart(2, '0')).join('');
-        });
-      } catch {
-        return ['#9E9590', '#6E6866', '#D8CCC2', '#EAE5DF'];
-      }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          threadUrl: state.threadUrl,
+          sig: state.sig,
+          ratio: state.ratio,
+          fitCover: state.fitCover
+        }));
+      } catch (_) {}
     }
 
-    // =========================================================================
-    // 3. 區塊一：透明簽名檔生成器（預覽、自動記憶、下載、加入畫布）
-    // =========================================================================
-    const SIG_STORAGE_KEY = 'atelier_nail_sig_settings_v1';
-
-    function formatSigDate(dateStr, fmt) {
-      if (!dateStr) return '';
-      const [y, m, d] = dateStr.split('-');
-      if (!y || !m || !d) return dateStr;
-      switch (fmt) {
-        case 'YYYY/MM/DD': return `${y}/${m}/${d}`;
-        case 'YYYY-MM-DD': return `${y}-${m}-${d}`;
-        case 'MM.DD.YYYY': return `${m}.${d}.${y}`;
-        case 'YYYY.MM': return `${y}.${m}`;
-        case 'YYYY': return `${y}`;
-        case 'YYYY.MM.DD':
-        default: return `${y}.${m}.${d}`;
-      }
-    }
-
-    function setSigColor(hex) {
-      const el = document.getElementById('sigColor');
-      if (el) el.value = hex;
-      saveSigSettings();
-      renderSignaturePreview();
-    }
-
-    function getSigConfig() {
-      return {
-        text: document.getElementById('sigText').value || '',
-        showDate: document.getElementById('sigShowDate').checked,
-        dateValue: document.getElementById('sigDateValue').value,
-        dateFormat: document.getElementById('sigDateFormat').value,
-        font: document.getElementById('sigFont').value,
-        color: document.getElementById('sigColor').value,
-        size: parseInt(document.getElementById('sigSize').value, 10) || 72,
-        spacing: parseInt(document.getElementById('sigSpacing').value, 10) || 0,
-        lineGap: parseInt(document.getElementById('sigLineGap').value, 10) || 14
-      };
-    }
-
-    function saveSigSettings() {
+    function loadPrefs() {
       try {
-        localStorage.setItem(SIG_STORAGE_KEY, JSON.stringify(getSigConfig()));
-      } catch {}
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.threadUrl) state.threadUrl = p.threadUrl;
+        if (p.sig) state.sig = { ...state.sig, ...p.sig };
+        if (p.ratio) state.ratio = p.ratio;
+        if (typeof p.fitCover === "boolean") state.fitCover = p.fitCover;
+      } catch (_) {}
     }
 
-    function loadSigSettings() {
-      const today = new Date();
-      const isoToday = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-      document.getElementById('sigDateValue').value = isoToday;
-
-      try {
-        const raw = localStorage.getItem(SIG_STORAGE_KEY);
-        if (raw) {
-          const cfg = JSON.parse(raw);
-          if (cfg.text !== undefined) document.getElementById('sigText').value = cfg.text;
-          if (cfg.showDate !== undefined) document.getElementById('sigShowDate').checked = cfg.showDate;
-          if (cfg.dateValue) document.getElementById('sigDateValue').value = cfg.dateValue;
-          if (cfg.dateFormat) document.getElementById('sigDateFormat').value = cfg.dateFormat;
-          if (cfg.font) document.getElementById('sigFont').value = cfg.font;
-          if (cfg.color) document.getElementById('sigColor').value = cfg.color;
-          if (cfg.size) document.getElementById('sigSize').value = cfg.size;
-          if (cfg.spacing !== undefined) document.getElementById('sigSpacing').value = cfg.spacing;
-          if (cfg.lineGap !== undefined) document.getElementById('sigLineGap').value = cfg.lineGap;
-        }
-      } catch {}
-      updateSigLabels();
-      bindSigInputs();
-    }
-
-    function updateSigLabels() {
-      document.getElementById('sigSizeLabel').textContent = `${document.getElementById('sigSize').value}px`;
-      document.getElementById('sigSpacingLabel').textContent = `${document.getElementById('sigSpacing').value}px`;
-      document.getElementById('sigLineGapLabel').textContent = `${document.getElementById('sigLineGap').value}px`;
-      const showDate = document.getElementById('sigShowDate').checked;
-      document.getElementById('dateControls').classList.toggle('opacity-40', !showDate);
-      document.getElementById('dateControls').classList.toggle('pointer-events-none', !showDate);
-    }
-
-    function bindSigInputs() {
-      const ids = ['sigText', 'sigShowDate', 'sigDateValue', 'sigDateFormat', 'sigFont', 'sigColor', 'sigSize', 'sigSpacing', 'sigLineGap'];
-      ids.forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const handler = () => {
-          updateSigLabels();
-          saveSigSettings();
-          renderSignaturePreview();
-        };
-        el.addEventListener('input', handler);
-        el.addEventListener('change', handler);
-      });
-    }
-
-    function buildSignatureCanvas(scale = 1) {
-      const cfg = getSigConfig();
-      const text = cfg.text.trim() || 'Atelier Nails';
-      const dateText = cfg.showDate ? formatSigDate(cfg.dateValue, cfg.dateFormat) : '';
-
-      const fontSize = cfg.size * scale;
-      const dateSize = Math.max(14 * scale, fontSize * 0.34);
-      const spacing = cfg.spacing * scale;
-      const lineGap = cfg.lineGap * scale;
-      const padX = Math.max(24 * scale, fontSize * 0.45);
-      const padY = Math.max(20 * scale, fontSize * 0.35);
-
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-
-      ctx.font = `${fontSize}px ${cfg.font}`;
-      if ('letterSpacing' in ctx) ctx.letterSpacing = `${spacing}px`;
-      const mainWidth = ctx.measureText(text).width;
-
-      let dateWidth = 0;
-      if (dateText) {
-        ctx.font = `400 ${dateSize}px 'Montserrat', 'Noto Sans TC', sans-serif`;
-        if ('letterSpacing' in ctx) ctx.letterSpacing = `${Math.max(1, spacing * 0.6)}px`;
-        dateWidth = ctx.measureText(dateText).width;
-      }
-
-      const totalW = Math.ceil(Math.max(mainWidth, dateWidth) + padX * 2);
-      const totalH = Math.ceil(fontSize * 1.25 + (dateText ? lineGap + dateSize * 1.2 : 0) + padY * 2);
-
-      canvas.width = Math.max(10, totalW);
-      canvas.height = Math.max(10, totalH);
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = cfg.color;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      const mainY = padY + fontSize * 0.62;
-      ctx.font = `${fontSize}px ${cfg.font}`;
-      if ('letterSpacing' in ctx) ctx.letterSpacing = `${spacing}px`;
-      ctx.fillText(text, canvas.width / 2, mainY);
-
-      if (dateText) {
-        const dateY = padY + fontSize * 1.25 + lineGap + dateSize * 0.55;
-        ctx.font = `400 ${dateSize}px 'Montserrat', 'Noto Sans TC', sans-serif`;
-        if ('letterSpacing' in ctx) ctx.letterSpacing = `${Math.max(1, spacing * 0.6)}px`;
-        ctx.fillText(dateText, canvas.width / 2, dateY);
-      }
-
-      return canvas;
-    }
-
-    function renderSignaturePreview() {
-      const rendered = buildSignatureCanvas(1);
-      sigPreviewCanvas.width = rendered.width;
-      sigPreviewCanvas.height = rendered.height;
-      sigPreviewCtx.clearRect(0, 0, rendered.width, rendered.height);
-      sigPreviewCtx.drawImage(rendered, 0, 0);
-    }
-
-    function downloadSignaturePNG() {
-      const highRes = buildSignatureCanvas(3);
-      const link = document.createElement('a');
-      link.download = `nail-signature-${Date.now()}.png`;
-      link.href = highRes.toDataURL('image/png');
-      link.click();
-      showToast('已下載透明背景 PNG 簽名檔');
-    }
-
-    function addSignatureToCanvas() {
-      if (!state.mainImage) {
-        showToast('請先上傳美甲照片喔！', 'fa-circle-info text-amber-300');
-        return;
-      }
-      pushHistory();
-      const sigCanvas = buildSignatureCanvas(2.5);
-      const dataUrl = sigCanvas.toDataURL('image/png');
-      const img = new Image();
-      img.onload = () => {
-        const targetW = Math.min(mainCanvas.width * 0.38, 460);
-        const targetH = targetW * (img.height / img.width);
-        const obj = {
-          id: 'sig_' + Date.now(),
-          type: 'signature',
-          label: '透明簽名檔',
-          img,
-          x: (mainCanvas.width - targetW) / 2,
-          y: mainCanvas.height - targetH - mainCanvas.height * 0.08,
-          w: targetW,
-          h: targetH,
-          opacity: 1,
-          shadow: false
-        };
-        state.objects.push(obj);
-        state.selectedId = obj.id;
-        syncObjectToolbar();
-        renderMainCanvas();
-        showToast('已將透明簽名檔加入畫布');
-      };
-      img.src = dataUrl;
-    }
-
-    // =========================================================================
-    // 4. 區塊二：AI 擬真氛圍小圖生成（Gemini 3.1 Flash Image + 自行上傳）
-    // =========================================================================
-    function setMoodStylePreset(presetText) {
-      const input = document.getElementById('moodStyleInput');
-      if (input) input.value = presetText;
-    }
-
-    // 呼叫 Gemini 3.1 Flash Image 產生單張寫實氛圍配圖（含指數退避重試）
-    async function callGeminiImageGen(promptText, aspectRatio = '1:1', retries = 1) {
-      const customKey = (document.getElementById('geminiApiKeyInput')?.value || '').trim();
-      const apiKey = customKey || "";
-      if (!apiKey) {
-        const err = new Error('NO_API_KEY');
-        err.code = 'NO_API_KEY';
-        throw err;
-      }
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const parts = [{ text: promptText }];
-      if (state.mainImageBase64) {
-        parts.push({
-          inlineData: {
-            mimeType: state.mainImageMime || 'image/jpeg',
-            data: state.mainImageBase64
-          }
-        });
-      }
-
-      const payload = {
-        contents: [{ role: 'user', parts }],
-        generationConfig: {
-          responseModalities: ['IMAGE'],
-          imageConfig: { aspectRatio }
-        }
-      };
-
-      for (let attempt = 0; attempt <= retries; attempt++) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!response.ok) {
-            let detail = '';
-            try {
-              const errJson = await response.json();
-              detail = errJson?.error?.message ? ` - ${errJson.error.message}` : '';
-            } catch {}
-            const err = new Error(`HTTP ${response.status}${detail}`);
-            err.code = `HTTP_${response.status}`;
-            throw err;
-          }
-          const result = await response.json();
-          const imgPart = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
-          if (imgPart && imgPart.inlineData?.data) {
-            const mime = imgPart.inlineData.mimeType || 'image/png';
-            return `data:${mime};base64,${imgPart.inlineData.data}`;
-          }
-          const err = new Error('NO_IMAGE_PART');
-          err.code = 'NO_IMAGE_PART';
-          throw err;
-        } catch (err) {
-          if (err?.code === 'NO_API_KEY' || attempt === retries) throw err;
-          await new Promise(r => setTimeout(r, Math.pow(2, attempt) * 1000));
-        }
-      }
-    }
-
-    async function generateMoodImages() {
-      if (!state.mainImage) {
-        showToast('請先上傳美甲照片，AI 才能搭配你的甲色生成小圖喔！', 'fa-circle-info text-amber-300');
-        return;
-      }
-
-      const count = parseInt(document.getElementById('moodCount').value, 10) || 4;
-      const customStyle = (document.getElementById('moodStyleInput')?.value || '').trim();
-      const ratio = document.getElementById('moodRatio').value || '1:1';
-      const btn = document.getElementById('btnGenerateMood');
-      const statusEl = document.getElementById('moodStatus');
-
-      // 依勾選狀態儲存或清除本機 API Key
-      const apiKeyInput = document.getElementById('geminiApiKeyInput');
-      const rememberEl = document.getElementById('rememberApiKey');
-      try {
-        if (rememberEl?.checked && apiKeyInput?.value.trim()) {
-          localStorage.setItem('atelier_nail_gemini_key_v1', apiKeyInput.value.trim());
-        } else if (rememberEl && !rememberEl.checked) {
-          localStorage.removeItem('atelier_nail_gemini_key_v1');
-        }
-      } catch {}
-
-      btn.disabled = true;
-      statusEl.classList.remove('hidden');
-      statusEl.textContent = `AI 正在讀取美甲色系，並繪製 ${count} 張擬真氛圍小圖...`;
-
-      // 從美甲圖擷取主色票作為提示詞輔助
-      const paletteArr = extractPaletteFromImage(state.mainImage, 4);
-      const palette = paletteArr.join(', ');
-
-      // 依數量準備不同主題的韓系靜物攝影變化
-      const variations = [
-        'A minimalist editorial aesthetic photo of roses or delicate flowers matching the color palette, resting on softly wrinkled silk fabric, muted natural window light, soft film grain.',
-        'A high-end Korean nail salon moodboard photo of sheer fabric, glass ripple light shadows, and subtle floral petals matching the nail colors, minimalist composition.',
-        'An aesthetic still life photography of matte ceramic vase, dried flowers, and soft sunlight shadows matching the nail color tones, clean and dreamy.',
-        'A close-up artistic mood photo of water droplets on glass with soft bokeh, petals, and silk ribbon matching the nail polish color palette.',
-        'A minimalist flatlay aesthetic photo of delicate ribbon, soft linen cloth, and botanical shadows matching the color palette of the manicure.'
-      ];
-
-      const newItems = [];
-      let lastErrorCode = '';
-
-      for (let i = 0; i < count; i++) {
-        statusEl.textContent = `正在生成第 ${i + 1} / ${count} 張擬真氛圍小圖...`;
-        const styleDirective = customStyle ? `User preferred style: ${customStyle}.` : variations[i % variations.length];
-        const prompt = `Look at the color palette and vibe of the manicure in the reference image (dominant hex colors: ${palette}). Generate ONE standalone aesthetic moodboard photograph ONLY (NO hands, NO nails, NO text, NO watermark, NO collage, NO UI icons). ${styleDirective} Keep the color grading cohesive with the nail polish, low saturation, chic, editorial photography style, variation #${i + 1}.`;
-
-        try {
-          const dataUrl = await callGeminiImageGen(prompt, ratio);
-          const img = new Image();
-          const item = {
-            id: 'ai_mood_' + Date.now() + '_' + i,
-            dataUrl,
-            img,
-            label: `AI 氛圍圖 ${i + 1}`
-          };
-          await new Promise((resolve) => {
-            img.onload = resolve;
-            img.onerror = resolve;
-            img.src = dataUrl;
-          });
-          newItems.push(item);
-        } catch (err) {
-          lastErrorCode = err?.code || err?.message || 'UNKNOWN';
-          if (lastErrorCode === 'NO_API_KEY') break;
-        }
-      }
-
-      btn.disabled = false;
-      statusEl.classList.add('hidden');
-
-      if (newItems.length > 0) {
-        state.moodItems = [...newItems, ...state.moodItems.filter(m => m.isUploaded)];
-        renderMoodGallery();
-        showToast(`已成功生成 ${newItems.length} 張擬真氛圍小圖！`);
-      } else {
-        // 本機擬真風格備援（絲綢光影、花瓣剪影、柔焦膠片顆粒）
-        const fallbackItems = buildLocalMoodFallback(state.mainImage, count, paletteArr);
-        state.moodItems = [...fallbackItems, ...state.moodItems.filter(m => m.isUploaded)];
-        renderMoodGallery();
-        if (lastErrorCode === 'NO_API_KEY') {
-          showToast('未填寫 Gemini API Key，已改用本機擬真備援（填入 Key 可連雲端）', 'fa-circle-info text-amber-300');
-        } else {
-          showToast(`雲端連線失敗（${lastErrorCode}），已改用本機擬真備援`, 'fa-circle-info text-amber-300');
-        }
-      }
-    }
-
-    async function generateMoodImages() {
-      if (!state.mainImage) {
-        showToast('請先上傳美甲照片，AI 才能搭配你的甲色生成小圖喔！', 'fa-circle-info text-amber-300');
-        return;
-      }
-
-      const count = parseInt(document.getElementById('moodCount').value, 10) || 4;
-      const customStyle = (document.getElementById('moodStyleInput')?.value || '').trim();
-      const ratio = document.getElementById('moodRatio').value || '1:1';
-      const btn = document.getElementById('btnGenerateMood');
-      const statusEl = document.getElementById('moodStatus');
-
-      btn.disabled = true;
-      statusEl.classList.remove('hidden');
-      statusEl.textContent = `AI 正在讀取美甲色系，並繪製 ${count} 張擬真氛圍小圖...`;
-
-      // 從美甲圖擷取主色票作為提示詞輔助
-      const paletteArr = extractPaletteFromImage(state.mainImage, 4);
-      const palette = paletteArr.join(', ');
-
-      // 依數量準備不同主題的韓系靜物攝影變化
-      const variations = [
-        'A minimalist editorial aesthetic photo of roses or delicate flowers matching the color palette, resting on softly wrinkled silk fabric, muted natural window light, soft film grain.',
-        'A high-end Korean nail salon moodboard photo of sheer fabric, glass ripple light shadows, and subtle floral petals matching the nail colors, minimalist composition.',
-        'An aesthetic still life photography of matte ceramic vase, dried flowers, and soft sunlight shadows matching the nail color tones, clean and dreamy.',
-        'A close-up artistic mood photo of water droplets on glass with soft bokeh, petals, and silk ribbon matching the nail polish color palette.',
-        'A minimalist flatlay aesthetic photo of delicate ribbon, soft linen cloth, and botanical shadows matching the color palette of the manicure.'
-      ];
-
-      const newItems = [];
-      let failedCount = 0;
-
-      for (let i = 0; i < count; i++) {
-        statusEl.textContent = `正在生成第 ${i + 1} / ${count} 張擬真氛圍小圖...`;
-        const styleDirective = customStyle ? `User preferred style: ${customStyle}.` : variations[i % variations.length];
-        const prompt = `Look at the color palette and vibe of the manicure in the reference image (dominant hex colors: ${palette}). Generate ONE standalone aesthetic moodboard photograph ONLY (NO hands, NO nails, NO text, NO watermark, NO collage, NO UI icons). ${styleDirective} Keep the color grading cohesive with the nail polish, low saturation, chic, editorial photography style, variation #${i + 1}.`;
-
-        try {
-          const dataUrl = await callGeminiImageGen(prompt, ratio);
-          const img = new Image();
-          const item = {
-            id: 'ai_mood_' + Date.now() + '_' + i,
-            dataUrl,
-            img,
-            label: `AI 氛圍圖 ${i + 1}`
-          };
-          await new Promise((resolve) => {
-            img.onload = resolve;
-            img.onerror = resolve;
-            img.src = dataUrl;
-          });
-          newItems.push(item);
-        } catch (err) {
-          failedCount++;
-        }
-      }
-
-      btn.disabled = false;
-      statusEl.classList.add('hidden');
-
-      if (newItems.length > 0) {
-        state.moodItems = [...newItems, ...state.moodItems.filter(m => m.isUploaded)];
-        renderMoodGallery();
-        showToast(`已成功生成 ${newItems.length} 張擬真氛圍小圖！`);
-      } else {
-        // 本機擬真風格備援（絲綢光影、花瓣剪影、柔焦膠片顆粒）
-        const fallbackItems = buildLocalMoodFallback(state.mainImage, count, paletteArr);
-        state.moodItems = [...fallbackItems, ...state.moodItems.filter(m => m.isUploaded)];
-        renderMoodGallery();
-        showToast('目前無法連線雲端 AI，已改用本機擬真備援生成小圖（也可自行上傳照片）', 'fa-circle-info text-amber-300');
-      }
+    function syncThreadLink() {
+      const cleaned = (threadUrlInput.value || "").trim();
+      const safeUrl = /^https?:\/\//i.test(cleaned) ? cleaned : "https://gemini.google.com/app";
+      state.threadUrl = safeUrl;
+      openChatThreadBtn.href = safeUrl;
+      savePrefs();
     }
 
     function hexToRgb(hex) {
-      const clean = (hex || '#9E9590').replace('#', '');
-      const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
-      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+      const clean = (hex || "#ffffff").replace("#", "");
+      if (clean.length !== 6) return { r: 255, g: 255, b: 255 };
+      return {
+        r: parseInt(clean.slice(0, 2), 16) || 0,
+        g: parseInt(clean.slice(2, 4), 16) || 0,
+        b: parseInt(clean.slice(4, 6), 16) || 0
+      };
     }
 
-    function buildLocalMoodFallback(sourceImg, count, paletteHexList) {
-      const normalizedList = Array.isArray(paletteHexList)
-        ? paletteHexList
-        : typeof paletteHexList === 'string' && paletteHexList.trim()
-          ? paletteHexList.split(',').map(s => s.trim()).filter(Boolean)
-          : ['#8F8884', '#B5ACA6', '#E5DFD9', '#4A4542'];
-      const colors = normalizedList.map(hexToRgb);
-      const items = [];
+    function isLightColor(hex) {
+      const { r, g, b } = hexToRgb(hex);
+      return (0.299 * r + 0.587 * g + 0.114 * b) > 150;
+    }
 
-      for (let i = 0; i < count; i++) {
-        const c1 = colors[i % colors.length];
-        const c2 = colors[(i + 1) % colors.length];
-        const canvas = document.createElement('canvas');
-        canvas.width = 720;
-        canvas.height = 720;
-        const ctx = canvas.getContext('2d');
+    function drawCurvedLine(ctx, text, centerX, baseY, fontSize, curve, fontFamily, color, effect, tracking) {
+      if (!text) return;
+      const chars = Array.from(text);
+      ctx.save();
+      ctx.font = `600 ${fontSize}px ${fontFamily}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
 
-        // 1. 柔和底色與絲綢漸層
-        const bgGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-        bgGrad.addColorStop(0, `rgb(${Math.min(255, c2.r + 38)}, ${Math.min(255, c2.g + 38)}, ${Math.min(255, c2.b + 38)})`);
-        bgGrad.addColorStop(0.55, `rgb(${c1.r}, ${c1.g}, ${c1.b})`);
-        bgGrad.addColorStop(1, `rgb(${Math.max(20, c1.r - 45)}, ${Math.max(20, c1.g - 45)}, ${Math.max(20, c1.b - 45)})`);
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const widths = chars.map((ch) => ctx.measureText(ch).width + tracking);
+      const totalWidth = Math.max(1, widths.reduce((a, b) => a + b, 0) - tracking);
+      const curveFactor = curve / 100;
+      const maxSag = fontSize * 1.35 * curveFactor;
 
-        // 2. 模擬皺褶布料波紋光影
-        ctx.save();
-        for (let w = 0; w < 7; w++) {
-          const yBase = 90 + w * 92 + ((i * 29) % 40);
-          const waveGrad = ctx.createLinearGradient(0, yBase - 60, canvas.width, yBase + 60);
-          waveGrad.addColorStop(0, 'rgba(255,255,255,0.02)');
-          waveGrad.addColorStop(0.5, w % 2 === 0 ? 'rgba(255,255,255,0.22)' : 'rgba(20,18,17,0.14)');
-          waveGrad.addColorStop(1, 'rgba(255,255,255,0.03)');
-          ctx.fillStyle = waveGrad;
-          ctx.beginPath();
-          ctx.moveTo(0, yBase);
-          for (let x = 0; x <= canvas.width; x += 60) {
-            const offset = Math.sin((x / 150) + i + w * 0.8) * 26;
-            ctx.lineTo(x, yBase + offset);
-          }
-          ctx.lineTo(canvas.width, yBase + 85);
-          ctx.lineTo(0, yBase + 85);
-          ctx.closePath();
-          ctx.fill();
-        }
-        ctx.restore();
+      let cursorX = centerX - totalWidth / 2;
+      const points = chars.map((ch, i) => {
+        const w = widths[i];
+        const midX = cursorX + w / 2 - tracking / 2;
+        const norm = (midX - centerX) / (totalWidth / 2 || 1);
+        const yOffset = -maxSag * (1 - norm * norm);
+        const angle = Math.atan2(2 * maxSag * norm, totalWidth / 2 || 1);
+        cursorX += w;
+        return { ch, x: midX, y: baseY + yOffset, angle };
+      });
 
-        // 3. 繪製多層花瓣/玫瑰氛圍剪影（類似灰玫瑰靜物構圖）
-        ctx.save();
-        ctx.translate(canvas.width * 0.54, canvas.height * 0.54);
-        ctx.rotate((i * 0.55) - 0.4);
-        const petals = 14;
-        for (let p = 0; p < petals; p++) {
-          const angle = (p / petals) * Math.PI * 2;
-          const radius = 65 + (p % 3) * 48;
+      const paintPass = (dx, dy, fillStyle, strokeStyle, shadowBlur, shadowColor) => {
+        points.forEach((p) => {
           ctx.save();
-          ctx.rotate(angle);
-          const pGrad = ctx.createRadialGradient(0, radius * 0.4, 10, 0, radius * 0.6, 130);
-          pGrad.addColorStop(0, `rgba(${Math.min(255, c2.r + 50)}, ${Math.min(255, c2.g + 50)}, ${Math.min(255, c2.b + 50)}, 0.45)`);
-          pGrad.addColorStop(1, `rgba(${Math.max(25, c1.r - 35)}, ${Math.max(25, c1.g - 35)}, ${Math.max(25, c1.b - 35)}, 0.12)`);
-          ctx.fillStyle = pGrad;
-          ctx.beginPath();
-          ctx.ellipse(0, radius * 0.55, 78, 125, 0, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.translate(p.x + dx, p.y + dy);
+          ctx.rotate(p.angle);
+          ctx.shadowColor = shadowColor || "transparent";
+          ctx.shadowBlur = shadowBlur || 0;
+          if (strokeStyle) {
+            ctx.strokeStyle = strokeStyle;
+            ctx.lineWidth = Math.max(2, fontSize * 0.06);
+            ctx.lineJoin = "round";
+            ctx.strokeText(p.ch, 0, 0);
+          }
+          ctx.fillStyle = fillStyle;
+          ctx.fillText(p.ch, 0, 0);
           ctx.restore();
-        }
-        ctx.restore();
-
-        // 4. 柔和暗角與底片顆粒感
-        const vig = ctx.createRadialGradient(360, 360, 140, 360, 360, 520);
-        vig.addColorStop(0, 'rgba(0,0,0,0)');
-        vig.addColorStop(1, 'rgba(20,18,17,0.32)');
-        ctx.fillStyle = vig;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        const dataUrl = canvas.toDataURL('image/png');
-        const img = new Image();
-        img.src = dataUrl;
-        items.push({
-          id: 'local_mood_' + Date.now() + '_' + i,
-          dataUrl,
-          img,
-          label: `氛圍小圖 ${i + 1}`
         });
+      };
+
+      const light = isLightColor(color);
+      const { r, g, b } = hexToRgb(color);
+
+      if (effect === "offset") {
+        const accent = light ? "rgba(37,34,32,0.35)" : "rgba(140,109,88,0.45)";
+        paintPass(5, 5, accent, null, 0, null);
+        paintPass(0, 0, color, null, 0, null);
+      } else if (effect === "stroke") {
+        const strokeCol = light ? "rgba(37,34,32,0.6)" : "rgba(255,255,255,0.88)";
+        paintPass(0, 0, color, strokeCol, 0, null);
+      } else if (effect === "glow") {
+        paintPass(0, 0, color, null, fontSize * 0.35, `rgba(${r},${g},${b},0.85)`);
+        paintPass(0, 0, color, null, 0, null);
+      } else if (effect === "shadow") {
+        paintPass(0, 0, color, null, 10, "rgba(0,0,0,0.28)");
+      } else {
+        paintPass(0, 0, color, null, 0, null);
       }
-      return items;
+
+      ctx.restore();
     }
 
-    // 支援自行上傳多張小圖（花卉、布料、光影照）
-    document.getElementById('moodCustomUpload').addEventListener('change', (e) => {
+    function buildSignatureDataUrl() {
+      const c = document.createElement("canvas");
+      c.width = 1000;
+      c.height = 360;
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      const { text, date, textCurve, dateCurve, font, color, effect, tracking } = state.sig;
+      const hasDate = Boolean(date && date.trim());
+
+      drawCurvedLine(
+        ctx,
+        text || "Atelier Nail",
+        c.width / 2,
+        hasDate ? 145 : 185,
+        74,
+        textCurve,
+        font,
+        color,
+        effect,
+        tracking
+      );
+
+      if (hasDate) {
+        drawCurvedLine(
+          ctx,
+          date.trim(),
+          c.width / 2,
+          255,
+          34,
+          dateCurve,
+          font,
+          color,
+          effect,
+          Math.max(1, tracking * 0.7)
+        );
+      }
+
+      return c.toDataURL("image/png");
+    }
+
+    function renderSignatureControls() {
+      const hex = (state.sig.color || "#ffffff").toLowerCase();
+      document.getElementById("sigText").value = state.sig.text;
+      document.getElementById("sigDate").value = state.sig.date;
+      document.getElementById("textCurve").value = state.sig.textCurve;
+      document.getElementById("dateCurve").value = state.sig.dateCurve;
+      document.getElementById("textCurveVal").textContent = state.sig.textCurve;
+      document.getElementById("dateCurveVal").textContent = state.sig.dateCurve;
+      document.getElementById("sigFont").value = state.sig.font;
+      document.getElementById("sigColor").value = hex;
+      document.getElementById("sigColorHex").textContent = hex.toUpperCase();
+      document.getElementById("sigEffect").value = state.sig.effect;
+      document.getElementById("sigTracking").value = state.sig.tracking;
+      document.getElementById("sigTrackingVal").textContent = `${state.sig.tracking}px`;
+
+      document.querySelectorAll("#colorSwatches .swatch").forEach((sw) => {
+        sw.classList.toggle("active", (sw.dataset.color || "").toLowerCase() === hex);
+      });
+
+      document.getElementById("sigPreviewImg").src = buildSignatureDataUrl();
+    }
+
+    function computeStageSize() {
+      const maxW = Math.max(240, canvasWrap.clientWidth - 36);
+      const maxH = 540;
+      let aspect = 9 / 16;
+
+      if (state.ratio === "original" && state.baseImg) {
+        aspect = state.baseImg.naturalWidth / state.baseImg.naturalHeight;
+      } else if (state.ratio !== "original") {
+        const [w, h] = state.ratio.split("/").map(Number);
+        if (w && h) aspect = w / h;
+      }
+
+      let w = maxW;
+      let h = w / aspect;
+      if (h > maxH) {
+        h = maxH;
+        w = h * aspect;
+      }
+      stageBox.style.width = `${Math.round(w)}px`;
+      stageBox.style.height = `${Math.round(h)}px`;
+    }
+
+    function renderStickers() {
+      stickerGrid.innerHTML = "";
+      state.stickers.forEach((st) => {
+        const card = document.createElement("div");
+        card.className = "sticker-item";
+
+        const thumb = document.createElement("div");
+        thumb.className = "sticker-thumb";
+        thumb.style.aspectRatio = st.ratio;
+
+        const img = document.createElement("img");
+        img.src = st.src;
+        img.draggable = true;
+        img.addEventListener("dragstart", (e) => {
+          e.dataTransfer.setData("text/sticker-id", st.id);
+        });
+        thumb.appendChild(img);
+
+        const actions = document.createElement("div");
+        actions.className = "sticker-actions";
+
+        const dlBtn = document.createElement("button");
+        dlBtn.textContent = "下載";
+        dlBtn.onclick = () => {
+          const a = document.createElement("a");
+          a.href = st.src;
+          a.download = `mood_${st.id}.png`;
+          a.click();
+        };
+
+        const addBtn = document.createElement("button");
+        addBtn.className = "primary";
+        addBtn.textContent = "＋ 畫布";
+        addBtn.onclick = () => addLayerFromSticker(st);
+
+        actions.append(dlBtn, addBtn);
+        card.append(thumb, actions);
+        stickerGrid.appendChild(card);
+      });
+    }
+
+    function addLayerFromSticker(st, xPct = 0.72, yPct = 0.74) {
+      const boxW = stageBox.clientWidth;
+      const boxH = stageBox.clientHeight;
+      const w = Math.round(boxW * 0.28);
+      const [rw, rh] = (st.ratio || "1 / 1").split("/").map(Number);
+      const h = Math.round(w * ((rh || 1) / (rw || 1)));
+
+      const layer = {
+        id: `layer_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        src: st.src,
+        frame: st.frame || "none",
+        x: Math.round(boxW * xPct - w / 2),
+        y: Math.round(boxH * yPct - h / 2),
+        w,
+        h,
+        rotation: 0,
+        opacity: 1
+      };
+      state.layers.push(layer);
+      state.selectedId = layer.id;
+      renderLayers();
+    }
+
+    function addSignatureLayer() {
+      const src = buildSignatureDataUrl();
+      const boxW = stageBox.clientWidth;
+      const boxH = stageBox.clientHeight;
+      const w = Math.round(boxW * 0.56);
+      const h = Math.round(w * (360 / 1000));
+
+      const layer = {
+        id: `sig_${Date.now()}`,
+        src,
+        frame: "none",
+        x: Math.round((boxW - w) / 2),
+        y: Math.round(boxH * 0.78),
+        w,
+        h,
+        rotation: 0,
+        opacity: 0.96
+      };
+      state.layers.push(layer);
+      state.selectedId = layer.id;
+      renderLayers();
+    }
+
+    function snapAngle(deg) {
+      let normalized = ((deg % 360) + 360) % 360;
+      if (normalized > 180) normalized -= 360;
+      const targets = [-180, -90, 0, 90, 180];
+      for (const t of targets) {
+        if (Math.abs(normalized - t) <= 4) return t;
+      }
+      return Math.round(normalized);
+    }
+
+    function renderLayers() {
+      stageBox.querySelectorAll(".layer").forEach((el) => el.remove());
+
+      state.layers.forEach((layer) => {
+        const el = document.createElement("div");
+        el.className = `layer ${layer.frame} ${layer.id === state.selectedId ? "selected" : ""}`;
+        el.style.left = `${layer.x}px`;
+        el.style.top = `${layer.y}px`;
+        el.style.width = `${layer.w}px`;
+        el.style.height = `${layer.h}px`;
+        el.style.transform = `rotate(${layer.rotation || 0}deg)`;
+        el.style.opacity = layer.opacity;
+
+        const img = document.createElement("img");
+        img.src = layer.src;
+        el.appendChild(img);
+
+        const rotBtn = document.createElement("button");
+        rotBtn.type = "button";
+        rotBtn.className = "layer-rotate";
+        rotBtn.title = "拖曳旋轉";
+        rotBtn.textContent = "↻";
+        el.appendChild(rotBtn);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "layer-del";
+        delBtn.textContent = "✕";
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          state.layers = state.layers.filter((l) => l.id !== layer.id);
+          if (state.selectedId === layer.id) state.selectedId = null;
+          renderLayers();
+        };
+        el.appendChild(delBtn);
+
+        const resizeHandle = document.createElement("div");
+        resizeHandle.className = "layer-resize";
+        el.appendChild(resizeHandle);
+
+        el.addEventListener("pointerdown", (e) => {
+          if (e.target === delBtn) return;
+          e.stopPropagation();
+          state.selectedId = layer.id;
+          renderLayers();
+
+          const isResize = e.target === resizeHandle;
+          const isRotate = e.target === rotBtn;
+          const startX = e.clientX;
+          const startY = e.clientY;
+          const orig = { ...layer };
+
+          const rect = stageBox.getBoundingClientRect();
+          const centerX = rect.left + orig.x + orig.w / 2;
+          const centerY = rect.top + orig.y + orig.h / 2;
+          const startAngle = Math.atan2(startY - centerY, startX - centerX) * (180 / Math.PI);
+
+          const onMove = (ev) => {
+            if (isRotate) {
+              const curAngle = Math.atan2(ev.clientY - centerY, ev.clientX - centerX) * (180 / Math.PI);
+              layer.rotation = snapAngle((orig.rotation || 0) + (curAngle - startAngle));
+            } else if (isResize) {
+              const dx = ev.clientX - startX;
+              const dy = ev.clientY - startY;
+              layer.w = Math.max(40, orig.w + dx);
+              layer.h = Math.max(30, orig.h + dy);
+            } else {
+              const dx = ev.clientX - startX;
+              const dy = ev.clientY - startY;
+              layer.x = orig.x + dx;
+              layer.y = orig.y + dy;
+              const cx = stageBox.clientWidth / 2;
+              const cy = stageBox.clientHeight / 2;
+              const lcx = layer.x + layer.w / 2;
+              const lcy = layer.y + layer.h / 2;
+              const snapV = Math.abs(lcx - cx) < 8;
+              const snapH = Math.abs(lcy - cy) < 8;
+              if (snapV) layer.x = cx - layer.w / 2;
+              if (snapH) layer.y = cy - layer.h / 2;
+              guideV.style.display = snapV ? "block" : "none";
+              guideH.style.display = snapH ? "block" : "none";
+            }
+            renderLayers();
+          };
+
+          const onUp = () => {
+            guideV.style.display = "none";
+            guideH.style.display = "none";
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onUp);
+          };
+
+          window.addEventListener("pointermove", onMove);
+          window.addEventListener("pointerup", onUp);
+        });
+
+        stageBox.appendChild(el);
+      });
+
+      renderLayerBar();
+    }
+
+    function renderLayerBar() {
+      const sel = state.layers.find((l) => l.id === state.selectedId);
+      if (!sel) {
+        layerBar.innerHTML = "<span>尚未選取貼層。點擊左側「放上畫布」或拖曳小圖到畫布上。</span>";
+        return;
+      }
+      layerBar.innerHTML = `
+        <span>貼層角度：<strong>${sel.rotation || 0}°</strong></span>
+        <button type="button" class="mini" id="rotMinusBtn">-15°</button>
+        <button type="button" class="mini" id="rotPlusBtn">+15°</button>
+        <button type="button" class="mini" id="rotResetBtn">重設 0°</button>
+        <label style="flex-direction:row; align-items:center; gap:6px;">
+          <span>角度</span>
+          <input type="range" id="rotRange" min="-180" max="180" step="1" value="${sel.rotation || 0}" style="width:110px;" />
+        </label>
+        <label style="flex-direction:row; align-items:center; gap:6px;">
+          <span>透明度</span>
+          <input type="range" id="opRange" min="0.2" max="1" step="0.05" value="${sel.opacity}" style="width:90px;" />
+        </label>
+      `;
+
+      const setRot = (deg) => {
+        let n = deg;
+        if (n > 180) n -= 360;
+        if (n < -180) n += 360;
+        sel.rotation = Math.round(n);
+        renderLayers();
+      };
+
+      document.getElementById("rotMinusBtn").onclick = () => setRot((sel.rotation || 0) - 15);
+      document.getElementById("rotPlusBtn").onclick = () => setRot((sel.rotation || 0) + 15);
+      document.getElementById("rotResetBtn").onclick = () => setRot(0);
+      document.getElementById("rotRange").oninput = (e) => setRot(Number(e.target.value));
+      document.getElementById("opRange").oninput = (e) => {
+        sel.opacity = Number(e.target.value);
+        renderLayers();
+      };
+    }
+
+    // Tabs
+    document.querySelectorAll(".tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tabs button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("tab-sig").style.display = tab === "sig" ? "flex" : "none";
+        document.getElementById("tab-mood").style.display = tab === "mood" ? "flex" : "none";
+      });
+    });
+
+    // Signature events
+    const sigBindings = [
+      ["sigText", "text", "string"],
+      ["sigDate", "date", "string"],
+      ["textCurve", "textCurve", "number"],
+      ["dateCurve", "dateCurve", "number"],
+      ["sigFont", "font", "string"],
+      ["sigColor", "color", "string"],
+      ["sigEffect", "effect", "string"],
+      ["sigTracking", "tracking", "number"]
+    ];
+    sigBindings.forEach(([id, key, type]) => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        state.sig[key] = type === "number" ? Number(e.target.value) : e.target.value;
+        renderSignatureControls();
+        savePrefs();
+      });
+    });
+    document.querySelectorAll("#colorSwatches .swatch").forEach((sw) => {
+      sw.addEventListener("click", () => {
+        state.sig.color = sw.dataset.color;
+        renderSignatureControls();
+        savePrefs();
+      });
+    });
+    document.querySelectorAll("[data-reset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.reset;
+        state.sig[key] = 0;
+        renderSignatureControls();
+        savePrefs();
+      });
+    });
+    document.getElementById("downloadSigBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = buildSignatureDataUrl();
+      a.download = "signature_transparent.png";
+      a.click();
+    });
+    document.getElementById("addSigToCanvasBtn").addEventListener("click", addSignatureLayer);
+
+    // Fixed thread URL & prompt copy
+    fixedPromptText.value = FIXED_PROMPT;
+    threadUrlInput.addEventListener("input", syncThreadLink);
+    document.getElementById("copyFixedPromptBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(FIXED_PROMPT);
+        showToast("已複製固定指令，貼進對話框後再傳美甲照");
+      } catch (_) {
+        fixedPromptText.select();
+        document.execCommand("copy");
+        showToast("已複製固定指令");
+      }
+    });
+
+    // Base nail photo upload
+    document.getElementById("uploadNailBtn").addEventListener("click", () => {
+      document.getElementById("nailFileInput").click();
+    });
+    document.getElementById("nailFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          state.baseImg = img;
+          state.baseSrc = reader.result;
+          basePhoto.src = reader.result;
+          basePhoto.style.display = "block";
+          computeStageSize();
+          showToast("已載入美甲原圖（色彩與形狀零失真）");
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Sticker uploads
+    document.getElementById("uploadStickerBtn").addEventListener("click", () => {
+      document.getElementById("stickerFileInput").click();
+    });
+    document.getElementById("stickerFileInput").addEventListener("change", (e) => {
       const files = Array.from(e.target.files || []);
-      if (!files.length) return;
+      const ratio = document.getElementById("stickerRatio").value;
+      const frame = document.getElementById("stickerFrame").value;
       files.forEach((file, idx) => {
         const reader = new FileReader();
-        reader.onload = (ev) => {
-          const dataUrl = ev.target.result;
-          const img = new Image();
-          img.onload = () => {
-            state.moodItems.unshift({
-              id: 'upload_' + Date.now() + '_' + idx,
-              dataUrl,
-              img,
-              label: file.name.replace(/\.[^.]+$/, '') || '自訂小圖',
-              isUploaded: true
-            });
-            renderMoodGallery();
-          };
-          img.src = dataUrl;
+        reader.onload = () => {
+          state.stickers.push({
+            id: `${Date.now()}_${idx}`,
+            src: reader.result,
+            ratio,
+            frame
+          });
+          renderStickers();
         };
         reader.readAsDataURL(file);
       });
-      e.target.value = '';
-      showToast(`已匯入 ${files.length} 張自訂小圖`);
+      e.target.value = "";
     });
 
-    // 取得目前選擇的小圖比例與邊框樣式，並產生處理後的 Canvas
-    function buildFramedMoodCanvas(sourceImg, outBaseSize = 600) {
-      const ratio = document.getElementById('moodRatio').value;
-      const frame = document.getElementById('moodFrame').value;
+    stageBox.addEventListener("dragover", (e) => e.preventDefault());
+    stageBox.addEventListener("drop", (e) => {
+      e.preventDefault();
+      const id = e.dataTransfer.getData("text/sticker-id");
+      const st = state.stickers.find((s) => s.id === id);
+      if (!st) return;
+      const rect = stageBox.getBoundingClientRect();
+      const xPct = (e.clientX - rect.left) / rect.width;
+      const yPct = (e.clientY - rect.top) / rect.height;
+      addLayerFromSticker(st, xPct, yPct);
+    });
 
-      let w = outBaseSize;
-      let h = outBaseSize;
-      if (ratio === '3:4') {
-        w = outBaseSize;
-        h = Math.round(outBaseSize * 4 / 3);
-      } else if (ratio === '4:3') {
-        w = Math.round(outBaseSize * 4 / 3);
-        h = outBaseSize;
-      }
+    // Canvas ratio & fit mode
+    document.getElementById("canvasRatio").addEventListener("change", (e) => {
+      state.ratio = e.target.value;
+      computeStageSize();
+      savePrefs();
+    });
+    document.getElementById("fitModeBtn").addEventListener("click", (e) => {
+      state.fitCover = !state.fitCover;
+      basePhoto.classList.toggle("contain", !state.fitCover);
+      e.target.textContent = `填滿模式：${state.fitCover ? "裁切" : "完整留邊"}`;
+      savePrefs();
+    });
+    document.getElementById("clearLayersBtn").addEventListener("click", () => {
+      state.layers = [];
+      state.selectedId = null;
+      renderLayers();
+    });
 
-      const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-
-      // 外框厚度與圓角計算
-      let padTop = 0, padSide = 0, padBottom = 0, radius = 0;
-      if (frame === 'thin-white') {
-        padTop = padSide = padBottom = Math.round(Math.min(w, h) * 0.045);
-      } else if (frame === 'polaroid') {
-        padSide = Math.round(Math.min(w, h) * 0.06);
-        padTop = Math.round(Math.min(w, h) * 0.06);
-        padBottom = Math.round(Math.min(w, h) * 0.2);
-      } else if (frame === 'rounded') {
-        radius = Math.round(Math.min(w, h) * 0.09);
-      } else if (frame === 'rounded-white') {
-        padTop = padSide = padBottom = Math.round(Math.min(w, h) * 0.05);
-        radius = Math.round(Math.min(w, h) * 0.09);
-      }
-
-      // 繪製外框底色
-      ctx.save();
-      if (radius > 0) {
-        roundRectPath(ctx, 0, 0, w, h, radius);
-        ctx.clip();
-      }
-      if (frame !== 'none' && frame !== 'rounded') {
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, w, h);
-      }
-
-      // 繪製內部照片（Cover 等比例裁切不變形）
-      const innerX = padSide;
-      const innerY = padTop;
-      const innerW = w - padSide * 2;
-      const innerH = h - padTop - padBottom;
-      const innerRadius = Math.max(0, radius - padSide * 0.6);
-
-      ctx.save();
-      if (innerRadius > 0) {
-        roundRectPath(ctx, innerX, innerY, innerW, innerH, innerRadius);
-        ctx.clip();
-      }
-
-      const imgRatio = sourceImg.width / sourceImg.height;
-      const boxRatio = innerW / innerH;
-      let sx = 0, sy = 0, sw = sourceImg.width, sh = sourceImg.height;
-      if (imgRatio > boxRatio) {
-        sw = sourceImg.height * boxRatio;
-        sx = (sourceImg.width - sw) / 2;
-      } else {
-        sh = sourceImg.width / boxRatio;
-        sy = (sourceImg.height - sh) / 2;
-      }
-      ctx.drawImage(sourceImg, sx, sy, sw, sh, innerX, innerY, innerW, innerH);
-      ctx.restore();
-      ctx.restore();
-
-      return canvas;
-    }
-
-    function roundRectPath(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
-
-    function updateMoodPreviewStyles() {
-      renderMoodGallery();
-    }
-
-    function renderMoodGallery() {
-      const gallery = document.getElementById('moodGallery');
-      if (!state.moodItems.length) return;
-
-      const ratio = document.getElementById('moodRatio').value;
-      const frame = document.getElementById('moodFrame').value;
-
-      let aspectClass = 'aspect-square';
-      if (ratio === '3:4') aspectClass = 'aspect-[3/4]';
-      if (ratio === '4:3') aspectClass = 'aspect-[4/3]';
-
-      let frameClass = '';
-      if (frame === 'thin-white') frameClass = 'p-1.5 bg-white shadow-sm';
-      if (frame === 'polaroid') frameClass = 'p-1.5 pb-5 bg-white shadow-sm';
-      if (frame === 'rounded') frameClass = 'rounded-xl overflow-hidden';
-      if (frame === 'rounded-white') frameClass = 'p-1.5 bg-white rounded-xl shadow-sm';
-
-      gallery.innerHTML = '';
-      state.moodItems.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'bg-morandi-surface border border-morandi-border rounded-xl p-2 flex flex-col gap-2';
-
-        const previewWrap = document.createElement('div');
-        previewWrap.className = `mood-card-draggable w-full ${aspectClass} ${frameClass} flex items-center justify-center overflow-hidden mx-auto transition-all`;
-        previewWrap.draggable = true;
-        previewWrap.title = '拖曳到右側畫布上';
-        previewWrap.addEventListener('dragstart', (e) => {
-          e.dataTransfer.setData('text/plain', item.id);
-        });
-
-        const imgEl = document.createElement('img');
-        imgEl.src = item.dataUrl;
-        imgEl.alt = item.label;
-        imgEl.className = `w-full h-full object-cover pointer-events-none ${frame === 'rounded-white' ? 'rounded-lg' : ''}`;
-        previewWrap.appendChild(imgEl);
-
-        const actions = document.createElement('div');
-        actions.className = 'grid grid-cols-2 gap-1.5';
-        actions.innerHTML = `
-          <button type="button" onclick="downloadSingleMood('${item.id}')" class="py-1.5 px-2 text-[11px] rounded-lg border border-morandi-border bg-white hover:bg-morandi-bg text-morandi-text transition flex items-center justify-center gap-1">
-            <i class="fa-solid fa-download text-morandi-accent"></i> 下載
-          </button>
-          <button type="button" onclick="addMoodToCanvas('${item.id}')" class="py-1.5 px-2 text-[11px] rounded-lg bg-morandi-accent hover:bg-morandi-accentHover text-white transition flex items-center justify-center gap-1">
-            <i class="fa-solid fa-plus"></i> 加畫布
-          </button>
-        `;
-
-        card.appendChild(previewWrap);
-        card.appendChild(actions);
-        gallery.appendChild(card);
-      });
-    }
-
-    function downloadSingleMood(id) {
-      const item = state.moodItems.find(m => m.id === id);
-      if (!item || !item.img) return;
-      const framed = buildFramedMoodCanvas(item.img, 800);
-      const link = document.createElement('a');
-      link.download = `nail-mood-photo-${Date.now()}.png`;
-      link.href = framed.toDataURL('image/png');
-      link.click();
-      showToast('已下載獨立氛圍小圖（含選定比例與邊框）');
-    }
-
-    function addMoodToCanvas(id, dropX = null, dropY = null) {
-      if (!state.mainImage) {
-        showToast('請先上傳美甲照片喔！', 'fa-circle-info text-amber-300');
+    // Export composite image
+    document.getElementById("exportBtn").addEventListener("click", async () => {
+      if (!state.baseImg) {
+        showToast("請先上傳美甲原圖");
         return;
       }
-      const item = state.moodItems.find(m => m.id === id);
-      if (!item || !item.img) return;
+      const scale = 3;
+      const outW = Math.round(stageBox.clientWidth * scale);
+      const outH = Math.round(stageBox.clientHeight * scale);
+      const out = document.createElement("canvas");
+      out.width = outW;
+      out.height = outH;
+      const ctx = out.getContext("2d");
 
-      pushHistory();
-      const framedCanvas = buildFramedMoodCanvas(item.img, 700);
-      const dataUrl = framedCanvas.toDataURL('image/png');
-      const img = new Image();
-      img.onload = () => {
-        const targetW = Math.min(mainCanvas.width * 0.28, 360);
-        const ratio = img.height / img.width;
-        const targetH = targetW * ratio;
-        const posX = dropX !== null ? dropX - targetW / 2 : (mainCanvas.width - targetW) - mainCanvas.width * 0.06;
-        const posY = dropY !== null ? dropY - targetH / 2 : (mainCanvas.height - targetH) - mainCanvas.height * 0.06;
+      ctx.fillStyle = "#f7f4f0";
+      ctx.fillRect(0, 0, outW, outH);
 
-        const obj = {
-          id: 'obj_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          type: 'mood',
-          label: item.label,
-          img,
-          x: Math.max(0, Math.min(mainCanvas.width - targetW, posX)),
-          y: Math.max(0, Math.min(mainCanvas.height - targetH, posY)),
-          w: targetW,
-          h: targetH,
-          opacity: 1,
-          shadow: true
-        };
-        state.objects.push(obj);
-        state.selectedId = obj.id;
-        syncObjectToolbar();
-        renderMainCanvas();
-        showToast('已將氛圍小圖放到畫布上');
-      };
-      img.src = dataUrl;
-    }
+      const imgRatio = state.baseImg.naturalWidth / state.baseImg.naturalHeight;
+      const boxRatio = outW / outH;
+      let drawW = outW, drawH = outH, drawX = 0, drawY = 0;
 
-    // 支援從結果區直接拖曳 (Drag & Drop) 到畫布
-    const canvasWrapper = document.getElementById('canvasWrapper');
-    canvasWrapper.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      canvasWrapper.classList.add('canvas-drop-active');
-    });
-    canvasWrapper.addEventListener('dragleave', () => {
-      canvasWrapper.classList.remove('canvas-drop-active');
-    });
-    canvasWrapper.addEventListener('drop', (e) => {
-      e.preventDefault();
-      canvasWrapper.classList.remove('canvas-drop-active');
-      const moodId = e.dataTransfer.getData('text/plain');
-      if (moodId && state.moodItems.some(m => m.id === moodId)) {
-        const pt = getCanvasPointerPos(e);
-        addMoodToCanvas(moodId, pt.x, pt.y);
-      }
-    });
-
-    // =========================================================================
-    // 5. 區塊三：原圖上傳與零失真合成畫布核心
-    // =========================================================================
-    function handleMainUpload(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const dataUrl = ev.target.result;
-        const img = new Image();
-        img.onload = () => {
-          state.mainImage = img;
-          state.mainImageMime = file.type || 'image/jpeg';
-          state.mainImageBase64 = dataUrl.split(',')[1];
-          state.bgOffsetX = 0;
-          state.bgOffsetY = 0;
-          state.bgScale = 1;
-          document.getElementById('bgScaleRange').value = 1;
-          document.getElementById('emptyCanvasOverlay').classList.add('hidden');
-          updateCanvasDimensions();
-          renderMainCanvas();
-          showToast('已載入美甲原圖（零失真模式）');
-        };
-        img.src = dataUrl;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    document.getElementById('mainImageUpload').addEventListener('change', (e) => handleMainUpload(e.target.files[0]));
-    document.getElementById('mainImageUploadAlt').addEventListener('change', (e) => handleMainUpload(e.target.files[0]));
-
-    function updateCanvasDimensions() {
-      if (!state.mainImage) return;
-      const base = 1200;
-      const r = state.canvasRatio;
-      if (r === 'original') {
-        const scale = Math.min(1, 1600 / Math.max(state.mainImage.width, state.mainImage.height));
-        mainCanvas.width = Math.round(state.mainImage.width * scale);
-        mainCanvas.height = Math.round(state.mainImage.height * scale);
-      } else if (r === '4:3') {
-        mainCanvas.width = base;
-        mainCanvas.height = Math.round(base * 3 / 4);
-      } else if (r === '16:9') {
-        mainCanvas.width = 1440;
-        mainCanvas.height = 810;
-      } else if (r === '4:5') {
-        mainCanvas.width = 1080;
-        mainCanvas.height = 1350;
-      } else if (r === '9:16') {
-        mainCanvas.width = 1080;
-        mainCanvas.height = 1920;
-      }
-    }
-
-    function changeCanvasRatio(ratio) {
-      state.canvasRatio = ratio;
-      state.bgOffsetX = 0;
-      state.bgOffsetY = 0;
-      updateCanvasDimensions();
-      renderMainCanvas();
-    }
-
-    function setFitMode(mode) {
-      state.fitMode = mode;
-      const cBtn = document.getElementById('fitContainBtn');
-      const vBtn = document.getElementById('fitCoverBtn');
-      if (mode === 'contain') {
-        cBtn.className = 'px-2.5 py-1 text-xs rounded-lg font-medium bg-white shadow-sm text-morandi-text transition';
-        vBtn.className = 'px-2.5 py-1 text-xs rounded-lg font-medium text-morandi-sub hover:text-morandi-text transition';
-      } else {
-        vBtn.className = 'px-2.5 py-1 text-xs rounded-lg font-medium bg-white shadow-sm text-morandi-text transition';
-        cBtn.className = 'px-2.5 py-1 text-xs rounded-lg font-medium text-morandi-sub hover:text-morandi-text transition';
-      }
-      renderMainCanvas();
-    }
-
-    function setBgColor(hex) {
-      state.bgColor = hex;
-      document.getElementById('bgColorPicker').value = hex;
-      renderMainCanvas();
-    }
-
-    function toggleBgAdjustMode() {
-      state.isAdjustingBg = !state.isAdjustingBg;
-      if (state.isAdjustingBg) {
-        state.isEyedropper = false;
-        state.selectedId = null;
-        syncObjectToolbar();
-      }
-      updateSpecialModeUI();
-    }
-
-    function toggleEyedropperMode() {
-      if (!state.mainImage) {
-        showToast('請先上傳美甲照片', 'fa-circle-info text-amber-300');
-        return;
-      }
-      state.isEyedropper = !state.isEyedropper;
-      if (state.isEyedropper) {
-        state.isAdjustingBg = false;
-        state.selectedId = null;
-        syncObjectToolbar();
-      }
-      updateSpecialModeUI();
-    }
-
-    function exitSpecialModes() {
-      state.isAdjustingBg = false;
-      state.isEyedropper = false;
-      updateSpecialModeUI();
-    }
-
-    function updateSpecialModeUI() {
-      const banner = document.getElementById('canvasModeBanner');
-      const text = document.getElementById('canvasModeText');
-      const bgZoom = document.getElementById('bgZoomControl');
-      const btnAdjust = document.getElementById('btnAdjustBg');
-      const btnEye = document.getElementById('btnEyedropper');
-
-      btnAdjust.classList.toggle('ring-2', state.isAdjustingBg);
-      btnAdjust.classList.toggle('ring-morandi-accent', state.isAdjustingBg);
-      btnEye.classList.toggle('ring-2', state.isEyedropper);
-      btnEye.classList.toggle('ring-morandi-accent', state.isEyedropper);
-
-      if (state.isAdjustingBg) {
-        banner.classList.remove('hidden');
-        text.textContent = '原圖微調模式：直接拖曳畫布移動構圖（鎖定比例不變形）';
-        bgZoom.classList.remove('hidden');
-        bgZoom.classList.add('flex');
-        mainCanvas.style.cursor = 'move';
-      } else if (state.isEyedropper) {
-        banner.classList.remove('hidden');
-        text.textContent = '吸色模式：點擊照片上任意位置，設為背景留白色';
-        bgZoom.classList.add('hidden');
-        bgZoom.classList.remove('flex');
-        mainCanvas.style.cursor = 'crosshair';
-      } else {
-        banner.classList.add('hidden');
-        bgZoom.classList.add('hidden');
-        bgZoom.classList.remove('flex');
-        mainCanvas.style.cursor = 'default';
-      }
-      renderMainCanvas();
-    }
-
-    function updateBgScale(val) {
-      state.bgScale = parseFloat(val) || 1;
-      renderMainCanvas();
-    }
-
-    // 繪製主畫布（含選取框、控制點、吸附線）
-    function renderMainCanvas(forExport = false) {
-      const w = mainCanvas.width;
-      const h = mainCanvas.height;
-      mainCtx.clearRect(0, 0, w, h);
-
-      // 1. 背景色
-      mainCtx.fillStyle = state.bgColor;
-      mainCtx.fillRect(0, 0, w, h);
-
-      // 2. 原圖（嚴格鎖定等比例、零濾鏡、零調色）
-      if (state.mainImage) {
-        const img = state.mainImage;
-        const imgRatio = img.width / img.height;
-        const canvasRatio = w / h;
-        let drawW, drawH;
-
-        if (state.fitMode === 'contain') {
-          if (imgRatio > canvasRatio) {
-            drawW = w;
-            drawH = w / imgRatio;
-          } else {
-            drawH = h;
-            drawW = h * imgRatio;
-          }
+      if (state.fitCover) {
+        if (imgRatio > boxRatio) {
+          drawW = outH * imgRatio;
+          drawX = (outW - drawW) / 2;
         } else {
-          if (imgRatio > canvasRatio) {
-            drawH = h;
-            drawW = h * imgRatio;
-          } else {
-            drawW = w;
-            drawH = w / imgRatio;
-          }
+          drawH = outW / imgRatio;
+          drawY = (outH - drawH) / 2;
         }
-
-        drawW *= state.bgScale;
-        drawH *= state.bgScale;
-        const drawX = (w - drawW) / 2 + state.bgOffsetX;
-        const drawY = (h - drawH) / 2 + state.bgOffsetY;
-        mainCtx.drawImage(img, drawX, drawY, drawW, drawH);
-      }
-
-      // 3. 繪製所有物件（簽名檔 & 氛圍小圖）
-      state.objects.forEach(obj => {
-        mainCtx.save();
-        mainCtx.globalAlpha = obj.opacity;
-        if (obj.shadow) {
-          mainCtx.shadowColor = 'rgba(0, 0, 0, 0.22)';
-          mainCtx.shadowBlur = Math.max(12, Math.round(mainCanvas.width * 0.015));
-          mainCtx.shadowOffsetX = 0;
-          mainCtx.shadowOffsetY = Math.max(4, Math.round(mainCanvas.width * 0.005));
-        }
-        mainCtx.drawImage(obj.img, obj.x, obj.y, obj.w, obj.h);
-        mainCtx.restore();
-      });
-
-      if (forExport) return;
-
-      // 4. 繪製對齊輔助線（吸附時顯示）
-      if (state.snapGuides.x !== null) {
-        mainCtx.save();
-        mainCtx.strokeStyle = '#B08968';
-        mainCtx.lineWidth = Math.max(1.5, w * 0.0015);
-        mainCtx.setLineDash([8, 6]);
-        mainCtx.beginPath();
-        mainCtx.moveTo(state.snapGuides.x, 0);
-        mainCtx.lineTo(state.snapGuides.x, h);
-        mainCtx.stroke();
-        mainCtx.restore();
-      }
-      if (state.snapGuides.y !== null) {
-        mainCtx.save();
-        mainCtx.strokeStyle = '#B08968';
-        mainCtx.lineWidth = Math.max(1.5, w * 0.0015);
-        mainCtx.setLineDash([8, 6]);
-        mainCtx.beginPath();
-        mainCtx.moveTo(0, state.snapGuides.y);
-        mainCtx.lineTo(w, state.snapGuides.y);
-        mainCtx.stroke();
-        mainCtx.restore();
-      }
-
-      // 5. 繪製選取框、縮放點與「✕」刪除鈕
-      state.activeHandles = null;
-      const sel = state.objects.find(o => o.id === state.selectedId);
-      if (sel) {
-        const handleSize = Math.max(14, Math.round(mainCanvas.width * 0.018));
-        const delRadius = Math.max(14, Math.round(mainCanvas.width * 0.016));
-        const pad = 4;
-
-        mainCtx.save();
-        mainCtx.strokeStyle = '#3B82F6';
-        mainCtx.lineWidth = Math.max(2, mainCanvas.width * 0.002);
-        mainCtx.setLineDash([8, 5]);
-        mainCtx.strokeRect(sel.x - pad, sel.y - pad, sel.w + pad * 2, sel.h + pad * 2);
-        mainCtx.setLineDash([]);
-
-        // 右下角縮放控制點
-        const rx = sel.x + sel.w + pad;
-        const ry = sel.y + sel.h + pad;
-        mainCtx.fillStyle = '#FFFFFF';
-        mainCtx.strokeStyle = '#3B82F6';
-        mainCtx.lineWidth = Math.max(2, mainCanvas.width * 0.002);
-        mainCtx.beginPath();
-        mainCtx.arc(rx, ry, handleSize * 0.65, 0, Math.PI * 2);
-        mainCtx.fill();
-        mainCtx.stroke();
-
-        // 右上角紅色「✕」刪除鈕
-        const dx = sel.x + sel.w + pad;
-        const dy = sel.y - pad;
-        mainCtx.fillStyle = '#EF4444';
-        mainCtx.beginPath();
-        mainCtx.arc(dx, dy, delRadius, 0, Math.PI * 2);
-        mainCtx.fill();
-        mainCtx.strokeStyle = '#FFFFFF';
-        mainCtx.lineWidth = Math.max(2.2, delRadius * 0.16);
-        mainCtx.lineCap = 'round';
-        const xr = delRadius * 0.36;
-        mainCtx.beginPath();
-        mainCtx.moveTo(dx - xr, dy - xr);
-        mainCtx.lineTo(dx + xr, dy + xr);
-        mainCtx.moveTo(dx + xr, dy - xr);
-        mainCtx.lineTo(dx - xr, dy + xr);
-        mainCtx.stroke();
-        mainCtx.restore();
-
-        state.activeHandles = {
-          resize: { x: rx, y: ry, r: handleSize * 1.1 },
-          del: { x: dx, y: dy, r: delRadius * 1.25 }
-        };
-      }
-    }
-
-    // 歷史紀錄（Undo）
-    function pushHistory() {
-      const snapshot = state.objects.map(o => ({ ...o }));
-      state.history.push(snapshot);
-      if (state.history.length > 20) state.history.shift();
-    }
-
-    function undoAction() {
-      if (!state.history.length) {
-        showToast('沒有上一步可以復原囉', 'fa-circle-info text-amber-300');
-        return;
-      }
-      state.objects = state.history.pop();
-      if (!state.objects.some(o => o.id === state.selectedId)) {
-        state.selectedId = null;
-      }
-      syncObjectToolbar();
-      renderMainCanvas();
-      showToast('已復原上一步');
-    }
-
-    function clearOverlayObjects() {
-      if (!state.objects.length) return;
-      pushHistory();
-      state.objects = [];
-      state.selectedId = null;
-      syncObjectToolbar();
-      renderMainCanvas();
-      showToast('已清空所有簽名與小圖');
-    }
-
-    // 物件屬性工具列同步
-    function syncObjectToolbar() {
-      const bar = document.getElementById('objectToolbar');
-      const sel = state.objects.find(o => o.id === state.selectedId);
-      if (!sel) {
-        bar.classList.add('hidden');
-        return;
-      }
-      bar.classList.remove('hidden');
-      document.getElementById('selectedObjLabel').textContent = `已選取：${sel.label}`;
-      document.getElementById('objOpacity').value = sel.opacity;
-      document.getElementById('objOpacityVal').textContent = `${Math.round(sel.opacity * 100)}%`;
-      document.getElementById('objShadow').checked = !!sel.shadow;
-    }
-
-    function updateSelectedOpacity(val) {
-      const sel = state.objects.find(o => o.id === state.selectedId);
-      if (!sel) return;
-      sel.opacity = parseFloat(val);
-      document.getElementById('objOpacityVal').textContent = `${Math.round(sel.opacity * 100)}%`;
-      renderMainCanvas();
-    }
-
-    function updateSelectedShadow(checked) {
-      const sel = state.objects.find(o => o.id === state.selectedId);
-      if (!sel) return;
-      sel.shadow = checked;
-      renderMainCanvas();
-    }
-
-    function bringSelectedToFront() {
-      const idx = state.objects.findIndex(o => o.id === state.selectedId);
-      if (idx === -1) return;
-      pushHistory();
-      const [item] = state.objects.splice(idx, 1);
-      state.objects.push(item);
-      renderMainCanvas();
-    }
-
-    function sendSelectedToBack() {
-      const idx = state.objects.findIndex(o => o.id === state.selectedId);
-      if (idx === -1) return;
-      pushHistory();
-      const [item] = state.objects.splice(idx, 1);
-      state.objects.unshift(item);
-      renderMainCanvas();
-    }
-
-    function deleteSelectedObject() {
-      if (!state.selectedId) return;
-      pushHistory();
-      state.objects = state.objects.filter(o => o.id !== state.selectedId);
-      state.selectedId = null;
-      syncObjectToolbar();
-      renderMainCanvas();
-      showToast('已刪除物件');
-    }
-
-    // 匯出高解析合成圖片（不包含控制框與輔助線）
-    function exportFinalImage() {
-      if (!state.mainImage) {
-        showToast('請先上傳美甲照片喔！', 'fa-circle-info text-amber-300');
-        return;
-      }
-      renderMainCanvas(true);
-      const dataUrl = mainCanvas.toDataURL('image/png', 1.0);
-      renderMainCanvas(false);
-      const link = document.createElement('a');
-      link.download = `nail-artwork-${state.canvasRatio.replace(':', 'x')}-${Date.now()}.png`;
-      link.href = dataUrl;
-      link.click();
-      showToast('已匯出高解析零失真合成圖片！');
-    }
-
-    // =========================================================================
-    // 6. 畫布滑鼠與觸控互動（自由拖曳、角落縮放、刪除鈕、中央吸附、吸色）
-    // =========================================================================
-    function getCanvasPointerPos(e) {
-      const rect = mainCanvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: (clientX - rect.left) * (mainCanvas.width / rect.width),
-        y: (clientY - rect.top) * (mainCanvas.height / rect.height)
-      };
-    }
-
-    function hitDist(ax, ay, bx, by) {
-      return Math.hypot(ax - bx, ay - by);
-    }
-
-    function onPointerDown(e) {
-      if (!state.mainImage) return;
-      const pt = getCanvasPointerPos(e);
-
-      // 吸色模式
-      if (state.isEyedropper) {
-        renderMainCanvas(true);
-        const px = mainCtx.getImageData(Math.floor(pt.x), Math.floor(pt.y), 1, 1).data;
-        const hex = '#' + [px[0], px[1], px[2]].map(v => v.toString(16).padStart(2, '0')).join('');
-        setBgColor(hex);
-        state.isEyedropper = false;
-        updateSpecialModeUI();
-        showToast(`已吸取美甲色彩作為背景：${hex.toUpperCase()}`);
-        return;
-      }
-
-      // 原圖位置微調模式
-      if (state.isAdjustingBg) {
-        state.dragAction = 'moveBg';
-        state.dragStartX = pt.x;
-        state.dragStartY = pt.y;
-        state.dragInitial = { ox: state.bgOffsetX, oy: state.bgOffsetY };
-        return;
-      }
-
-      // 1. 先檢查選取物件的控制點（刪除鈕 / 縮放點）
-      if (state.selectedId && state.activeHandles) {
-        const { del, resize } = state.activeHandles;
-        if (hitDist(pt.x, pt.y, del.x, del.y) <= del.r) {
-          deleteSelectedObject();
-          return;
-        }
-        if (hitDist(pt.x, pt.y, resize.x, resize.y) <= resize.r) {
-          const sel = state.objects.find(o => o.id === state.selectedId);
-          pushHistory();
-          state.dragAction = 'resize';
-          state.dragStartX = pt.x;
-          state.dragStartY = pt.y;
-          state.dragInitial = { w: sel.w, h: sel.h, ratio: sel.h / sel.w };
-          return;
-        }
-      }
-
-      // 2. 由上往下檢查是否點擊到物件
-      let hitObj = null;
-      for (let i = state.objects.length - 1; i >= 0; i--) {
-        const o = state.objects[i];
-        if (pt.x >= o.x && pt.x <= o.x + o.w && pt.y >= o.y && pt.y <= o.y + o.h) {
-          hitObj = o;
-          break;
-        }
-      }
-
-      if (hitObj) {
-        pushHistory();
-        state.selectedId = hitObj.id;
-        state.dragAction = 'move';
-        state.dragStartX = pt.x;
-        state.dragStartY = pt.y;
-        state.dragInitial = { x: hitObj.x, y: hitObj.y };
-        syncObjectToolbar();
-        renderMainCanvas();
       } else {
-        state.selectedId = null;
-        syncObjectToolbar();
-        renderMainCanvas();
-      }
-    }
-
-    function onPointerMove(e) {
-      if (!state.dragAction) return;
-      if (e.cancelable) e.preventDefault();
-      const pt = getCanvasPointerPos(e);
-      const dx = pt.x - state.dragStartX;
-      const dy = pt.y - state.dragStartY;
-
-      state.snapGuides = { x: null, y: null };
-
-      if (state.dragAction === 'moveBg') {
-        state.bgOffsetX = state.dragInitial.ox + dx;
-        state.bgOffsetY = state.dragInitial.oy + dy;
-        renderMainCanvas();
-        return;
-      }
-
-      const sel = state.objects.find(o => o.id === state.selectedId);
-      if (!sel) return;
-
-      if (state.dragAction === 'move') {
-        let nx = state.dragInitial.x + dx;
-        let ny = state.dragInitial.y + dy;
-
-        // 自動置中吸附（水平與垂直）
-        const threshold = Math.max(12, mainCanvas.width * 0.015);
-        const objCenterX = nx + sel.w / 2;
-        const objCenterY = ny + sel.h / 2;
-        const canvasCenterX = mainCanvas.width / 2;
-        const canvasCenterY = mainCanvas.height / 2;
-
-        if (Math.abs(objCenterX - canvasCenterX) < threshold) {
-          nx = canvasCenterX - sel.w / 2;
-          state.snapGuides.x = canvasCenterX;
+        if (imgRatio > boxRatio) {
+          drawH = outW / imgRatio;
+          drawY = (outH - drawH) / 2;
+        } else {
+          drawW = outH * imgRatio;
+          drawX = (outW - drawW) / 2;
         }
-        if (Math.abs(objCenterY - canvasCenterY) < threshold) {
-          ny = canvasCenterY - sel.h / 2;
-          state.snapGuides.y = canvasCenterY;
-        }
-
-        sel.x = nx;
-        sel.y = ny;
-        renderMainCanvas();
-      } else if (state.dragAction === 'resize') {
-        const minW = Math.max(60, mainCanvas.width * 0.06);
-        const newW = Math.max(minW, state.dragInitial.w + dx);
-        sel.w = newW;
-        sel.h = newW * state.dragInitial.ratio;
-        renderMainCanvas();
       }
-    }
+      ctx.drawImage(state.baseImg, drawX, drawY, drawW, drawH);
 
-    function onPointerUp() {
-      state.dragAction = null;
-      state.snapGuides = { x: null, y: null };
-      renderMainCanvas();
-    }
+      for (const layer of state.layers) {
+        await new Promise((resolve) => {
+          const im = new Image();
+          im.onload = () => {
+            ctx.save();
+            ctx.globalAlpha = layer.opacity;
+            const lx = layer.x * scale;
+            const ly = layer.y * scale;
+            const lw = layer.w * scale;
+            const lh = layer.h * scale;
+            const cx = lx + lw / 2;
+            const cy = ly + lh / 2;
 
-    mainCanvas.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('mousemove', onPointerMove);
-    window.addEventListener('mouseup', onPointerUp);
+            ctx.translate(cx, cy);
+            ctx.rotate(((layer.rotation || 0) * Math.PI) / 180);
 
-    mainCanvas.addEventListener('touchstart', onPointerDown, { passive: false });
-    window.addEventListener('touchmove', onPointerMove, { passive: false });
-    window.addEventListener('touchend', onPointerUp);
-
-    // 鍵盤 Delete/Backspace 刪除選取物件
-    window.addEventListener('keydown', (e) => {
-      if ((e.key === 'Delete' || e.key === 'Backspace') && state.selectedId) {
-        const tag = document.activeElement?.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-        deleteSelectedObject();
-      }
-    });
-
-    // =========================================================================
-    // 7. 初始化啟動
-    // =========================================================================
-    window.addEventListener('load', () => {
-      loadSigSettings();
-      try {
-        const savedKey = localStorage.getItem('atelier_nail_gemini_key_v1');
-        if (savedKey) {
-          const input = document.getElementById('geminiApiKeyInput');
-          const rememberEl = document.getElementById('rememberApiKey');
-          if (input) input.value = savedKey;
-          if (rememberEl) rememberEl.checked = true;
-        }
-      } catch {}
-      // 等待字型載入後重繪預覽
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => {
-          renderSignaturePreview();
+            if (layer.frame === "frame-white" || layer.frame === "frame-polaroid") {
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(-lw / 2, -lh / 2, lw, lh);
+              const pad = lw * 0.06;
+              const bottomPad = layer.frame === "frame-polaroid" ? lw * 0.2 : pad;
+              ctx.drawImage(im, -lw / 2 + pad, -lh / 2 + pad, lw - pad * 2, lh - pad - bottomPad);
+            } else {
+              ctx.drawImage(im, -lw / 2, -lh / 2, lw, lh);
+            }
+            ctx.restore();
+            resolve();
+          };
+          im.src = layer.src;
         });
-      } else {
-        renderSignaturePreview();
       }
+
+      const a = document.createElement("a");
+      a.href = out.toDataURL("image/png");
+      a.download = `nail_studio_${Date.now()}.png`;
+      a.click();
+      showToast("已匯出合成圖");
     });
+
+    // Init
+    loadPrefs();
+    threadUrlInput.value = state.threadUrl;
+    document.getElementById("canvasRatio").value = state.ratio;
+    basePhoto.classList.toggle("contain", !state.fitCover);
+    document.getElementById("fitModeBtn").textContent = `填滿模式：${state.fitCover ? "裁切" : "完整留邊"}`;
+    syncThreadLink();
+    renderSignatureControls();
+    computeStageSize();
+    window.addEventListener("resize", computeStageSize);
   </script>
 </body>
 </html>
